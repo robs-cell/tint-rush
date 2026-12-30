@@ -275,6 +275,12 @@ img{-webkit-user-drag:none}
 .zz .slot:nth-child(2) .say{left:calc(50% + 74px)}.zz #exts{margin-left:14px}
 .zz .say,.zz #zinfo{pointer-events:none}
 #game.s2{background-size:100% auto;background-position:0 -70px;background-repeat:no-repeat}
+/* small screens (phones): card buttons at least 44 points high, the main one 58, with a margin around them that also counts */
+.sm .card .row{gap:18px;margin-top:14px;align-items:stretch}.sm .card .row button{position:relative;min-height:var(--tap);font-size:24px}
+.sm .card .row .big{flex:1 1 auto;min-height:var(--go);font-size:32px;padding:8px 24px}
+.sm .card .row button::after{content:"";position:absolute;inset:-14px -8px}
+.sm .card.res{padding-bottom:16px}.sm .card.res p{margin:6px 0}.sm .card.res .row{gap:14px;margin-top:10px}.sm .card.res .row button{font-size:21px;padding:6px 12px}.sm .card.res .row .big{font-size:26px}
+.sm .pk .fc4{max-height:calc(412px - var(--go))}.sm .pk .row{margin-top:8px!important}
 </style><link rel="stylesheet" href="app/app.css"></head><body>
 <div id="stage">
 <div id="menu"></div>
@@ -304,7 +310,7 @@ const put=(el,h)=>{if(el&&el._h!==h){el.innerHTML=h;el._h=h}};
 // The stage is 600 high and as wide as the screen allows. On a phone held upright it is turned a quarter, so it still plays widescreen.
 const ST={s:1,ox:0,oy:0,w:1200,rot:false,vw:0};
 function fit(){const vw=innerWidth,vh=innerHeight,rot=vh>vw&&matchMedia('(pointer:coarse)').matches,a=rot?vh:vw,b=rot?vw:vh,w=Math.max(1080,Math.min(1340,600*a/b)),s=Math.min(a/w,b/600);
- Object.assign(ST,{s,w,rot,vw,ox:(a-w*s)/2,oy:(b-600*s)/2});const e=$('stage').style;e.width=w+'px';e.transform=rot?`translate(${vw-ST.oy}px,${ST.ox}px) rotate(90deg) scale(${s})`:`translate(${ST.ox}px,${ST.oy}px) scale(${s})`}
+ Object.assign(ST,{s,w,rot,vw,ox:(a-w*s)/2,oy:(b-600*s)/2});const e=$('stage').style;$('stage').classList.toggle('sm',s<.85);e.setProperty('--tap',Math.max(52,44/s)+'px');e.setProperty('--go',Math.max(57,58/s)+'px');e.width=w+'px';e.transform=rot?`translate(${vw-ST.oy}px,${ST.ox}px) rotate(90deg) scale(${s})`:`translate(${ST.ox}px,${ST.oy}px) scale(${s})`}
 const loc=(x,y)=>ST.rot?[(y-ST.ox)/ST.s,(ST.vw-ST.oy-x)/ST.s]:[(x-ST.ox)/ST.s,(y-ST.oy)/ST.s]; // screen point to stage point
 addEventListener('resize',fit);fit();
 
@@ -912,6 +918,10 @@ document.addEventListener('click',e=>{if(e.detail&&dnRm&&e.target.closest('#over
  if(m){const v=m.dataset.m;if(click3(v,m)||click2(v,m))return;if(v=='snd'){SND=!SND;try{localStorage.setItem('pc-test-sound',SND?'on':'off')}catch(e){}SND?wake():AC&&AC.suspend();return sndText()}return v=='menu'||v=='back'?menu():v=='rooms'?rooms():v=='buy'?buy(m.dataset.k):v=='shutcard'?void($('over').hidden=true):v=='openall'?(S.open=true,save(),menu()):v.startsWith('go')?(G&&menu(),levelCard(+v.slice(2))):start(+v)}
  if(b&&b.dataset.a=='quit')return menu();
  if(b&&e.detail===0&&!(b.dataset.a=='toner'&&G&&G.lv.mode=='hold'||b.dataset.a=='mixcan'))b.dataset.a=='mallet'?selfSwing():act(b.dataset.a,b.dataset.v)});
+let CP=null;addEventListener('pointerdown',e=>{const b=e.isPrimary&&e.pointerType=='touch'&&e.target.closest('#over [data-m],#menu [data-m]');CP=b?{b,id:e.pointerId}:null},true);
+addEventListener('pointercancel',()=>CP=null);addEventListener('click',()=>CP=null,true);
+addEventListener('pointerup',e=>{const c=CP;if(!c||e.pointerId!=c.id)return;const r=c.b.getBoundingClientRect(),n=24;if(e.clientX<r.left-n||e.clientX>r.right+n||e.clientY<r.top-n||e.clientY>r.bottom+n)return void(CP=null);
+ setTimeout(()=>{if(CP==c){CP=null;if(c.b.isConnected&&c.b.getClientRects().length)c.b.click()}},90)});
 // Keyboard: 1 to 6 are the six toners from left to right (hold the key to pour)
 addEventListener('keydown',e=>{if(!e.repeat&&/^[1-6]$/.test(e.key)&&G&&G.rack[e.key-1])act('toner',G.rack[e.key-1],'k'+e.key)});
 addEventListener('keyup',e=>stop('k'+e.key));
@@ -2039,6 +2049,6 @@ function packGo(){const st={};for(const k of PK.pool)st[k]=0;for(const k of PK.o
 home();requestAnimationFrame(loop);
 window.counter={get Z(){return Z},ZS,LZ,TZ,PAR,stepZ,drawZ,home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.20.0", "build": 8, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.21.0", "build": 9, "date": "2026-12-30"}</script>
 <script src="app/app.js"></script>
 </body></html>
