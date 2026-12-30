@@ -198,7 +198,7 @@ img{-webkit-user-drag:none}
 #menu.home .acts button.go{grid-column:1/3;font-size:46px;min-height:104px;border-radius:28px;border-width:4px;animation:pul .9s ease-in-out infinite alternate}#menu.home .acts button.go small{display:block;font:800 19px/1.3 Nunito,sans-serif;text-shadow:none}
 #menu.home .acts .b{font-size:25px;min-height:62px;padding:6px 8px}
 /* map */
-.mapw{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/9;transform:translateY(-50%)}.mapw>img{width:100%;height:100%;display:block;pointer-events:none}
+.mapw{position:absolute;left:0;top:15%;width:100%;aspect-ratio:16/9;transform:translateY(-15%)}.mapw>img:first-child{width:100%;height:100%;display:block;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);width:23%;height:33%;background:none;padding:0;min-height:0;border-radius:26px;color:#fff}
 .pin .pl{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:linear-gradient(#7a3bcc,#4c1c8f);border:3px solid #fff;border-radius:16px;padding:4px 14px 5px;box-shadow:0 5px 0 #2a0d4d,0 9px 12px #0007;white-space:nowrap;font:400 22px/1.1 "Lilita One",Nunito,sans-serif}
 .pin .pl small{font:800 17px/1.25 Nunito,sans-serif}.pin .pl small i{font-style:normal;color:#ffd84d}.pin.shut .pl{background:linear-gradient(#54496a,#352a48);border-color:#cfc6dc}.pin.soon .pl{background:linear-gradient(#17a893,#0b6f68)}
@@ -234,6 +234,26 @@ img{-webkit-user-drag:none}
 .says{display:grid;gap:4px}.says em{font:400 18px/1.2 "Lilita One",Nunito,sans-serif;color:var(--p2);margin-top:3px}.card .says button{background:#efe6fb;color:var(--ink);font-size:17px;min-height:33px;padding:2px 14px;text-align:left;border-radius:11px}.card .says button.on{background:#c9f5ea}.meet .row{margin-top:8px;justify-content:flex-end}
 .fc img.low{top:-62px}
 #hud button{color:#fff;border:3px solid #ffffffd9;border-radius:16px;background:linear-gradient(#a565f2,#6b2fbd 60%,#5a22a6);box-shadow:0 4px 0 #2a0d4d;font:400 21px/1 "Lilita One",Nunito,sans-serif}.slot.out .say{top:156px}
+
+/* Tint Rush branding on the map and the level screens: paint drips, logo, paint can buttons */
+#menu>.top.drp{background:url(art/drips.webp) 50% -12px/780px auto repeat-x;padding-bottom:44px;filter:drop-shadow(0 5px 6px #1c0f2b99)}
+#menu>.top.drp h1,#menu .top.drp .tot,#menu .top.drp .num{color:#fff;text-shadow:-2px -2px 0 #3a1466,2px -2px 0 #3a1466,-2px 2px 0 #3a1466,2px 2px 0 #3a1466,0 4px 0 #3a1466,0 0 10px #3a1466}#menu .top.drp .num,#menu .top.drp .tot i{color:#ffe04d}
+.lgo{pointer-events:none}
+#menu .drp .lgo{position:absolute;left:50%;top:2px;width:158px;margin-left:-79px;filter:drop-shadow(0 4px 5px #0a0214cc)}
+.pin.soon .pl{background:linear-gradient(#17b8a0,#0b6f68)}.pin .pl{border-radius:18px;box-shadow:0 5px 0 #2a0d4d,0 0 0 3px #2a0d4d,0 10px 14px #000a}
+#menu.lvs{background-position:50% 100%}#menu.lvs::before{background:linear-gradient(#3a1466b3,#2a0d4d80 45%,#3a1466cc)}
+#menu.lvs .ch{background:#1c0f2ba6;border-color:#ff4fb2cc;padding-bottom:7px}#menu.lvs .ch.k1{border-color:#2fd3ba}#menu.lvs .ch.k2{border-color:#a565f2}
+#menu.lvs .lv,#menu.lvs .lv.shut,#menu.lvs .lv.boss,#menu.lvs .lv.now,#menu.lvs .lv.now.boss{position:relative;background:url(art/lv-pink.webp) 50% 100%/auto 100% no-repeat;box-shadow:none;border-radius:16px;padding:0;overflow:visible}
+#menu.lvs .k1 .lv{background-image:url(art/lv-teal.webp)}#menu.lvs .k2 .lv{background-image:url(art/lv-purple.webp)}#menu.lvs .lv.boss{background-image:url(art/lv-boss.webp)}#menu.lvs .lv.shut{background-image:url(art/lv-shut.webp);background-size:auto 100%}
+#menu.lvs .lv{display:block;isolation:isolate}#menu.lvs .lv .num{position:absolute;left:0;right:0;top:35%;text-align:center;font-size:36px;line-height:1;color:#4c1c8f}#menu.lvs .lv .st{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:21px;line-height:1;color:#b7a6d4}#menu.lvs .lv .st i{color:#f0a400}
+#menu.lvs .lv.boss .num{color:#fff;text-shadow:0 2px 0 #7a0549}#menu.lvs .lv.boss .st{color:#8c0a58}#menu.lvs .lv.boss .st i{color:#ffe27a}
+#menu.lvs .lv em{position:absolute;left:50%;bottom:-6px;translate:-50% 0;background:linear-gradient(#ffd95a,#e59a00);color:#4a1a00;border-radius:8px;padding:2px 9px 3px;font-size:14px;box-shadow:0 2px 0 #7a4d00;z-index:1}#menu.lvs .lv.shut em{background:#6d5f86;color:#fff;box-shadow:0 2px 0 #1c0f2b}#menu.lvs .lv.boss .st{bottom:15%}
+#menu.lvs .lv.shut .num{color:#ffffffd9;font-size:32px;top:36%;text-shadow:0 2px 0 #1c0f2b}#menu.lvs .lv.shut .lk{position:absolute;left:50%;bottom:13%;translate:-50% 0;height:21px;opacity:.85}
+#menu.lvs .lv.now{z-index:2;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 12px #ffe04d)}
+#menu .drp .lgo.onmap{left:65.5%;margin:0;width:184px}
+#menu.lvs .lv .num{-webkit-text-stroke:6px #fff;paint-order:stroke fill}#menu.lvs .lv.shut .num{-webkit-text-stroke:0}#menu.lvs .lv.boss:not(.shut) .num{-webkit-text-stroke:6px #a3065f;text-shadow:none}
+#menu.lvs .lv.boss:not(.shut){background:none}#menu.lvs .lv.boss:not(.shut)::before{content:"";position:absolute;z-index:-1;inset:-25% -8% 0;background:url(art/lv-boss.webp) 50% 100%/contain no-repeat}
+#menu.lvs .ch>b{justify-content:flex-start;gap:16px;align-items:baseline}
 </style><link rel="stylesheet" href="app/app.css"></head><body>
 <div id="stage">
 <div id="menu"></div>
@@ -1237,12 +1257,12 @@ function home(){const i=nextLevel();
  <img class="duo d1" src="${face('Keisha',0)}" alt=""><img class="duo d2" src="${face('Dale',0)}" alt=""><img class="logo" src="${art('logo')}" alt="Tint Rush">
  <div class="acts"><button class="b go" data-m="play">Play<small>${i<0?'Pick a shop':`${SHOPS[S2.in?2:1].n}, level ${i+1}`}</small></button><button class="b" data-m="map">Shop map</button><button class="b" data-m="crew">Customers</button></div>`)}
 function shopMap(){const o2=open2(),now=S2.in?2:1;
- page('map',`<div class="mapw"><img src="${art('map')}" alt="">${SHOPS.map((s,n)=>{if(!n)return'';const shut=n==2&&!o2,soon=n>2;
+ page('map',`<div class="mapw"><img src="${art('map2')}" alt="">${SHOPS.map((s,n)=>{if(!n)return'';const shut=n==2&&!o2,soon=n>2;
   return`<button class="pin${n==now?' at':''}${shut?' shut':''}${soon?' soon':''}" data-m="${n==1?'in1':n==2?'store2':'look'+n}" style="left:${s.x}%;top:${s.y}%">${n==now?'<svg class="here" viewBox="0 0 58 70" aria-label="You are here"><path d="M29 67C15 47 5 38 5 25a24 24 0 0 1 48 0c0 13-10 22-24 42z" fill="#e5158f" stroke="#fff" stroke-width="5"/><circle cx="29" cy="25" r="9" fill="#fff"/></svg>':''}<span class="pl">${n}. ${s.n}<small>${soon?'Look inside':shut?LOCK+' Beat level 30 first':`<i>★</i> ${sum3(n==1?S.stars:S2.stars)} of 90`}</small></span></button>`}).join('')}</div>
- <div class="top"><button data-m="home">Home</button><h1>Shop map</h1><span class="num">$${S.bank}</span></div>`)}
-function levels(name,LV,ch,st,r,nx,t,bg){BACK=shopMap;$('menu').className='lvs';$('menu').style.backgroundImage=`url(${art(bg)})`;
- $('menu').innerHTML=`<div class="top"><button data-m="map">Map</button><h1>${name}</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button class="big" data-m="rooms">Rooms${(S2.in?RI2.some(x=>canBuy2(x.id)):RI.some(x=>canBuy(x.id)))?' ▲':''}</button></div>`+
- ch.map((c,j)=>`<div class="ch"><b>${c}<span><i>★</i> ${sum3(st.slice(j*10,j*10+10))} of 30</span></b><div class="row10">${LV.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx&&o?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${o?stars(st[i]||0):LOCK}</button>`}).join('')}</div></div>`).join('')}
+ <div class="top drp"><button data-m="home">Home</button><h1>Shop map</h1><img class="lgo onmap" src="${art('logo')}" alt="Tint Rush"><span class="num">$${S.bank}</span></div>`)}
+function levels(name,LV,ch,st,r,nx,t,bg){BACK=shopMap;$('menu').className='lvs';$('menu').style.backgroundImage=`url(${art('menu')})`;
+ $('menu').innerHTML=`<div class="top drp"><button data-m="map">Map</button><h1>${name}</h1><img class="lgo" src="${art('logo')}" alt=""><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button class="big" data-m="rooms">Rooms${(S2.in?RI2.some(x=>canBuy2(x.id)):RI.some(x=>canBuy(x.id)))?' ▲':''}</button></div>`+
+ ch.map((c,j)=>`<div class="ch k${j}"><b>${c}<span><i>★</i> ${sum3(st.slice(j*10,j*10+10))} of 30</span></b><div class="row10">${LV.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx&&o?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${o?stars(st[i]||0):LOCK}</button>`}).join('')}</div></div>`).join('')}
 // ---------- a look inside stores 3 to 6 ----------
 let LK=null;
 function look(n){const s=SHOPS[n];LK={n,l:3,i:{}};
@@ -1272,11 +1292,11 @@ function click3(v,m){
  if(v=='hear'){const n=m.dataset.k,i=+m.dataset.i;if(!SND){SND=true;try{localStorage.setItem('pc-test-sound','on')}catch(e){}wake();sndText()}line(n,i,true);for(const b of document.querySelectorAll('.says button'))b.classList.toggle('on',b==m);document.querySelector('.meet>img').src=face(n,MOODOF(i));return 1}
  if(v=='back'&&BACK!=shopMap&&BACK!=home){const f=BACK;BACK=shopMap;f();return 1}
  return 0}
-['map','menu','logo','store2'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
+['map2','menu','logo','drips','lv-pink','lv-teal','lv-purple','lv-shut','lv-boss','store2'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
 
 home();requestAnimationFrame(loop);
 window.counter={home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.16.0", "build": 4, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.17.0", "build": 5, "date": "2026-12-30"}</script>
 <script src="app/app.js"></script>
 </body></html>
