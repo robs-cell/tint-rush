@@ -180,6 +180,60 @@ img{-webkit-user-drag:none}
 .jr .chip.pat{width:30px}
 .s2 .slot:nth-child(3) .say{top:118px;left:20%}.s2 .slot:nth-child(3) .say::before{display:none}
 .ri[data-r=camera] .rt,.ri[data-r=phone] .rt{bottom:-52px}.ri[data-r=sign] .rt{bottom:-26px}
+/* ---------- home, shop map, levels, customers: one look in Tint Rush purple ---------- */
+:root{--p1:#3a1466;--p2:#5b23a0;--p3:#8a45e0;--mag:#e5158f;--tealx:#12b39b}
+#menu{position:relative;padding:0;gap:0;background:#1c0f2b;color:#fff;overflow:hidden}
+#menu>.top,#rooms .top{position:absolute;inset:0 0 auto;z-index:5;padding:5px 16px;min-height:64px;gap:12px;background:linear-gradient(#1c0f2be6,#1c0f2b99 65%,transparent);color:#fff;pointer-events:none}
+#menu>.top>*{pointer-events:auto}#menu>.top h1{color:#fff;font-size:38px;text-shadow:0 3px 0 #1c0f2b,0 0 14px #1c0f2b}#menu .top .num,#rooms .top .num{color:#ffd84d;font-size:32px;text-shadow:0 2px 0 #1c0f2b}#menu .top .tot{font-size:23px}#menu .top .tot i{color:#ffd84d}
+#menu .top h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;flex:none;opacity:0}#menu .top .gap{flex:1}
+#menu button.b,#menu .top button:not(#appver),#rooms .top button,.card .row button,.big{border-radius:18px;color:#fff;border:3px solid #ffffffd9;background:linear-gradient(#a565f2,#6b2fbd 60%,#5a22a6);box-shadow:0 5px 0 #2a0d4d,0 8px 12px #0006;text-shadow:0 2px 0 #2a0d4d99;font:400 24px/1.05 "Lilita One",Nunito,sans-serif;min-height:52px;padding:6px 20px;white-space:nowrap}
+#menu .top button.big,.card .row button.big,#menu button.go{background:linear-gradient(#ff4fb2,#e5158f 55%,#c40a78);box-shadow:0 5px 0 #7a0549,0 8px 12px #0006}
+#menu button:active,.card .row button:active,#rooms .top button:active{translate:0 4px;box-shadow:0 1px 0 #2a0d4d}
+#menu .top button[data-m=snd]{font-size:20px}#menu #appver{border-radius:16px;background:#ffffffe6}
+#menu>.bgp{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;pointer-events:none}
+/* home */
+.home .logo{position:absolute;left:50%;top:26px;width:500px;margin-left:-262px;pointer-events:none;filter:drop-shadow(0 10px 14px #0a0214aa);animation:lg 3.2s ease-in-out infinite alternate}@keyframes lg{from{transform:rotate(-1.2deg)}to{transform:translateY(-6px) rotate(1deg)}}
+.home .duo{position:absolute;bottom:-14px;height:366px;pointer-events:none;filter:drop-shadow(0 8px 12px #0a021499);transform-origin:50% 100%;animation:brea 1.7s ease-in-out infinite alternate}.home .d1{left:3.5%}.home .d2{right:3.5%;animation-delay:-.8s}
+.home .acts{position:absolute;left:50%;bottom:22px;width:420px;margin-left:-210px;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#menu.home .acts button.go{grid-column:1/3;font-size:46px;min-height:104px;border-radius:28px;border-width:4px;animation:pul .9s ease-in-out infinite alternate}#menu.home .acts button.go small{display:block;font:800 19px/1.3 Nunito,sans-serif;text-shadow:none}
+#menu.home .acts .b{font-size:25px;min-height:62px;padding:6px 8px}
+/* map */
+.mapw{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/9;transform:translateY(-50%)}.mapw>img{width:100%;height:100%;display:block;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:23%;height:33%;background:none;padding:0;min-height:0;border-radius:26px;color:#fff}
+.pin .pl{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:linear-gradient(#7a3bcc,#4c1c8f);border:3px solid #fff;border-radius:16px;padding:4px 14px 5px;box-shadow:0 5px 0 #2a0d4d,0 9px 12px #0007;white-space:nowrap;font:400 22px/1.1 "Lilita One",Nunito,sans-serif}
+.pin .pl small{font:800 17px/1.25 Nunito,sans-serif}.pin .pl small i{font-style:normal;color:#ffd84d}.pin.shut .pl{background:linear-gradient(#54496a,#352a48);border-color:#cfc6dc}.pin.soon .pl{background:linear-gradient(#17a893,#0b6f68)}
+.pin .no{position:absolute;left:50%;bottom:52px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#fff;color:var(--p1);font:400 24px/38px "Lilita One",sans-serif;box-shadow:0 3px 0 #2a0d4d88}
+.pin.at{z-index:4}.pin .here{position:absolute;left:50%;top:8px;width:58px;height:70px;margin-left:-29px;animation:hop .5s ease-out infinite alternate;filter:drop-shadow(0 6px 4px #0007)}.pin .lk{height:20px;vertical-align:-3px}
+/* levels */
+#menu.lvs{background-size:cover;background-position:50% 60%;padding:70px 18px 14px;gap:10px}#menu.lvs::before{content:"";position:absolute;inset:0;background:linear-gradient(#3a1466d9,#5b23a099 50%,#3a1466e6)}
+#menu.lvs .ch{position:relative;gap:4px;background:#1c0f2b8c;border:2.5px solid #ffffff40;border-radius:20px;padding:5px 10px 11px}#menu.lvs .ch>b{align-self:stretch;display:flex;justify-content:space-between;background:none;color:#fff;font:400 21px/1.25 "Lilita One",Nunito,sans-serif;padding:0 4px}#menu.lvs .ch>b span{font:800 18px/1.5 Nunito,sans-serif}#menu.lvs .ch>b i{font-style:normal;color:#ffd84d}
+#menu .lv{border-radius:18px;background:linear-gradient(#fff,#e9dcfb);box-shadow:0 5px 0 #2a0d4d;color:var(--p1)}#menu .lv .num{font-size:42px;color:var(--p2)}#menu .lv .st{color:#cdbfe0}#menu .lv .st i{color:#f0a400}
+#menu .lv.boss{background:linear-gradient(#ff7cc4,#e5158f)}#menu .lv.boss .num{color:#fff;font-size:38px}#menu .lv.boss em{color:#fff}#menu .lv.boss .st{color:#8c0a58}#menu .lv.boss .st i{color:#ffe27a;text-shadow:0 1px 2px #5a0036}
+#menu .lv.shut{background:#ffffff2e;box-shadow:0 5px 0 #0004}#menu .lv.shut .num{color:#ffffffb8;font-size:32px}#menu .lv.shut em{color:#ffffffb8}#menu .lv.shut .st{display:none}#menu .lv .lk{height:22px;opacity:.75}
+#menu .lv.now{outline:0;background:linear-gradient(#3fe0c5,#0f9f8a);box-shadow:0 5px 0 #07554b,0 0 0 4px #fff,0 0 22px 6px #3fe0c5aa}#menu .lv.now .num{color:#fff}#menu .lv.now .st{color:#07695d}#menu .lv.now.boss{background:linear-gradient(#ff7cc4,#e5158f)}
+/* cards */
+#over{background:#1c0f2bd1}.card{position:relative;border:5px solid #fff;background:linear-gradient(#fff,#f4ebff);border-radius:30px;box-shadow:0 0 0 5px var(--p2),0 18px 40px #0009;padding:0 34px 24px;animation:cin .28s cubic-bezier(.3,1.5,.5,1)}@keyframes cin{from{transform:scale(.86)}}
+.card h2{display:block;width:max-content;max-width:calc(100% + 20px);margin:-30px auto 12px;background:linear-gradient(#8a45e0,#5b23a0);color:#fff;border:4px solid #fff;border-radius:20px;padding:9px 30px 11px;font-size:36px;box-shadow:0 5px 0 #2a0d4d}.card .nw{background:#dff7f1;color:#0a5f56}
+.card button:not(.big){background:var(--steel)}.card .row button:not(.big){background:linear-gradient(#a565f2,#6b2fbd 60%,#5a22a6)}.card .two button:not(.big){background:#efe6fb}.card .num{color:var(--p2)}
+.res .st i{display:inline-block;animation:sp .5s cubic-bezier(.3,1.8,.5,1) both}.res .st i:nth-child(2){animation-delay:.25s}.res .st i:nth-child(3){animation-delay:.5s}@keyframes sp{from{transform:scale(0) rotate(-90deg)}}
+.res .peep{position:absolute;right:calc(100% - 46px);bottom:-6px;height:300px;pointer-events:none;filter:drop-shadow(0 8px 10px #0007)}#over .res{max-width:660px;translate:70px 0}
+/* a look inside the stores that are still being built */
+.look .bgp,.crew .bgp{width:100%;height:100%;object-fit:cover;object-position:50% 78%}.look .ctr{position:absolute;inset:auto 0 0;height:282px;width:100%;z-index:2;pointer-events:none}
+.look .ppl{position:absolute;inset:64px 3% auto;height:300px;display:grid;grid-template-columns:repeat(4,1fr);z-index:1}.look .ppl button{position:relative;background:none;padding:0;min-height:0;height:100%}.look .ppl img{position:absolute;left:50%;top:26px;height:330px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 8px #0006)}
+.look .ppl b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3}.nm{background:linear-gradient(#7a3bcc,#4c1c8f);color:#fff;border:2.5px solid #fff;border-radius:12px;padding:1px 14px 2px;font:400 21px/1.2 "Lilita One",Nunito,sans-serif}
+.look .bub{position:absolute;z-index:6;left:50%;top:66px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:18px;padding:7px 20px;font-size:23px;font-weight:800;box-shadow:0 5px 12px #0007;white-space:nowrap}
+.look .toys{position:absolute;z-index:3;left:4%;right:4%;top:318px;height:92px;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}.look .toys img{max-height:92px;max-width:205px;filter:drop-shadow(0 6px 4px #0008)}
+.look .shelf{position:absolute;z-index:3;left:5%;right:5%;top:430px;height:134px;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}.look .shelf img{max-height:122px;max-width:118px;filter:drop-shadow(0 5px 4px #0008)}
+.soonp{background:linear-gradient(#17a893,#0b6f68);border:2.5px solid #fff;border-radius:14px;padding:5px 14px;font:800 18px/1.2 Nunito,sans-serif;white-space:nowrap}
+#rooms .lvb{display:flex;gap:8px}#rooms .lvb .on{background:linear-gradient(#ff4fb2,#e5158f 55%,#c40a78)}#pan .fx{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 6px 5px #1c0f2b66)}
+/* customers */
+#menu.crew{padding:72px 18px 14px}.crew .bgp{filter:brightness(.55)}.grid9{position:relative;flex:1;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(9,minmax(0,1fr));gap:9px}
+.fc{position:relative;overflow:hidden;padding:0;min-height:0;border-radius:20px;border:3px solid #fff;background:linear-gradient(#c79bff,#6b2fbd);box-shadow:0 5px 0 #2a0d4d}.fc.c3{background:linear-gradient(#ff9fd4,#a3167a)}.fc.c4{background:linear-gradient(#ffa08e,#b52a1c)}.fc.c5{background:linear-gradient(#8fd6ff,#1c62a8)}.fc.c6{background:linear-gradient(#8ff0dc,#0d8371)}
+.fc img{position:absolute;left:50%;top:7px;height:168%;transform:translateX(-50%);pointer-events:none}.fc span{position:absolute;inset:auto 0 0;background:#1c0f2bd1;color:#fff;font:400 20px/1.35 "Lilita One",Nunito,sans-serif}
+#over .card.meet{max-width:900px;display:grid;grid-template-columns:270px 1fr;gap:0 24px;text-align:left;padding-bottom:18px}.meet h2{grid-column:1/3}.meet>img{height:380px;justify-self:center;align-self:end;margin-bottom:-18px;max-width:300px;object-fit:contain;object-position:50% 100%}
+.says{display:grid;gap:4px}.says em{font:400 18px/1.2 "Lilita One",Nunito,sans-serif;color:var(--p2);margin-top:3px}.card .says button{background:#efe6fb;color:var(--ink);font-size:17px;min-height:33px;padding:2px 14px;text-align:left;border-radius:11px}.card .says button.on{background:#c9f5ea}.meet .row{margin-top:8px;justify-content:flex-end}
+.fc img.low{top:-62px}
+#hud button{color:#fff;border:3px solid #ffffffd9;border-radius:16px;background:linear-gradient(#a565f2,#6b2fbd 60%,#5a22a6);box-shadow:0 4px 0 #2a0d4d;font:400 21px/1 "Lilita One",Nunito,sans-serif}.slot.out .say{top:156px}
 </style><link rel="stylesheet" href="app/app.css"></head><body>
 <div id="stage">
 <div id="menu"></div>
@@ -199,6 +253,8 @@ img{-webkit-user-drag:none}
 <div id="over" hidden></div>
 </div>
 <script src="art/sounds.js"></script>
+<script async src="art/voices-1.js"></script>
+<script async src="art/voices-2.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
@@ -374,13 +430,21 @@ function drawFx(dt){if(!FX.length)return put($('fx'),'');let o='';FX=FX.filter(p
  put($('fx'),o)}
 // The bang itself, made in code: a low thump, a slap, and the ring of a steel lid
 let AC=null,SND=true;try{SND=localStorage.getItem('pc-test-sound')!='off'}catch(e){}
-const sndText=()=>{$('snd').textContent=SND?'Sound on':'Sound off'};
+const sndText=()=>{for(const b of document.querySelectorAll('[data-m=snd]'))b.textContent=SND?'Sound on':'Sound off'};
 // Recorded sounds live in art/sounds.js. Loops start and stop with what is on the counter.
 const BUF={},LOOP={},VOX={Dale:['m',1.06],Tony:['m',.92],Walt:['m',.84],Hank:['m',.8],Andre:['m',.99],Marge:['w',.88],Keisha:['w',1],Jo:['w',1.1],Rosa:['w',.94],Mei:['w',1.16],Ellie:['w',1.05]};
 function wake(){if(!SND)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const Q=window.SOUNDS||{};for(const k in Q)if(typeof Q[k]=='string'){const b=atob(Q[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);AC.decodeAudioData(u.buffer,x=>BUF[k]=x,()=>{})}}if(AC.state!='running'&&!document.hidden)AC.resume()}catch(e){}}
 for(const n of['pointerdown','pointerup','click','keydown'])addEventListener(n,wake,true);
 function play(k,vol=1,rate=1){if(!SND||!AC||!BUF[k])return false;try{const n=AC.createBufferSource(),g=AC.createGain();n.buffer=BUF[k];n.playbackRate.value=rate;g.gain.value=vol;n.connect(g).connect(AC.destination);n.start();PLAYED.push(k);if(PLAYED.length>400)PLAYED.shift()}catch(e){}return true}
-const PLAYED=[],voice=(c,k)=>{const v=VOX[c.w.n]||['m',1];play(k+'-'+v[0],.7,v[1])};
+const PLAYED=[],voice=(c,k,i)=>{if(line(c.w.n,i,i>6))return true;const v=VOX[c.w.n]||['m',1];play(k+'-'+v[0],.7,v[1])};
+// Spoken lines (art/voices-1.js and -2.js). One person talks at a time; if somebody already is, the short sound plays instead.
+const SAID=new Map();let TALK={n:null,end:0,id:0};
+function line(who,i,cut){const V=window.VOICES&&VOICES[who];if(!SND||!AC||!V)return false;const now=AC.currentTime;if(!cut&&now<TALK.end)return false;
+ if(TALK.n)try{TALK.n.stop()}catch(e){}
+ const k=who+i,id=TALK.id+1;TALK={n:null,end:now+1.5,id};
+ const go=b=>{if(TALK.id!=id||!SND)return;try{const n=AC.createBufferSource(),g=AC.createGain();n.buffer=b;g.gain.value=1;n.connect(g).connect(AC.destination);n.start();TALK.n=n;TALK.end=AC.currentTime+b.duration;PLAYED.push(k);if(PLAYED.length>400)PLAYED.shift()}catch(e){}};
+ if(SAID.has(k))go(SAID.get(k));else{const s=atob(V.s[i]),u=new Uint8Array(s.length);for(let j=0;j<s.length;j++)u[j]=s.charCodeAt(j);AC.decodeAudioData(u.buffer,b=>{if(SAID.size>30)SAID.delete(SAID.keys().next().value);SAID.set(k,b);go(b)},()=>{TALK.end=0})}
+ return true}
 function hum(k,on,vol,rate=1){on=on&&SND&&AC&&BUF[k];const l=LOOP[k];
  if(on&&!l){const n=AC.createBufferSource(),g=AC.createGain();n.buffer=BUF[k];n.loop=true;n.loopStart=.15;n.loopEnd=.15+window.SOUNDS[k+'P'];g.gain.value=0;g.gain.setTargetAtTime(vol,AC.currentTime,.03);n.connect(g).connect(AC.destination);n.start(0,.15);LOOP[k]={n,g};PLAYED.push(k)}
  else if(!on&&l){l.g.gain.setTargetAtTime(0,AC.currentTime,.04);l.n.stop(AC.currentTime+.3);LOOP[k]=null}
@@ -485,7 +549,7 @@ function finish(c){
  const good=skill?c.q==2:f>.62;let bonus=0;
  if(good){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);if(G.streak>1)bonus=Math.round(c.base*.1*Math.min(5,G.streak-1))}else if(!c.q||!skill)G.streak=0;
  pay+=bonus;G.money+=pay;G.served++;if(skill&&c.q==2)G.perf++;
- c.pay=pay;c.end=c.q==2?0:c.q?1:3;c.out=1.3;play('cash',.7);if(c.q==2||c.q&&!skill)voice(c,'happy');else if(!c.q)voice(c,'huff');
+ c.pay=pay;c.end=c.q==2?0:c.q?1:3;c.out=1.3;play('cash',.7);if(c.q==2||c.q&&!skill)voice(c,'happy',(c.q==2?3:0)+rnd(3));else if(!c.q)voice(c,'huff',7);
  c.say=(c.prob=='owner'?`${['Hmm. ','Not bad. ','Nice work! ','That’s how it’s done! '][c.won]}`:c.prob=='judge'?['No. Not even close. ','I said perfect. ','Best in show! '][c.q]:skill?['A bit off. ','Good match! ','Perfect! '][c.q]:pick(['Thanks! ','Great! ']))+'$'+pay+(bonus?`, streak +$${bonus}`:'');c.sayT=9;
 }
 function changeMind(s,c){ // quart becomes a gallon: same paint in the can, but now a quarter of what is needed
@@ -512,9 +576,9 @@ function step(dt){
  g.cust.forEach((c,i)=>{if(!c)return;
   if(c.sayT>0&&(c.sayT-=dt)<=0)c.say='';
   if(c.out){if((c.out-=dt)<=0)g.cust[i]=null;return}
-  c.p-=dt*(c.cans&&c.cans.some(n=>n.st!='wait'&&n.st!='has')?(g.s2&&pk('shaker')=='b'&&c.cans.some(n=>n.st=='done')?0:WORK):1);if(c.calm>0)c.calm-=dt;if(c.p>c.max*.4)c.huf=0;else if(!c.huf&&c.p<c.max*.3){c.huf=1;voice(c,'huff')}
+  c.p-=dt*(c.cans&&c.cans.some(n=>n.st!='wait'&&n.st!='has')?(g.s2&&pk('shaker')=='b'&&c.cans.some(n=>n.st=='done')?0:WORK):1);if(c.calm>0)c.calm-=dt;if(c.p>c.max*.4)c.huf=0;else if(!c.huf&&c.p<c.max*.3){c.huf=1;voice(c,'huff',6)}
   if(!c.cof&&c.p<c.max*.25&&c.p>0&&has('coffee')>1){c.cof=1;c.p+=c.max*.15*(has('coffee')-1);c.calm=.9;speak(c,'Mmm, free coffee.',2)}
-  if(c.p<=0){c.out=1.3;c.end=4;voice(c,'huff');c.say='I’m leaving!';c.sayT=9;g.lost++;g.streak=0;if(g.s2)g.gs=0;
+  if(c.p<=0){c.out=1.3;c.end=4;c.say=voice(c,'huff',8)?VOICES[c.w.n].t[8]:'I’m leaving!';c.sayT=9;g.lost++;g.streak=0;if(g.s2)g.gs=0;
    if(g.scale&&g.scale.c==c.id){g.scale=null;hold=0;tell(`${c.w.n} left. That can went in the bin.`);if(g.s2)g.waste++}
    g.shk=g.shk.map(s=>{if(s&&s.c==c.id){tell(`${c.w.n} left. That can went in the bin.`);if(g.s2)g.waste++;return null}return s})}
  });
@@ -687,14 +751,12 @@ const TOPS=[[.76,.58,.35],[.84,.64,.38],[.92,.7,.42]]; // share of the possible 
 function end(){if(G.s2)return end2();
  G.over=true;letGo(null,true);const i=G.i,earned=Math.max(0,G.money),f=G.money/G.max,TOP=TOPS[i/10|0],n=f>=TOP[0]?3:f>=TOP[1]?2:f>=TOP[2]?1:0,wasOpen=reached();const early=n&&!G.late?Math.floor(G.clk/2):0;S.bank+=earned+early;if(n>(S.stars[i]||0))S.stars[i]=n;save();
  const fresh=RI.filter(r=>r.at>wasOpen&&r.at<=reached()),l=G.lv;
- $('over').innerHTML=`<div class="card"><h2>${G.late&&!n?'Out of time':n?(G.late?'Closing time':l.boss?'Boss beaten!':'Counter closed'):'Rough shift'}</h2>${stars(n)}<div class="num">$${G.money}</div><p>${G.served} served${G.lost?`, ${G.lost} walked out`:G.late?'':', nobody walked out'}${l.mode!='tap'?`, ${G.perf} perfect`:''}${G.bestStreak>1?`, best streak ${G.bestStreak}`:''}</p>${G.late?`<p><b>Time ran out with ${G.late} customer${G.late>1?'s':''} left.</b></p>`:early?`<p><span class="nw">Done with ${mmss(G.clk)} to spare: +$${early}</span></p>`:''}${n?'':'<p><b>You need one star to open the next level.</b></p>'}${fresh.length?`<p><span class="nw">New in your rooms: ${fresh.map(r=>r.n.toLowerCase()).join(' and ')}</span></p>`:''}<div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI.some(r=>canBuy(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&reached()>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:i==29&&n?'<button class="big" data-m="store2">Second store</button>':''}</div></div>`;
+ $('over').innerHTML=`<div class="card res r${n}">${peep(n)}<h2>${G.late&&!n?'Out of time':n?(G.late?'Closing time':l.boss?'Boss beaten!':'Counter closed'):'Rough shift'}</h2>${stars(n)}<div class="num">$${G.money}</div><p>${G.served} served${G.lost?`, ${G.lost} walked out`:G.late?'':', nobody walked out'}${l.mode!='tap'?`, ${G.perf} perfect`:''}${G.bestStreak>1?`, best streak ${G.bestStreak}`:''}</p>${G.late?`<p><b>Time ran out with ${G.late} customer${G.late>1?'s':''} left.</b></p>`:early?`<p><span class="nw">Done with ${mmss(G.clk)} to spare: +$${early}</span></p>`:''}${n?'':'<p><b>You need one star to open the next level.</b></p>'}${fresh.length?`<p><span class="nw">New in your rooms: ${fresh.map(r=>r.n.toLowerCase()).join(' and ')}</span></p>`:''}<div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI.some(r=>canBuy(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&reached()>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:i==29&&n?'<button class="big" data-m="store2">Second store</button>':''}</div></div>`;
  $('over').hidden=false;
 }
 function menu(){if(S2.in)return menu2();
  letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached(),nx=L.findIndex((_,i)=>!S.stars[i]),t=S.stars.reduce((a,b)=>a+(b||0),0);
- $('menu').innerHTML=`<div class="top"><h1>First paint store</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button data-m="store2">Second store</button><button class="big" data-m="rooms">Rooms</button></div>`+
-  CH.map((c,j)=>`<div class="ch"><b>${c}</b><div class="row10">${L.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${stars(S.stars[i]||0)}</button>`}).join('')}</div></div>`).join('');
-}
+ levels('First paint store',L,CH,S.stars,r,nx,t,'wall')}
 function levelCard(i){if(S2.in)return levelCard2(i);const l=L[i],o=i<reached();
  $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p><p><b>${l.n} customer${l.n>1?'s':''}, ${mmss(TIME[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S.open?'':'<button data-m="openall">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
 // ---------- rooms ----------
@@ -806,7 +868,7 @@ addEventListener('pointerup',e=>letGo(e));addEventListener('pointercancel',e=>le
 for(const[o,n]of[[window,'blur'],[document,'visibilitychange']])o.addEventListener(n,()=>{letGo(null,true);stop()});
 document.addEventListener('contextmenu',e=>{if(G)e.preventDefault()});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),b=e.target.closest('[data-a]');
- if(m){const v=m.dataset.m;if(click2(v,m))return;if(v=='snd'){SND=!SND;try{localStorage.setItem('pc-test-sound',SND?'on':'off')}catch(e){}SND?wake():AC&&AC.suspend();return sndText()}return v=='menu'||v=='back'?menu():v=='rooms'?rooms():v=='buy'?buy(m.dataset.k):v=='shutcard'?void($('over').hidden=true):v=='openall'?(S.open=true,save(),menu()):v.startsWith('go')?(G&&menu(),levelCard(+v.slice(2))):start(+v)}
+ if(m){const v=m.dataset.m;if(click3(v,m)||click2(v,m))return;if(v=='snd'){SND=!SND;try{localStorage.setItem('pc-test-sound',SND?'on':'off')}catch(e){}SND?wake():AC&&AC.suspend();return sndText()}return v=='menu'||v=='back'?menu():v=='rooms'?rooms():v=='buy'?buy(m.dataset.k):v=='shutcard'?void($('over').hidden=true):v=='openall'?(S.open=true,save(),menu()):v.startsWith('go')?(G&&menu(),levelCard(+v.slice(2))):start(+v)}
  if(b&&b.dataset.a=='quit')return menu();
  if(b&&e.detail===0&&!(b.dataset.a=='toner'&&G&&G.lv.mode=='hold'||b.dataset.a=='mixcan'))b.dataset.a=='mallet'?selfSwing():act(b.dataset.a,b.dataset.v)});
 // Keyboard: 1 to 6 are the six toners from left to right (hold the key to pour)
@@ -1093,7 +1155,7 @@ function useReturn(){if(!G.ret)return;if(G.scale)return tell('There’s already 
  G.act=c.id;act('size','Quart');if(G.scale&&G.scale.c==c.id){G.scale.a[k]=G.ret.a;G.scale.seq=[k];G.scale.last=k;G.ret=null;G.money+=15;tell('Saved it! +$15. Now add the rest.',3)}}
 // ---------- menu bits ----------
 const WHO2=[...WHO];
-const open2=()=>S2.in||!!S.stars[29];
+const open2=()=>S2.in||S2.seen||!!S.stars[29]||S2.stars.some(Boolean);
 function store2Card(){$('over').innerHTML=`<div class="card"><h2>Body shop supply</h2><p>Phones ring, a delivery van leaves on time, and people still walk in. 30 new levels.</p><p><b>Opens when you beat level 30 of the first store.</b></p><div class="row"><button data-m="shutcard">Back</button><button data-m="in2">Open it now (test)</button></div></div>`;$('over').hidden=false}
 const POS2={shaker:[125,560,[118,132,138],2],scale:[325,565,[110,115,120],3],machine:[560,565,[150,155,160],2],camera:[624,173,[52,52,52],1],gen:[1185,592,[130,130,130],3],phone:[964,173,[100,100,100],1],board:[950,372,[190,195,200],1],table:[965,588,[250,260,270],3],van:[1366,512,[320,320,320],2],sign:[1112,322,[92,92,92],1]};
 const DECO2=[];
@@ -1117,15 +1179,14 @@ const TOPS2=[[.82,.6,.34],[.86,.62,.36],[.88,.64,.36]];
 function end2(){const g=G,l=g.lv,i=g.i;g.over=true;letGo(null,true);const earned=Math.max(0,g.money),gl=goal(g),f=g.money/Math.max(1,g.max),top=TOPS2[i/10|0];
  let n=f>=top[0]?3:f>=top[1]?2:f>=top[2]?1:0;const cap=gl&&!gl.ok&&n==3;if(cap)n=2;const bonus=gl&&gl.ok&&n?60:0,early=n&&!g.late?Math.floor(g.clk/2):0,was=reached2();
  S.bank+=earned+early+bonus;if(n>(S2.stars[i]||0))S2.stars[i]=n;save2();const now=reached2(),fresh=RI2.filter(r=>r.at>was&&r.at<=now);
- $('over').innerHTML=`<div class="card"><h2>${g.late&&!n?'Out of time':n?(g.late?'Closing time':l.boss?'Boss beaten!':'Shift done'):'Rough shift'}</h2>${stars(n)}<div class="num">$${g.money}</div>
+ $('over').innerHTML=`<div class="card res r${n}">${peep(n)}<h2>${g.late&&!n?'Out of time':n?(g.late?'Closing time':l.boss?'Boss beaten!':'Shift done'):'Rough shift'}</h2>${stars(n)}<div class="num">$${g.money}</div>
  <p>${g.served} served${g.lost?`, ${g.lost} walked out`:''}${g.njobs?`, ${g.jobs.filter(j=>j.in).length} of ${g.njobs} on the van`:''}, ${g.perf} perfect${g.missed?`, ${g.missed} missed call${g.missed>1?'s':''}`:''}</p>
  ${gl?`<p><span class="nw" style="${gl.ok?'background:#bdf0cf':''}">${gl.ok?'Goal met':'Goal missed'}: ${gl.t}${bonus?` +$${bonus}`:''}</span>${cap?'<br>Meet the goal for the third star.':''}</p>`:''}
  ${g.late?`<p><b>Time ran out with ${g.late} order${g.late>1?'s':''} left.</b></p>`:early?`<p><span class="nw">Done with ${mmss(g.clk)} to spare: +$${early}</span></p>`:''}${n?'':'<p><b>You need one star to open the next level.</b></p>'}${fresh.length?`<p><span class="nw">New in your rooms: ${fresh.map(r=>r.n.toLowerCase()).join(' and ')}</span></p>`:''}
  <div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI2.some(r=>canBuy2(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&now>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:''}</div></div>`;
  $('over').hidden=false}
 function menu2(){letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached2(),nx=L2.findIndex((_,i)=>!S2.stars[i]),t=S2.stars.reduce((a,b)=>a+(b||0),0);
- $('menu').innerHTML=`<div class="top"><h1>Body shop supply</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button data-m="in1">First store</button><button class="big" data-m="rooms">Rooms</button></div>`+
- CH2.map((c,j)=>`<div class="ch"><b>${c}</b><div class="row10">${L2.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${stars(S2.stars[i]||0)}</button>`}).join('')}</div></div>`).join('')}
+ levels('Body shop supply',L2,CH2,S2.stars,r,nx,t,'store2')}
 function levelCard2(i){const l=L2[i],o=i<reached2();
  $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S2.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p>${l.goal?`<p><span class="nw" style="background:#bdf0cf">Goal for the third star</span> ${l.goal.t}</p>`:''}<p><b>${l.n} walk-in${l.n>1?'s':''}${l.calls?`, ${l.calls} phone order${l.calls>1?'s':''}`:''}, ${mmss(TIME2[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached2()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S2.open?'':'<button data-m="openall2">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
 
@@ -1143,7 +1204,7 @@ function thing2(id){const r=RB2[id],l=lvl2(id),c=cost2(id),u=open2r(id),no=c>S.b
 function buy2(id,p){if(!canBuy2(id))return;S.bank-=cost2(id);S2.items[id]=lvl2(id)+1;if(p)S2.pick[id]=p;save2();thunk(2,true);rooms2();const e=$('pan').querySelector(`[data-r="${id}"]`);e.classList.add('pop');$('rtip').textContent=`${RB2[id].n}: ${RB2[id].fx(lvl2(id))}.`}
 function click2(v,m){
  if(v=='store2'){if(open2()){S2.in=true;save2();menu2()}else store2Card();return 1}
- if(v=='in2'){S2.in=true;save2();menu2();return 1}
+ if(v=='in2'){S2.in=S2.seen=true;save2();menu2();return 1}
  if(v=='in1'){S2.in=false;save2();menu();return 1}
  if(v=='openall2'){S2.open=true;save2();menu2();return 1}
  if(v=='buy2'){buy2(m.dataset.k,m.dataset.p);return 1}
@@ -1152,9 +1213,70 @@ function click2(v,m){
 [...['van','phone','machine','camera'].flatMap(n=>[1,2,3].map(l=>`r2-${n}-${l}`)),'clear'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
 
 function loop(t){if(G&&!G.over){const dt=Math.min(.05,Math.max(0,(t-last)/1000));step(dt);if(G){draw();drawFx(dt)}}hums();last=t;requestAnimationFrame(loop)}
-menu();requestAnimationFrame(loop);
-window.counter={S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
+// =====================================================================
+// Home, shop map, level menus, a look inside the coming stores, and the customers
+// =====================================================================
+const LOCK='<svg class="lk" viewBox="0 0 20 22" aria-hidden="true"><path d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/><rect x="2" y="9.5" width="16" height="12" rx="3" fill="#fff"/></svg>';
+const SHOPS=[null,{n:'First paint store',x:21.5,y:59.5},{n:'Body shop supply',x:51,y:62.5},
+ {n:'Custom color studio',x:80,y:62,ppl:['Vivienne','Rico','Zane','Priya'],toys:['p3-coupe','p3-sedan','p3-pickup','p3-wagon'],shelf:['p3-gun','p3-card','p3-silver','p3-gold','p3-purple','p3-shift','p3-photo','p3-mag'],
+  it:[['rack','Spray gun rack',190,255,230],['flake','Flake jar shelf',520,240,230],['air','Air compressor',400,560,300],['booth','Light booth',975,455,240]],fx:[['p3-coupe',1315,570,520]]},
+ {n:'Race track trailer',x:80,y:32,ppl:['Mack','Dani','Boomer','Trish'],toys:['p4-stock','p4-short','p4-drag','p4-rally'],shelf:['p4-spray','p4-cap','p4-check','p4-yellow','p4-hardblue','p4-hardred','p4-crate','p4-fender'],
+  it:[['shelf','Goods shelf',170,440,270],['filler','Spray can filler',430,440,200],['board','Race board',650,440,215],['light','Work light',900,500,190],['trailer','Paint trailer',1260,560,520]],fx:[]},
+ {n:'Marina store',x:52,y:29,ppl:['Sal','Colette','Finn','Sterling'],toys:['p5-fishing','p5-tug','p5-sail','p5-yacht'],shelf:['p5-pail','p5-paddle','p5-stick','p5-hardener','p5-twin','p5-grit','p5-gull','p5-gullfly'],
+  it:[['thermo','Thermometer',130,215,135],['radio','Captain’s radio',420,215,190],['drill','Mixing drill',190,535,195],['pump','Hardener pump',470,535,215],['chest','Ice chest',930,540,250],['cart','Dock cart',1290,560,320]],fx:[['p5-gull',1100,292,78]]},
+ {n:'The flagship',x:23,y:24.5,ppl:['Kip','Bev','Earl','Nadia'],toys:['p6-van','p6-hatch','p6-truck','p6-coupe-1','p6-coupe-2','p6-coupe-3'],shelf:[],
+  it:[['counter','Showroom counter',250,560,400],['pickup','Pickup shelf',250,330,240],['rules','Order board',790,215,290],['robot','Mixing robot',660,520,240],['table','Helper’s table',930,540,260],['window','Drive-up window',1385,430,290]],fx:[]}];
+const TEAM=Object.fromEntries([...WHO.map(w=>[w.n,1]),...[3,4,5,6].flatMap(n=>SHOPS[n].ppl.map(p=>[p,n]))]);
+const face=(n,m)=>art(n.toLowerCase()+'-'+m),sum3=a=>a.reduce((x,y)=>x+(y||0),0);
+function page(cls,html,back){letGo(null,true);G=null;$('game').hidden=$('over').hidden=$('rooms').hidden=true;$('menu').hidden=false;$('menu').className=cls;$('menu').style.backgroundImage='';$('menu').innerHTML=html;BACK=back||home;sndText()}
+let BACK=()=>home();
+const peep=n=>`<img class="peep" src="${person(pick(WHO),n>2?0:n?1:4)}" alt="">`;
+const nextLevel=()=>{const s=S2.in?S2.stars:S.stars,r=S2.in?reached2():reached();for(let i=0;i<r;i++)if(!s[i])return i;return -1};
+function home(){const i=nextLevel();
+ page('home',`<img class="bgp" src="${art('menu')}" alt="" style="width:max(100%,1068px)"><div class="top"><h1 class="sr">Tint Rush</h1><span class="gap"></span><span class="tot"><i>★</i> ${sum3(S.stars)+sum3(S2.stars)}</span><span class="num">$${S.bank}</span><button data-m="snd"></button></div>
+ <img class="duo d1" src="${face('Keisha',0)}" alt=""><img class="duo d2" src="${face('Dale',0)}" alt=""><img class="logo" src="${art('logo')}" alt="Tint Rush">
+ <div class="acts"><button class="b go" data-m="play">Play<small>${i<0?'Pick a shop':`${SHOPS[S2.in?2:1].n}, level ${i+1}`}</small></button><button class="b" data-m="map">Shop map</button><button class="b" data-m="crew">Customers</button></div>`)}
+function shopMap(){const o2=open2(),now=S2.in?2:1;
+ page('map',`<div class="mapw"><img src="${art('map')}" alt="">${SHOPS.map((s,n)=>{if(!n)return'';const shut=n==2&&!o2,soon=n>2;
+  return`<button class="pin${n==now?' at':''}${shut?' shut':''}${soon?' soon':''}" data-m="${n==1?'in1':n==2?'store2':'look'+n}" style="left:${s.x}%;top:${s.y}%">${n==now?'<svg class="here" viewBox="0 0 58 70" aria-label="You are here"><path d="M29 67C15 47 5 38 5 25a24 24 0 0 1 48 0c0 13-10 22-24 42z" fill="#e5158f" stroke="#fff" stroke-width="5"/><circle cx="29" cy="25" r="9" fill="#fff"/></svg>':''}<span class="pl">${n}. ${s.n}<small>${soon?'Look inside':shut?LOCK+' Beat level 30 first':`<i>★</i> ${sum3(n==1?S.stars:S2.stars)} of 90`}</small></span></button>`}).join('')}</div>
+ <div class="top"><button data-m="home">Home</button><h1>Shop map</h1><span class="num">$${S.bank}</span></div>`)}
+function levels(name,LV,ch,st,r,nx,t,bg){BACK=shopMap;$('menu').className='lvs';$('menu').style.backgroundImage=`url(${art(bg)})`;
+ $('menu').innerHTML=`<div class="top"><button data-m="map">Map</button><h1>${name}</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button class="big" data-m="rooms">Rooms${(S2.in?RI2.some(x=>canBuy2(x.id)):RI.some(x=>canBuy(x.id)))?' ▲':''}</button></div>`+
+ ch.map((c,j)=>`<div class="ch"><b>${c}<span><i>★</i> ${sum3(st.slice(j*10,j*10+10))} of 30</span></b><div class="row10">${LV.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx&&o?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${o?stars(st[i]||0):LOCK}</button>`}).join('')}</div></div>`).join('')}
+// ---------- a look inside stores 3 to 6 ----------
+let LK=null;
+function look(n){const s=SHOPS[n];LK={n,l:3,i:{}};
+ page('look',`<img class="bgp" src="${art('back'+n)}" alt=""><div class="ppl">${s.ppl.map(p=>`<button data-m="talk" data-k="${p}" aria-label="${p}"><img src="${face(p,2)}" alt=""><b class="nm">${p}</b></button>`).join('')}</div>
+ <img class="ctr" src="${art('counter')}" alt=""><div class="toys">${(n==6?s.toys.slice(0,3):s.toys).map(t=>`<img src="${art(t)}" alt="">`).join('')}</div><div class="shelf"${n==6?' style="align-items:center"':''}>${(n==6?s.toys.slice(3):s.shelf).map(t=>`<img src="${art(t)}" alt=""${n==6?' style="max-width:260px"':''}>`).join('')}</div>
+ <div class="top"><button data-m="map">Map</button><h1>${s.n}</h1><span class="soonp">Levels are not playable yet</span><button class="big" data-m="lrooms">See the rooms</button></div><div class="bub">Tap a customer to hear them</div>`,shopMap)}
+const MOODOF=i=>i<3?1:i<6?0:i<7?3:4,ORDER=[0,3,6,1,4,7,2,5,8];
+function talk(b){const p=b.dataset.k,j=LK.i[p]=((LK.i[p]??-1)+1)%9,i=ORDER[j],m=MOODOF(i);line(p,i,true);
+ for(const x of document.querySelectorAll('.ppl button'))x.firstChild.src=face(x.dataset.k,x==b?m:2);const u=document.querySelector('.bub');u.textContent=(window.VOICES&&VOICES[p]?`${p}: ${VOICES[p].t[i]}`:'The voices are still loading')+(SND?'':' (sound is off)')}
+function lookRooms(n,l){const s=SHOPS[n];LK={n,l,i:{}};letGo(null,true);$('menu').hidden=true;$('over').hidden=true;$('rooms').hidden=false;BACK=()=>look(n);$('pan').style.width=RW+'px';
+ $('rtip').innerHTML=`<span class="lvb" style="justify-content:center">${['Beat-up','Clean','Fancy'].map((t,i)=>`<button data-m="lk${i+1}"${i+1==l?' class="on"':''}>${t}</button>`).join('')}</span>`;$('rbank').textContent=s.n;
+ $('pan').innerHTML=`<img class="bg" src="${art('rooms'+n)}" alt="">`+s.it.map(([k,t,x,y,w])=>`<span class="fx" style="left:${x}px;top:${y}px;width:${w}px;z-index:${y>400?2:1}"><img src="${art(`r${n}-${k}-${l}`)}" alt="" style="display:block;width:100%"><span class="rt" style="bottom:-30px">${t}</span></span>`).join('')+s.fx.map(([k,x,y,w])=>`<img class="fx" src="${art(k)}" alt="" style="left:${x}px;top:${y}px;width:${w}px;z-index:3">`).join('');slide(panX)}
+// ---------- customers ----------
+function crew(){page('crew',`<img class="bgp" src="${art('menu')}" alt=""><div class="top"><button data-m="home">Home</button><h1>Customers</h1><span class="tot">Tap one to hear them talk</span><button data-m="snd"></button></div><div class="grid9">${Object.keys(TEAM).map(n=>`<button class="fc c${TEAM[n]}" data-m="meet" data-k="${n}"><img src="${face(n,1)}" alt=""${n=='Ellie'?' class="low"':''}><span>${n}</span></button>`).join('')}</div>`)}
+function meet(n,i=-1){const V=window.VOICES&&VOICES[n];
+ $('over').innerHTML=`<div class="card meet"><h2>${n}</h2><img src="${face(n,i<0?1:MOODOF(i))}" alt=""><div><div class="says">${V?V.t.map((t,k)=>`${k%3?'':`<em>${['Happy','Thrilled','Fed up'][k/3]}</em>`}<button data-m="hear" data-k="${n}" data-i="${k}">${k+1}. ${t}</button>`).join(''):'<p>The voices are still loading. Close this and try again in a moment.</p>'}</div><div class="row"><button data-m="shutcard">Close</button></div></div></div>`;$('over').hidden=false}
+function click3(v,m){
+ if(v=='home'){home();return 1}
+ if(v=='map'){shopMap();return 1}
+ if(v=='crew'){crew();return 1}
+ if(v=='play'){const i=nextLevel();i<0?shopMap():levelCard(i);return 1}
+ if(v=='lrooms'){panX=0;lookRooms(LK.n,LK.l);return 1}
+ if(/^lk\d$/.test(v)){lookRooms(LK.n,+v[2]);return 1}
+ if(/^look\d$/.test(v)){look(+v[4]);return 1}
+ if(v=='talk'){talk(m);return 1}
+ if(v=='meet'){meet(m.dataset.k);return 1}
+ if(v=='hear'){const n=m.dataset.k,i=+m.dataset.i;if(!SND){SND=true;try{localStorage.setItem('pc-test-sound','on')}catch(e){}wake();sndText()}line(n,i,true);for(const b of document.querySelectorAll('.says button'))b.classList.toggle('on',b==m);document.querySelector('.meet>img').src=face(n,MOODOF(i));return 1}
+ if(v=='back'&&BACK!=shopMap&&BACK!=home){const f=BACK;BACK=shopMap;f();return 1}
+ return 0}
+['map','menu','logo','store2'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
+
+home();requestAnimationFrame(loop);
+window.counter={home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.15.0", "build": 3, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.16.0", "build": 4, "date": "2026-12-30"}</script>
 <script src="app/app.js"></script>
 </body></html>
