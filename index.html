@@ -274,6 +274,7 @@ img{-webkit-user-drag:none}
 .pk{max-width:1040px!important;padding:14px 20px!important}.pk h2{font-size:32px}.pkr{display:flex;gap:16px;text-align:left}.fc4{flex:1.15;display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto;touch-action:pan-y}.fc4 div{display:flex;align-items:center;gap:5px;background:#f3f0f7;border-radius:10px;padding:2px 8px 2px 3px;font-size:16px;min-height:42px}.fc4 div>img:first-child{height:38px;width:38px;object-fit:cover;object-position:50% 0;border-radius:8px}.gdz{flex:1.4;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:start}.gdz button{position:relative;padding:4px 2px 2px;min-height:84px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px}.gdz .ct{position:absolute;right:3px;top:3px;font:800 16px/24px Nunito;background:var(--wall);border-radius:12px;min-width:24px;height:24px}.shz{display:flex;gap:3px;flex-wrap:wrap;background:#8a5a34;border-radius:10px;padding:5px;min-height:54px;margin-top:8px;box-shadow:inset 0 0 0 3px #5e3b1f}.shz button{min-height:44px;height:44px;width:36px;padding:0;background:#0003!important;border-radius:6px;display:grid;place-items:center}.shz button:empty{border:2px dashed #fff6}.dl{border:3px solid #c9c1d2}.dl.on{border-color:var(--ok);background:#e2f8ea!important}
 .zz .slot:nth-child(2) .say{left:calc(50% + 74px)}.zz #exts{margin-left:14px}
 .zz .say,.zz #zinfo{pointer-events:none}
+#game.s2{background-size:100% auto;background-position:0 -70px;background-repeat:no-repeat}
 </style><link rel="stylesheet" href="app/app.css"></head><body>
 <div id="stage">
 <div id="menu"></div>
@@ -441,7 +442,7 @@ function order(lv,i){
 }
 const MIR=`<div id="mir"><svg viewBox="0 0 158 200"><image href="${art('mirror')}" width="158" height="200"/><g id="mdisc"></g><g id="mfx"></g></svg></div>`; // the bench mirror looks down into the can
 function start_(){FX=[];sndText()}
-function start(i){if(ZS.at)return startZ(i);if(S2.in)return start2(i);$('game').className='';$('dock').innerHTML='';start_();
+function start(i){if(ZS.at)return startZ(i);if(S2.in)return start2(i);$('game').className='';zfront(1);$('game').style.backgroundImage='';$('dock').innerHTML='';start_();
  const lv={...L[i],time:TIME[i]};lv.pat*=1+.12*(has('tv')-1);lv.shake*=1-.2*(has('shaker')-1);
  G={i,lv,t:0,clk:lv.time,cust:[null,null,null],rack:lv.rack||[1,2,3,4,5,6],made:0,spawn:.2,money:0,max:0,served:0,lost:0,perf:0,act:0,scale:null,shk:Array(lv.mode=='eye'?0:lv.spots+has('shaker2')).fill(null),streak:0,bestStreak:0,bag:[],tip:'',tipT:0,over:false};
  hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;
@@ -1097,7 +1098,7 @@ function start2(i){start_();
   s2:1,jobs:[],calls:[],vans:[],ring:null,callT:1,missed:0,late2:0,waste:0,runs:0,gs:0,jdone:0,wrong:0,mac:null,dark:0,powT:22,rets:0};
  G.calls=makeCalls(lv);G.njobs=G.calls.reduce((a,c)=>a+c.js.length,0);
  if(lv.calls)for(let v=0;v<(lv.vans||1);v++){const m=(lv.van||1)*(1+(lvl2('van')>1?pk('van')=='a'?.35:.15:0));G.vans.push({i:v,st:'here',t:2,p:m,max:m,in:[]})}
- hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='s2'+(lv.calls?'':' solo');
+ hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='s2'+(lv.calls?'':' solo');zfront(2);$('game').style.backgroundImage=`url(${art('back2')})`;
  $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-a="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
  $('work')._h=null;buildRack();$('bd').innerHTML='';
  const g=grid(),nv=G.vans.length;
@@ -1226,7 +1227,7 @@ function end2(){const g=G,l=g.lv,i=g.i;g.over=true;letGo(null,true);const earned
  <div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI2.some(r=>canBuy2(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&now>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:i==29&&n?'<button class="big" data-m="shop3">Next store</button>':''}</div></div>`;
  $('over').hidden=false}
 function menu2(){letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached2(),nx=L2.findIndex((_,i)=>!S2.stars[i]),t=S2.stars.reduce((a,b)=>a+(b||0),0);
- levels('Body shop supply',L2,CH2,S2.stars,r,nx,t,'store2')}
+ levels('Body shop supply',L2,CH2,S2.stars,r,nx,t,'back2')}
 function levelCard2(i){const l=L2[i],o=i<reached2();
  $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S2.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p>${l.goal?`<p><span class="nw" style="background:#bdf0cf">Goal for the third star</span> ${l.goal.t}</p>`:''}<p><b>${l.n} walk-in${l.n>1?'s':''}${l.calls?`, ${l.calls} phone order${l.calls>1?'s':''}`:''}, ${mmss(TIME2[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached2()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S2.open?'':'<button data-m="openall2">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
 
@@ -1313,7 +1314,7 @@ function click3(v,m){
  if(v=='hear'){const n=m.dataset.k,i=+m.dataset.i;if(!SND){SND=true;try{localStorage.setItem('pc-test-sound','on')}catch(e){}wake();sndText()}line(n,i,true);for(const b of document.querySelectorAll('.says button'))b.classList.toggle('on',b==m);document.querySelector('.meet>img').src=face(n,MOODOF(i));return 1}
  if(v=='back'&&BACK!=shopMap&&BACK!=home){const f=BACK;BACK=shopMap;f();return 1}
  return 0}
-['map','menu','logo','lv-c-pink','lv-c-teal','lv-c-purple','lv-c-gold','lv-shut','store2'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
+['map','menu','logo','lv-c-pink','lv-c-teal','lv-c-purple','lv-c-gold','lv-shut','back2','counter2','counter3','counter4','counter5','counter6'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
 
 // =====================================================================
 // Stores 3 to 6: one engine. Every order is a list of jobs and goods; every job is a list of steps.
@@ -1587,7 +1588,8 @@ function startZ(i,ready){const n=ZS.at,lv={...LZ[n][i],...(i==24&&n==6?{}:{})};s
  if(ready&&ready.stock){Z.stock=ready.stock;Z.packed=Object.values(ready.stock).reduce((x,y)=>x+y,0);Z.deals=ready.deals||[];Z.orders=ready.orders;Z.queue=ready.orders.slice();Z.max=ready.max;Z.hot=ready.hot;Z.bag=ready.bag}
  if(!lv.dark&&lv.night)lv.dark=1;
  goZ()}
-function goZ(){const lv=Z.lv;Z.live=true;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='zz z'+Z.n;$('dock').innerHTML='';$('game').style.backgroundImage=`url(${art('back'+Z.n)})`;
+const zfront=n=>{const u=art(n>1?'counter'+n:'counter'),c=$('counter');if(c.getAttribute('src')!=u)c.setAttribute('src',u)};
+function goZ(){const lv=Z.lv;Z.live=true;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='zz z'+Z.n;zfront(Z.n);$('dock').innerHTML='';$('game').style.backgroundImage=`url(${art('back'+Z.n)})`;
  $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-z="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
  $('bd').innerHTML='';for(const k of['work','cans','toners','exts'])$(k)._h=null;
  put($('work'),`${lv.k.some(k=>MIXK.has(k))||Z.rules?MIR:''}<div id="scale" data-z="can"><svg viewBox="0 0 200 200"><g id="zbk"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><button id="mal" data-z="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="shk"></div><div id="zl"></div><div id="zr"></div><div id="zlane"></div><div id="zinfo"></div><div id="zdark"></div><div id="zgull" data-z="gull" hidden><img src="${art('p5-gull')}" alt="Seagull"></div><div id="zpan" hidden><b></b><div class="zrow"><div class="zwh"><img alt=""><div></div></div><svg viewBox="0 0 440 240" id="zpsv"></svg></div></div>`);
@@ -2037,6 +2039,6 @@ function packGo(){const st={};for(const k of PK.pool)st[k]=0;for(const k of PK.o
 home();requestAnimationFrame(loop);
 window.counter={get Z(){return Z},ZS,LZ,TZ,PAR,stepZ,drawZ,home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.19.0", "build": 7, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.20.0", "build": 8, "date": "2026-12-30"}</script>
 <script src="app/app.js"></script>
 </body></html>
