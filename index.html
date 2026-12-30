@@ -90,7 +90,7 @@ img{-webkit-user-drag:none}
 .say::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .mt{position:absolute;left:8px;right:8px;bottom:6px;height:18px;border-radius:9px;background:#d9d3e0;border:2.5px solid var(--ink);overflow:hidden}
 .mt i{display:block;height:100%;border-radius:6px;background-image:linear-gradient(#ffffff80,#fff0 55%)}
-.mt.low{animation:pul .3s ease-in-out infinite alternate}.mt.calm{box-shadow:0 0 16px 5px #6dffa0}.mt.calm i{transition:width .45s ease-out}
+.mt.low{animation:pul .3s ease-in-out infinite alternate}.mt.calm{box-shadow:0 0 16px 5px #6dffa0}.mt.calm i{transition:width .7s ease-out}
 #counter{position:absolute;inset:auto 0 0;height:282px;width:100%;z-index:2;pointer-events:none}
 #work{position:absolute;inset:0;z-index:3;pointer-events:none}#work>*{pointer-events:auto}
 #mir{position:absolute;left:23%;top:200px;width:134px;height:170px;margin-left:-67px;pointer-events:none!important}
@@ -180,6 +180,14 @@ img{-webkit-user-drag:none}
 .jr .chip.pat{width:30px}
 .s2 .slot:nth-child(3) .say{top:118px;left:20%}.s2 .slot:nth-child(3) .say::before{display:none}
 .ri[data-r=camera] .rt,.ri[data-r=phone] .rt{bottom:-52px}.ri[data-r=sign] .rt{bottom:-26px}
+/* store 2's hanging air fresheners */
+#hang{position:absolute;left:5px;top:60px;width:74px;height:186px;padding:0;min-height:0;background:none}
+#hang svg{position:absolute;left:0;top:0;width:74px;height:14px;pointer-events:none}
+#hang span{position:absolute;left:6px;width:62px;transform-origin:50% 0;animation:hsw 1.9s ease-in-out infinite alternate}#hang span:nth-of-type(2){animation-delay:-.7s}
+@keyframes hsw{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+#hang img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 4px #1c0f2b88)}#hang.up span:nth-of-type(2){visibility:hidden}
+#hang b{position:absolute;right:-7px;bottom:0;background:var(--wall);border:2.5px solid var(--ink);border-radius:10px;padding:0 7px;font-size:19px;line-height:24px;pointer-events:none}
+.s2 .slot:nth-child(1) .bod{left:37%}.s2 .slot:nth-child(1) .t{left:54%}.s2 .slot:nth-child(1) .say{left:40%;top:138px;max-width:165px}.s2 .slot:nth-child(1) .say::before{display:none}
 /* ---------- home, shop map, levels, customers: one look in Tint Rush purple ---------- */
 :root{--p1:#3a1466;--p2:#5b23a0;--p3:#8a45e0;--mag:#e5158f;--tealx:#12b39b}
 #menu{position:relative;padding:0;gap:0;background:#1c0f2b;color:#fff;overflow:hidden}
@@ -367,9 +375,9 @@ const L=[
  {name:'It doesn’t match',nw:'Some cans come back. Put it on the scale and add what it’s short on',n:7,max:3,shake:4,pat:44,ton:[2,2],ex:.4,big:.3,prob:[0,'back',0,0,'back',0,'back'],gap:5},
  {name:'Fix and mix',about:'Comebacks and customers in a hurry on the same shift.',n:8,max:3,shake:4,pat:46,ton:[1,2],ex:.5,big:.3,prob:[0,'back','rush',0,'back',0,'rush',0],gap:5},
  {name:'Changed my mind',nw:'Some customers go up a size halfway through. Keep pouring',n:7,max:3,shake:4,pat:46,ton:[2,2],ex:.4,prob:[0,'change',0,'change',0,0,'change'],gap:5},
- {name:'Anything goes',about:'Hurries, comebacks and changed minds.',n:9,max:3,shake:4,pat:46,ton:[1,2],ex:.5,big:.2,prob:[0,'rush','change',0,'back',0,'change','rush',0],gap:4.5},
+ {name:'Anything goes',about:'Hurries, comebacks and changed minds.',n:9,max:3,shake:4,pat:49,ton:[1,2],ex:.5,big:.2,prob:[0,'rush','change',0,'back',0,'change','rush',0],gap:4.5},
  {name:'Metallic',nw:'Metallic paint. Shake in the flake, and don’t let the finished can sit or it sinks',paint:'metal',n:5,max:2,shake:3,pat:40,ton:[1,1],gap:4,rack:[2,3,4,5,6,7]},
- {name:'Flake and rush',about:'Metallics mixed in with plain colors.',paint:['metal','','metal'],n:8,max:3,shake:4,pat:46,ton:[1,1],ex:.5,big:.2,prob:[0,0,'rush',0,0,'rush',0,0],gap:5,rack:[2,3,4,5,6,7]},
+ {name:'Flake and rush',about:'Metallics mixed in with plain colors.',paint:['metal','','metal'],n:8,max:3,shake:4,pat:52,ton:[1,1],ex:.5,big:.2,prob:[0,0,'rush',0,0,'rush',0,0],gap:5,rack:[2,3,4,5,6,7]},
  {name:'Three colors',nw:'Three colors in one can. Each one gets its own line',n:6,max:2,shake:4,pat:44,ton:[3,3],ex:.4,big:.3,gap:6},
  {name:'Full recipe',about:'Three-color cans, metallics and a full counter.',paint:['','metal',''],n:8,max:3,shake:4,pat:56,ton:[2,3],ex:.4,big:.2,prob:[0,0,0,'back',0,'rush',0,0],gap:6,rack:[2,3,4,5,6,7]},
  {name:'Match it by eye',nw:'No recipe. Mix a color, test it on their part, and adjust it',mode:'eye',eye:[0,1],max:1,pat:70,gap:.4},
@@ -510,8 +518,9 @@ function thunk(pw,sealed){if(!SND||play(sealed?'slam':'hit',sealed?.95:[0,.4,.65
  const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;n.buffer=b;const h=AC.createGain();h.gain.value=.5;n.connect(h).connect(out);n.start(t)}catch(e){}}
 const tell=(s,t=2.2)=>{G.tip=s;G.tipT=t};
 const byId=i=>G.cust.find(c=>c&&c.id==i&&!c.out)||(G.jobs&&G.jobs.find(j=>j.id==i&&!j.out));
-// Handing over any product they asked for calms a customer down: the timer starts over.
-const calm=(c,s)=>{c.p=c.max;c.calm=1.2;speak(c,s,2.5)};
+// Handing over any product they asked for calms a customer down: the meter climbs by LIFTP of its length.
+const LIFTP=.3,cheer=c=>{if(!(c.calm>=1.2))c.p=Math.min(c.max,c.p+c.max*LIFTP);c.calm=1.2}; // once per hand-over, even if two things answer it
+const calm=(c,s)=>{cheer(c);speak(c,s,2.5)};
 const speak=(c,s,t=1.6)=>{c.say=s;c.sayT=t};
 const amt=(s,k)=>s.a[k]||0;
 const short=(s,r)=>amt(s,r.k)<r.t-LO[kind(r.k)]-room(kind(r.k)),heavy=(s,r)=>amt(s,r.k)>r.t+HI[kind(r.k)]+room(kind(r.k));
@@ -560,7 +569,7 @@ function act(a,v,k){
   const c=k||G.cust.filter(c=>c&&!c.out&&c.ex[v]===0).sort((x,y)=>x.p-y.p)[0];
   if(!c)return tell(`Nobody asked for ${v.toLowerCase()}.`);
   if(c.ex[v]!==0){speak(c,'I don’t need that.');c.p-=2;return}
-  c.ex[v]=1;play('can',.4,1.3);{const x=4*(has('display')-1);G.money+=x;calm(c,'Thanks! I can wait.'+(x?` +$${x}`:''))}finish(c);
+  c.ex[v]=1;play('can',.4,1.3);{const x=v=='Freshener'?FRESH:4*(has('display')-1);G.money+=x;calm(c,(v=='Freshener'?'Thanks!':'Thanks! I can wait.')+(x?` +$${x}`:''))}finish(c);
  }
  if(a=='bang'){
   if(!sCust)return tell('No can on the scale yet.');
@@ -902,7 +911,7 @@ function letGo(e,cancel){
  if(!el&&!cancel&&d.moved&&G&&!G.over){el=hit(d.x,d.y);
   if(!el&&d.tr.length>1){const[a,b]=[d.tr[0],d.tr.at(-1)],t=Math.max(16,b[0]-a[0]);if(e.timeStamp-b[0]<80)for(const m of[70,140,210,280]){el=el||hit(d.x+(b[1]-a[1])/t*m,d.y+(b[2]-a[2])/t*m)}}} // a flick carries on
  mark(null);D=null;
- if(!el){gh.hidden=true;if(!cancel&&G&&!G.over){if(G.s2&&MISS[d.t]!==undefined){if(!d.moved)tell(MISS[d.t])}else if(!d.moved)tell({empty:'Slide the can onto the scale.',ret:'Slide it onto the scale.',mix:'Slide the can to the shaker.',ready:'Slide the can to the customer.',extra:`Slide the ${d.v} to a customer.`.toLowerCase().replace('s','S'),card:'Slide the card onto the part.',eyecan:'Slide the can to the customer.'}[d.t])}return}
+ if(!el){gh.hidden=true;if(!cancel&&G&&!G.over){if(G.s2&&MISS[d.t]!==undefined){if(!d.moved)tell(d.v=='Freshener'?'Slide the freshener to a customer.':MISS[d.t])}else if(!d.moved)tell({empty:'Slide the can onto the scale.',ret:'Slide it onto the scale.',mix:'Slide the can to the shaker.',ready:'Slide the can to the customer.',extra:`Slide the ${d.v} to a customer.`.toLowerCase().replace('s','S'),card:'Slide the card onto the part.',eyecan:'Slide the can to the customer.'}[d.t])}return}
  const q=box(el);gh.classList.add('fly');place(q.left+q.width/2,q.top+q.height/2);gh.style.opacity=0;setTimeout(()=>{if(!D)gh.hidden=true},170);
  if(G.s2&&drop2(d,el))return;
  const c=G.cust[el.dataset.v];
@@ -1063,6 +1072,9 @@ function vanStep(v,dt){const g=G;
 function returned(){const j=[...G.jobs.filter(q=>!q.out&&waiting(q)),...G.cust.filter(waiting)].find(c=>c.size=='Quart'&&c.cans[0].rec.length>1);const k=j?j.cans[0].rec[0].k:pick(G.rack);G.ret={k,a:.22};G.rets++;tell(`The driver brought back a can of ${T[k][0].toLowerCase()}. Turn it into something else.`,4)}
 
 // ---------- walk-ins ----------
+// Air fresheners hang at the counter in this store only. Whoever wants one shows it in their thoughts; it is handed over like tape.
+const FRESH=8,hang=()=>`<button id="hang" data-a="extra" data-v="Freshener" aria-label="Air fresheners, $${FRESH} each"><svg viewBox="0 0 74 14"><rect x="0" y="4" width="74" height="7" rx="3.5" fill="#c9cdd5" stroke="#2c1a3d" stroke-width="2"/></svg>${[6,92].map(y=>`<span style="top:${y}px"><img src="${art('freshener')}" alt=""></span>`).join('')}<b>$${FRESH}</b></button>`;
+const wantsFresh=(c,lv,i)=>!['owner','match'].includes(c.prob)&&!Object.keys(c.ex).length&&(i%3==(lv.i2?1:0)||Math.random()<.25);
 function order2(lv,i){let c=order({...lv,prob:null,paint:''},i),pr=lv.prob?lv.prob[i]:0;c.prob=pr;const can=c.cans[0];
  if(pr=='reg'){c.size='Quart';c.base=30;can.rec=recipe(lv,2);G.usual={w:c.w,rec:can.rec.map(r=>({...r}))};G.bag=G.bag.filter(w=>w!=c.w)}
  if(pr=='usual'&&G.usual){c.w=G.usual.w;c.size='Quart';c.base=50;can.rec=G.usual.rec.map(r=>({...r,hid:1}));can.usual=1}
@@ -1071,6 +1083,7 @@ function order2(lv,i){let c=order({...lv,prob:null,paint:''},i),pr=lv.prob?lv.pr
  if(pr=='owner'){c.base=Math.round(c.base*1.2);c.ex={}}
  if(pr=='match'){c.size='Quart';c.base=60;c.ex={};can.rec=recipe(lv,2);can.rec.forEach(r=>r.hid=1);can.sw=1;c.scan=1;c.part=pick(['a fender','a door'])}
  else if(lv.smudge&&can.rec.length>1)smudge(can);
+ if(wantsFresh(c,lv,i)){c.ex.Freshener=0;G.max+=FRESH}
  return c}
 const HELLO={rush:'I’m in a hurry! Big tip!',runner:'We ran out mid-car! Double pay!',usual:'The usual, please!',match:'Can you match this?',owner:'Show me how it’s done.',reg:'Remember this one.'};
 function guess(c,can,v){can.miss=(can.miss||0)+1;if(can.miss>1){const r=can.rec.find(r=>r.hid);r.hid=0;return oops(c,`Not ${v}. It has ${r.k} in it.`)}oops(c,`Not ${v}. Try again.`)}
@@ -1121,7 +1134,7 @@ function start2(i){start_();
  $('dock').innerHTML=G.vans.map((v,n)=>`<div class="bay b${nv} n${n}" style="background-image:url(${art('r2-dock')})"></div>`).join('')+G.vans.map((v,n)=>`<div class="truck t${nv} n${n}" style="--ml:${-g.cols*g.z/2}px"><img style="${vanBox(g)}" src="${art('r2-van-'+lvl2('van'))}" alt=""><div class="cargo" data-van="${n}" data-a="cargo" style="width:${g.cols*g.z}px;height:${g.rows*g.z}px;--z:${g.z}px"></div><div class="vb"><b></b><div class="mt"><i></i></div></div><div class="roll"></div></div>`).join('');
  put($('work'),MIR+'<button id="mal" data-a="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="scale" data-a="shake"><svg viewBox="0 0 200 200"><g id="sbk"></g><g id="sfl"></g><g id="slid"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><div id="shk"></div>'
   +(lv.calls?`<button id="phone" data-a="phone" aria-label="Phone"><img src="${art('r2-phone-'+lvl2('phone'))}" alt=""><span class="mt"><i></i></span></button><div id="clip"></div><div id="psay"></div>`:'')
-  +(lv.mach?`<button id="mach" data-a="spot" data-v="m" aria-label="Mixing machine"><img src="${art('r2-machine-'+lvl2('machine'))}" alt=""><svg viewBox="0 0 100 170"></svg></button>`:'')
+  +hang()+(lv.mach?`<button id="mach" data-a="spot" data-v="m" aria-label="Mixing machine"><img src="${art('r2-machine-'+lvl2('machine'))}" alt=""><svg viewBox="0 0 100 170"></svg></button>`:'')
   +(lv.broke?'<div id="broke">Out of order</div>':'')+'<button id="brk" data-a="breaker" hidden>Flip the<br>breaker</button><div id="split" data-a="split" hidden></div><div id="dim"></div>');
  last=performance.now();draw()}
 
@@ -1155,6 +1168,7 @@ function draw2(){const g=G,lv=g.lv,k=grid();
    +(js.some(j=>j.item)?`<div class="jr it2">${js.filter(j=>j.item).map(j=>`<span>${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}<img src="${art(j.item.toLowerCase())}" alt="${j.item}"></span>`).join('')}</div>`:''))}
  if($('mach')){const m=g.mac,dn=m&&m.t<=0,hid=D&&D.t=='ready'&&D.moved&&D.k==m;put($('mach').lastChild,(m&&!hid?`<g class="${dn?'':'jig'}">${smallCan(m.size,50,112,hz(m.size,44,52),mainCol(m.can),'',dn)}</g>`:'')+`${m&&!dn?`<rect class="bar" x="12" y="129.5" width="76" height="18" rx="2" fill="#8a5cb0"/>`:''}<text x="50" y="143.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!m?'1 color':dn?'Ready':g.dark?'No power':'Mixing'}</text>`);const b=$('mach').querySelector('.bar');if(b)b.setAttribute('width',76*(1-m.t/m.tot));$('mach').classList.toggle('pulse',!!dn)}
  G.shk.forEach((s,i)=>{const b=$('shk').children[i];if(!b)return;let q=b.querySelector('.lb');const j=s&&byId(s.c),h=j&&j.lbl!==undefined?badge(j.lbl,30):j&&j.box?'<b>4 quarts</b>':j&&j.split&&s.t<=0?'<b>Split it</b>':'';if(!q){q=document.createElement('span');q.className='lb';b.append(q)}put(q,h)});
+ $('hang').className=(D&&D.v=='Freshener'&&D.moved?'up':'')+(g.cust.some(c=>c&&!c.out&&c.ex.Freshener===0&&(c.can||!lv.i2))?' need':'');
  $('dim').className=g.dark?'on':'';$('brk').hidden=!g.dark;
  const s=g.split;$('split').hidden=!s;if(s)put($('split'),`<b>Pour it evenly</b><svg viewBox="0 0 400 200">${s.a.map((a,i)=>{const q=win('Quart',55+i*97,190,118),H=q.wb-q.wt,h=Math.min(1,a*2.6)*H,ly=q.wb-.278*2.6*H;return canImg('Quart',q)+`<rect x="${q.wx}" y="${q.wb-h}" width="${q.ww}" height="${h}" fill="${mainCol(s.k.can)}"/>${glass(q)}<path d="M${q.x-3} ${ly}h${q.w+6}" stroke="#fff" stroke-width="6"/><path d="M${q.x-3} ${ly}h${q.w+6}" stroke="#e8364f" stroke-width="3"/>`+(s.on==i&&s.left>0?`<rect x="${q.x+q.w/2-4}" y="40" width="8" height="${q.wb-h-40}" rx="4" fill="${mainCol(s.k.can)}"/><g transform="translate(${q.x+q.w/2+6} 34) rotate(-118)">${smallCan('Gallon',0,30,58,mainCol(s.k.can))}</g>`:'')}).join('')}</svg><div class="mt"><i style="width:${s.left*100}%;background-color:${mainCol(s.k.can)}"></i></div>`);
  if(lv.ret){const c=$('cans');if(!c.querySelector('.rt2')){const b=document.createElement('button');b.className='it rt2';b.style.width='84px';b.dataset.a='ret2';c.append(b)}put(c.querySelector('.rt2'),g.ret&&!(D&&D.t=='ret2'&&D.moved)?`<svg viewBox="0 0 84 84">${smallCan('Quart',42,82,80,T[g.ret.k][1],'',1)}</svg><i>Returned</i>`:'<i>Returns</i>');c.querySelector('.rt2').classList.toggle('need',!!g.ret)}
@@ -1189,7 +1203,7 @@ function grab2(a,v){const J=k=>k&&byId(k.c);
  if(a=='cargo')return 1;
  return 0}
 function targets2(){const sl=[...$('line').children].filter((e,i)=>G.cust[i]&&!G.cust[i].out),cg=[...document.querySelectorAll('.cargo')].filter(e=>G.vans[e.dataset.van].st=='here'),mac=$('mach')?[$('mach')]:[];
- return{empty:[$('scale'),...mac],ready:[...sl,...cg],extra:[...sl,...cg],camera:sl.filter(e=>G.cust[e.dataset.v].scan).length?sl.filter(e=>G.cust[e.dataset.v].scan):sl,label:[...$('shk').children,...mac],piece:cg,ret2:[$('scale')],phone:[],pour4:[]}[D.t]}
+ return{empty:[$('scale'),...mac],ready:[...sl,...cg],extra:D.v=='Freshener'?sl:[...sl,...cg],camera:sl.filter(e=>G.cust[e.dataset.v].scan).length?sl.filter(e=>G.cust[e.dataset.v].scan):sl,label:[...$('shk').children,...mac],piece:cg,ret2:[$('scale')],phone:[],pour4:[]}[D.t]}
 const MISS={camera:'Slide the camera onto their part.',label:'Slide the label onto a finished can.',piece:'',ret2:'Slide it onto the scale.',phone:'',pour4:'',ready:'Slide the can to the customer or the van.',extra:'Slide it to a customer or the van.',empty:'Slide the can onto the scale.'};
 function drop2(d,el){ // true: handled here
  const vn=el.dataset.van!==undefined?G.vans[el.dataset.van]:null,c=vn?null:G.cust[el.dataset.v];
@@ -1245,7 +1259,7 @@ function end2(){const g=G,l=g.lv,i=g.i;g.over=true;letGo(null,true);const earned
 function menu2(){letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached2(),nx=L2.findIndex((_,i)=>!S2.stars[i]),t=S2.stars.reduce((a,b)=>a+(b||0),0);
  levels('Body shop supply',L2,CH2,S2.stars,r,nx,t,'back2')}
 function levelCard2(i){const l=L2[i],o=i<reached2();
- $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S2.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p>${l.goal?`<p><span class="nw" style="background:#bdf0cf">Goal for the third star</span> ${l.goal.t}</p>`:''}<p><b>${l.n} walk-in${l.n>1?'s':''}${l.calls?`, ${l.calls} phone order${l.calls>1?'s':''}`:''}, ${mmss(TIME2[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached2()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S2.open?'':'<button data-m="openall2">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
+ $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S2.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p>${i?'':`<p><span class="nw">Only in this store</span> Air fresheners. Slide one to anyone thinking of it, $${FRESH} each.</p>`}${l.goal?`<p><span class="nw" style="background:#bdf0cf">Goal for the third star</span> ${l.goal.t}</p>`:''}<p><b>${l.n} walk-in${l.n>1?'s':''}${l.calls?`, ${l.calls} phone order${l.calls>1?'s':''}`:''}, ${mmss(TIME2[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached2()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S2.open?'':'<button data-m="openall2">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
 
 // ---------- store 2's rooms ----------
 // The shaker and the scale use the same pictures as in the first store
@@ -1267,7 +1281,7 @@ function click2(v,m){
  if(v=='buy2'){buy2(m.dataset.k,m.dataset.p);return 1}
  if(v=='swap2'){S2.pick[m.dataset.k]=m.dataset.p;save2();thing2(m.dataset.k);return 1}
  return 0}
-[...['van','phone','machine','camera'].flatMap(n=>[1,2,3].map(l=>`r2-${n}-${l}`)),'clear'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
+[...['van','phone','machine','camera'].flatMap(n=>[1,2,3].map(l=>`r2-${n}-${l}`)),'clear','freshener'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
 
 function loop(t){if(Z&&Z.live&&!Z.over){const dt=Math.min(.05,Math.max(0,(t-zlast)/1000));try{stepZ(dt);if(Z&&!Z.over)drawZ()}catch(e){setTimeout(()=>{throw e});if(Z)Z.p=null}drawFx(dt)}zlast=t;if(G&&!G.over){const dt=Math.min(.05,Math.max(0,(t-last)/1000));step(dt);if(G){draw();drawFx(dt)}}hums();last=t;requestAnimationFrame(loop)}
 // =====================================================================
@@ -1439,7 +1453,7 @@ const zcan=j=>{const x=[...Z.cust,...Z.cars,...Z.ahead].find(c=>c&&!c.out&&c.job
 const zall=()=>[...Z.cust,...Z.cars].filter(c=>c&&!c.out);
 function zcur(size){const f=c=>c.jobs.find(j=>j.st=='wait'&&(!size||j.size==size));const s=zall().find(c=>c.id==Z.sel);if(s&&f(s)&&!s.mate)return f(s);
  const L=[...zall().sort((a,b)=>(Z.lv.inorder?a.i-b.i:a.p-b.p)),...(Z.lv.ahead?Z.ahead:[])].filter(c=>!c.mate);for(const c of L){const j=f(c);if(j)return j}return null}
-const zstep=j=>j.steps[j.i],ztell=(s,t=2.4)=>{Z.tip=s;Z.tipT=t},zsay=(c,s,t=2)=>{c.say=s;c.sayT=t},zcalm=(c,s)=>{c.p=c.max;c.calm=1.2;zsay(c,s,2.2)};
+const zstep=j=>j.steps[j.i],ztell=(s,t=2.4)=>{Z.tip=s;Z.tipT=t},zsay=(c,s,t=2)=>{c.say=s;c.sayT=t},zcalm=(c,s,part)=>{if(part)cheer(c);else{c.p=c.max;c.calm=1.2}zsay(c,s,2.2)};
 
 // ---------- doing things ----------
 function zsize(v){if(Z.away>0)return ztell('You’re out on the restock run.');if(Z.b)return ztell('There’s already a can on the scale.');let j=zcur(v);if(!j){const o=zcur();return o?(ztell(`This one is a ${o.size.toLowerCase()}.`),zcan(o).p-=1,0):ztell('No paint orders waiting.')}
@@ -1484,14 +1498,14 @@ function zgive(j,c){if(!c||c.out||!j||j.st!='ready')return;const own=c.jobs.incl
   if(!q&&c.tries>1&&Z.b&&Z.b!=j)q=0;else if(!q&&c.tries>1&&j.st=='ready'){c.tries--;j.tries++;Z.tries++;j.i=j.steps.indexOf('mix');j.q=[];j.lid=0;j.st='work';ztake(j);Z.b=j;c.p=Math.max(c.p-4,c.max*.3);const k=zneed(j.a,j.goal,Z.rack);zsay(c,Z.lv.silent?'…':k?NEED[k]+' Try again.':'Not quite. Try again.',3);c.look=3;c.lookT=3;voice(c,'huff',6);return}}
  if(c.nudge&&!c.nudged&&q){c.nudged=1;const h=CHG[c.nudge];j.goal=mixG(j.goal?mixG(j.a,j.goal,.5):j.a,h[1],c.nudge=='warmer'||c.nudge=='cooler'?.14:.2);j.chg=c.nudge;j.i=0;j.q=[];j.lid=0;j.st='work';ztake(j);Z.b=j;zcalm(c,`Love it! Now ${h[0]}.`);return}
  ztake(j);j.st='has';j.fq=q;j.set=null;if(j.n)Z.sold+=0;c.q=Math.min(c.q??2,q);if(j.mate=='rook'&&q)Z.rookOk++;
- const left=c.jobs.filter(x=>x.st!='has').length;if(left){zcalm(c,`${['It’s okay.','Good!','Perfect!'][q]} ${left} to go.`);if(j.batch)return}
+ const left=c.jobs.filter(x=>x.st!='has').length;if(left){zcalm(c,`${['It’s okay.','Good!','Perfect!'][q]} ${left} to go.`,1);if(j.batch)return}
  zfin(c)}
 function zgood(k,c){if(!c||c.out)return;if(Z.away>0)return ztell('You’re out on the restock run.');if(Z.stock&&!(Z.stock[k]>0))return ztell(`You’re out of ${GD[k][0].toLowerCase()}.`);
  let g=c.goods.find(g=>!g.got&&g.k==k),near=0;
  if(!g&&(k=='hf'||k=='hs')&&(g=c.goods.find(g=>!g.got&&g.k=='hard'))){if((k=='hs')!=Z.hot){zsay(c,Z.hot?'Too fast for this heat!':'That will never dry in the cold!');c.p-=4;c.q=Math.min(c.q??2,1);Z.wrong++;Z.hardBad++;return}}
  if(!g&&Z.stock&&Z.lv.near&&k[0]=='c'&&+k[1]){g=c.goods.find(g=>!g.got&&g.k[0]=='c'&&+g.k[1]&&!(Z.stock[g.k]>0)&&znear(+g.k[1]).includes(+k[1]));if(g)near=1}
  if(!g){zsay(c,'I don’t need that.');c.p-=2;Z.wrong++;return}
- g.got=1;if(Z.stock){Z.stock[k]--;Z.used++}play('can',.4,1.3);if(near){c.cut=(c.cut||0)+.5/(c.goods.length||1);zcalm(c,'Close enough. For less.')}else zcalm(c,c.goods.every(g=>g.got)&&c.jobs.every(j=>j.st=='has')?'Thanks!':'Thanks! And the rest?');
+ g.got=1;if(Z.stock){Z.stock[k]--;Z.used++}play('can',.4,1.3);if(near){c.cut=(c.cut||0)+.5/(c.goods.length||1);zcalm(c,'Close enough. For less.',1)}else zcalm(c,c.goods.every(g=>g.got)&&c.jobs.every(j=>j.st=='has')?'Thanks!':'Thanks! And the rest?',1);
  if(Z.lv.rival&&Z.stock&&Z.stock[k]==0){const o=zall().find(o=>o!=c&&o.goods.some(g=>!g.got&&g.k==k));if(o){zsay(o,'I’ll remember that!',3);Z.grudge={w:o.w,k};}}
  zfin(c);return 1}
 const znear=k=>[1,2,3,4,5,6].filter(x=>x!=k).sort((a,b)=>zd({[a]:1},{[k]:1})-zd({[b]:1},{[k]:1})).slice(0,2);
@@ -2062,6 +2076,6 @@ function packGo(){const st={};for(const k of PK.pool)st[k]=0;for(const k of PK.o
 home();requestAnimationFrame(loop);
 window.counter={get Z(){return Z},ZS,LZ,TZ,PAR,stepZ,drawZ,home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.22.0", "build": 10, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.23.0", "build": 11, "date": "2026-12-30"}</script>
 <script src="app/app.js"></script>
 </body></html>
