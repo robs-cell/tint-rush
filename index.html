@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tint Rush</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mix it, hammer it shut, slide it over. Run the paint counter before the customers lose their patience.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tint Rush">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1c0f2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--wall:#ffc928;--wall2:#f2b40f;--ink:#2c1a3d;--paper:#fff;--steel:#e9e6ee;--pop:#e2503f;--ok:#157a4a;--counter:#4a2c66;--teal:#0b6a70}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1c0f2b;color:var(--ink);color-scheme:light;font:600 21px/1.3 Nunito,system-ui,sans-serif;overflow:hidden;position:fixed;inset:0;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#stage{position:absolute;left:0;top:0;height:600px;width:1200px;transform-origin:0 0;overflow:hidden;background:#1c0f2b}
+h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:800 21px/1.15 Nunito,sans-serif;color:var(--ink);border:0;border-radius:14px;background:var(--paper);min-height:52px;padding:6px 16px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid var(--pop);outline-offset:3px}
+.big{background:var(--pop);color:#fff;font-size:25px;padding:14px 28px;box-shadow:0 5px 0 #a5301f}
+[hidden]{display:none!important}
+img{-webkit-user-drag:none}
+/* menu and results */
+#menu{height:100%;padding:12px 22px 14px;background:linear-gradient(#fff6e800,#fff6e855),url(art/wall.webp) 50% 60%/cover;color:var(--ink);display:flex;flex-direction:column;gap:7px}
+.top{display:flex;align-items:center;gap:14px;min-height:58px}.top h1{font-size:44px;color:var(--pop);flex:1;white-space:nowrap}.top .num{font-size:36px;color:var(--teal)}#rooms .top .num{color:var(--wall)}.top .tot{font-weight:800;font-size:24px;white-space:nowrap}.top .tot i{color:#e09a00;font-style:normal}
+.ch{flex:1;display:flex;flex-direction:column;gap:3px}.ch>b{font-size:20px;line-height:1.35;align-self:flex-start;background:#fffc;border-radius:9px;padding:0 11px}.row10{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px}
+.lv{position:relative;height:100%;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 #2c1a3d40}
+.lv .num{font-size:44px;color:var(--pop)}.lv .st{font-size:23px;letter-spacing:0}.lv.boss{background:var(--wall)}.lv.boss .st{color:#a97f00}.lv.boss .st i{color:#fff;text-shadow:0 1px 2px #7a4d00}.lv em{font:800 17px/1 Nunito,sans-serif;font-style:normal;color:#7a1024;letter-spacing:.5px}
+.lv.shut{background:#fff9;box-shadow:0 5px 0 #2c1a3d1f}.lv.shut .num{color:#6d6278}.lv.shut em{color:#6d6278}.lv.shut .st{visibility:hidden}.lv.now{outline:5px solid var(--teal);animation:pul .8s ease-in-out infinite alternate}
+.st{letter-spacing:2px;font-size:26px;line-height:1;color:#c9c1d2;white-space:nowrap}.st i{font-style:normal;color:#e09a00}
+#over{position:absolute;inset:0;background:#1c0f2bcc;display:grid;place-items:center;padding:16px;z-index:12}
+.card{background:var(--paper);border-radius:26px;padding:24px 34px;max-width:680px;width:100%;text-align:center}
+.card h2{font-size:44px}.card .st{font-size:62px}.card .num{font-size:38px}.card p{margin:10px 0}.card .nw{display:inline-block;background:var(--wall);border-radius:10px;padding:2px 14px;font-weight:800}
+.card .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.card button:not(.big){background:var(--steel)}
+/* rooms: one wide picture you slide along; tap a thing in it to upgrade it */
+#rooms{position:absolute;inset:0;z-index:8;overflow:hidden;background:#1c0f2b}
+#pan{position:absolute;left:0;top:0;height:600px;cursor:grab;touch-action:none}#pan>img.dc{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 5px 5px #1c0f2b55)}#pan>img.bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ri{position:absolute;transform:translate(-50%,-100%);background:none;padding:0;min-height:0;border-radius:10px;touch-action:none}.ri>img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 6px 5px #1c0f2b66)}
+.ri[data-r=tv] .rt,.ri[data-r=neon] .rt,.ri[data-r=lamp] .rt{bottom:-36px}
+.ri.no>img{opacity:.42;filter:grayscale(1) brightness(1.5)}.ri.pop>img{animation:rp .55s ease-out}@keyframes rp{30%{transform:scale(1.16,1.1) rotate(-2deg)}60%{transform:scale(.96,1.03)}}
+.rt{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:3px 10px;font-size:19px;line-height:1.25;font-weight:800;white-space:nowrap;border:2.5px solid #fff}.rt.can{background:var(--ok);animation:rtb .7s ease-in-out infinite alternate}@keyframes rtb{to{transform:translate(-50%,-5px)}}.rt i{font-style:normal;color:#ffd23f}
+#rooms .top{position:absolute;inset:0 0 auto;padding:4px 16px;background:linear-gradient(#1c0f2bd9,#1c0f2b80 70%,transparent);color:#fff;pointer-events:none}#rooms .top button{pointer-events:auto}#rooms .top span:nth-child(2){flex:1;text-align:center;font-weight:800;font-size:23px;text-shadow:0 2px 4px #000a}
+.rp{height:190px;display:grid;place-items:center;margin:8px 0}.rp img{max-height:190px;max-width:330px}.pips{display:flex;gap:8px;justify-content:center}.pips i{width:46px;height:12px;border-radius:6px;background:var(--steel)}.pips i.on{background:var(--ok)}
+/* game: everything sits on a 600-high widescreen stage that is scaled to the screen */
+#game{position:absolute;inset:0;background:url(art/wall.webp) 50% -150px/100% auto}
+#bd img{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 5px 5px #1c0f2b55)}
+#hud{position:absolute;inset:0 0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:4px 14px;z-index:6;background:linear-gradient(#1c0f2bd9,#1c0f2b80 70%,transparent);color:#fff;font-size:22px}
+#hud button{min-height:44px}#hud .num{font-size:34px;color:var(--wall);text-align:right;min-width:80px}#lname{display:none;font-weight:800;white-space:nowrap}#left{white-space:nowrap}#streak{font-weight:800;color:var(--wall);white-space:nowrap}
+#clock{display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border-radius:22px;padding:3px 14px 3px 4px;font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}#clock b{min-width:50px;text-align:right}#clock.low{background:var(--pop);color:#fff;animation:pul .45s ease-in-out infinite alternate}
+#tip{flex:1;text-align:center;font-weight:800;font-size:24px;line-height:1.05;text-shadow:0 2px 4px #000a}
+#line{position:absolute;inset:52px 0 auto;height:300px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.slot{position:relative;cursor:pointer;height:100%}
+.slot.new{animation:walk .6s ease-out}.slot.out{animation:leave 1.3s ease-in forwards}
+@keyframes walk{0%{transform:translateX(-120px);opacity:0}25%{transform:translate(-90px,-12px);opacity:1}50%{transform:translate(-60px,0)}75%{transform:translate(-25px,-10px)}}
+@keyframes leave{60%{transform:none;opacity:1}80%{transform:translate(60px,-12px);opacity:1}to{transform:translateX(130px);opacity:0}}
+.bod{position:absolute;left:34%;top:4px;height:350px;transform:translateX(-50%)}.bod img{display:block;height:100%;transform-origin:50% 100%;pointer-events:none}
+.m0{animation:hop .42s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-16px) scaleY(1.03)}}
+.m1{animation:brea 1.7s ease-in-out infinite alternate}@keyframes brea{to{transform:scale(.99,1.018)}}
+.m2{animation:sway 1.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.5deg)}}
+.m3{animation:huff .95s ease-in-out infinite}@keyframes huff{0%,60%,100%{transform:none}30%{transform:scale(1.015,1.035)}72%{transform:translateY(3px)}84%{transform:none}92%{transform:translateY(3px)}}
+.m4{animation:fume .16s linear infinite alternate}@keyframes fume{from{transform:translate(-2.5px,0) scale(1.02)}to{transform:translate(2.5px,-2px) scale(1.025)}}
+#cash.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.35)}}
+.held{position:absolute;left:12%;top:170px;width:110px;margin-left:-55px;z-index:4}
+/* a can brought back stands on the counter, clear of the tools */
+.held.back{top:206px;z-index:5}.slot:nth-child(1) .back{left:17%}.slot:nth-child(2) .back{left:76%}.slot:nth-child(3) .back{left:1%}.back svg{animation:glow .6s ease-in-out infinite alternate}.held svg{width:100%;display:block}
+/* thought bubble: a white middle with a ring of puffs, and two little puffs leading to the head */
+.t{position:absolute;left:51%;top:8px;z-index:2}
+.tk{position:relative;min-width:150px;max-width:232px;width:max-content;padding:8px 10px 28px;text-align:center;font-size:20px;line-height:1.15;filter:drop-shadow(0 4px 5px #1c0f2b70)}
+.tk::before{content:"";position:absolute;inset:-9px -11px;z-index:-1;background:
+ radial-gradient(circle 17px,#fff 96%,#0000) 0 0/33px 34px round no-repeat,radial-gradient(circle 17px,#fff 96%,#0000) 0 100%/33px 34px round no-repeat,
+ radial-gradient(circle 17px,#fff 96%,#0000) 0 0/34px 33px no-repeat round,radial-gradient(circle 17px,#fff 96%,#0000) 100% 0/34px 33px no-repeat round,
+ linear-gradient(#fff,#fff) 50% 50%/calc(100% - 26px) calc(100% - 26px) no-repeat}
+.tk::after{content:"";position:absolute;left:-30px;top:58%;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:-17px 13px 0 -4px #fff}
+.act .tk{filter:drop-shadow(0 0 3px #ff9d00) drop-shadow(0 0 9px #ffb700)}
+.want{display:flex;align-items:center;justify-content:center;gap:6px}.want img{display:block}.want b{font-size:22px}
+.chips{display:flex;justify-content:center;gap:4px;margin:4px 0;align-items:center}
+.chip{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;font:800 20px Nunito,sans-serif;border:2.5px solid var(--ink);font-style:normal}
+.chips>span{display:flex;align-items:center;gap:2px}.done{opacity:.3}
+.exs{display:flex;justify-content:center;gap:4px;margin-left:6px}.exs span{position:relative}.exs img{height:40px;display:block}.exs .gone img{opacity:.3}.gone::after,.got::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--ok);font-weight:800;font-size:34px}.got{position:relative}.got>*{opacity:.35}
+.tag{display:block;color:#c01c36;font-weight:800;font-size:19px}
+.say{position:absolute;left:34%;top:208px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:7px 14px;font-size:21px;font-weight:800;z-index:5;text-align:center;width:max-content;max-width:250px}
+.slot:nth-child(3) .say{left:8%;top:180px;max-width:225px}.slot:nth-child(3) .say::before{left:72%}
+.say::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.mt{position:absolute;left:8px;right:8px;bottom:6px;height:18px;border-radius:9px;background:#d9d3e0;border:2.5px solid var(--ink);overflow:hidden}
+.mt i{display:block;height:100%;border-radius:6px;background-image:linear-gradient(#ffffff80,#fff0 55%)}
+.mt.low{animation:pul .3s ease-in-out infinite alternate}.mt.calm{box-shadow:0 0 16px 5px #6dffa0}.mt.calm i{transition:width .45s ease-out}
+#counter{position:absolute;inset:auto 0 0;height:282px;width:100%;z-index:2;pointer-events:none}
+#work{position:absolute;inset:0;z-index:3;pointer-events:none}#work>*{pointer-events:auto}
+#mir{position:absolute;left:23%;top:200px;width:134px;height:170px;margin-left:-67px;pointer-events:none!important}
+#scale,#mixc{position:absolute;left:37.5%;top:150px;width:222px;height:222px;margin-left:-111px}
+#mir svg,#scale svg,#mixc svg,#part svg{width:100%;height:100%;display:block;overflow:visible}
+#shk{position:absolute;right:2.5%;top:204px;height:166px;display:flex;gap:6px}
+.spot{width:108px;height:166px;background:none;padding:0}.spot svg{width:100%;height:100%;display:block;overflow:visible}
+#mal{position:absolute;left:50.5%;top:232px;width:62px;height:134px;margin-left:-31px;background:none;padding:0}#mal img{height:134px;margin:auto;display:block;pointer-events:none}
+#part{position:absolute;right:4%;top:166px;width:300px;height:212px}
+#fresh{position:absolute;left:50%;top:312px;width:max-content}
+.jig{animation:jig .12s linear infinite alternate}@keyframes jig{from{transform:translate(-2px,1px)}to{transform:translate(2px,-1px)}}
+.pulse{animation:pul .7s ease-in-out infinite alternate}@keyframes pul{to{transform:scale(1.05)}}
+.bang{animation:bang .2s}@keyframes bang{30%{transform:translateY(5px) scale(1.05,.93)}65%{transform:translateY(-3px) scale(.985,1.02)}}
+.bang3{animation:bang3 .32s}@keyframes bang3{20%{transform:translateY(9px) scale(1.1,.86)}50%{transform:translateY(-9px) scale(.96,1.05)}75%{transform:translateY(2px) scale(1.01,.98)}}
+#game.q1{animation:q1 .14s}#game.q2{animation:q2 .24s}#game.q3{animation:q3 .42s}
+@keyframes q1{50%{transform:translateY(2px)}}@keyframes q2{20%{transform:translate(3px,7px)}50%{transform:translate(-3px,-4px)}75%{transform:translate(2px,3px)}}
+@keyframes q3{12%{transform:translate(5px,14px) rotate(.3deg)}30%{transform:translate(-7px,-9px) rotate(-.4deg)}48%{transform:translate(6px,7px)}66%{transform:translate(-4px,-4px)}84%{transform:translate(2px,2px)}}
+.q2 .bod,.q3 .bod,.q3 .spot svg,.q3 #mir svg,.q3 .it img{animation:jolt .34s}@keyframes jolt{35%{translate:0 -13px}70%{translate:0 2px}}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}
+#boom{position:absolute;z-index:9;left:27%;top:84px;width:320px;margin-left:-160px;pointer-events:none;text-align:center;font:400 50px "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;opacity:0}
+#boom.p2{color:var(--wall);font-size:70px}#boom.p3{color:#ff5a3c;font-size:96px}
+#boom.on{animation:boom .7s ease-out}@keyframes boom{0%{opacity:1;transform:scale(.4) rotate(-8deg)}18%{opacity:1;transform:scale(1.2) rotate(-8deg)}30%{transform:scale(1) rotate(-8deg)}70%{opacity:1;transform:scale(1.03) rotate(-7deg)}to{opacity:0;transform:scale(1.1) rotate(-6deg) translateY(-26px)}}
+#fix{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--pop);color:#fff;width:max-content}
+/* inside the counter */
+#tools{position:absolute;z-index:4;left:3.6%;right:3.6%;top:420px;height:176px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none}
+#tools>div{display:flex;pointer-events:auto}
+.it{position:relative;height:176px;min-height:0;background:none;padding:0;border-radius:12px}
+.it img{position:absolute;left:50%;transform:translateX(-50%);bottom:31px;pointer-events:none;filter:drop-shadow(0 5px 4px #0008)}
+.it img.bk{filter:brightness(.55);bottom:41px}
+.it i{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:19px;line-height:27px;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000;white-space:nowrap}
+.tn{width:78px}.tn img{height:138px}.tn .num{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);font-size:36px;line-height:1;pointer-events:none}.tn .lab{background:#fff;border-radius:50%;width:44px;height:44px;line-height:44px;font-size:32px;color:var(--ink);bottom:42px}
+.need img:not(.bk){animation:glow .6s ease-in-out infinite alternate}@keyframes glow{from{filter:drop-shadow(0 0 3px #fff)}to{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #ffd23f)}}
+#ghost{position:absolute;left:0;top:0;z-index:8;pointer-events:none;width:130px;margin:-86px 0 0 -65px;filter:drop-shadow(0 12px 6px #1c0f2b77)}
+#ghost.fly{transition:transform .16s ease-in,opacity .16s}#ghost svg{width:100%;display:block}#ghost img{display:block;height:130px;margin:auto}
+#ghost.mal{margin:0;width:0;filter:drop-shadow(0 14px 8px #1c0f2b88)}#ghost.mal img{position:absolute;left:-54px;top:-260px;height:260px;width:108px;max-width:none;margin:0;transform-origin:50% 100%}
+.drop{outline:4px dashed #ffd23f;outline-offset:4px;border-radius:18px}.lift{opacity:.25}
+[data-a]{cursor:grab}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* ---------- store 2: body shop supply ---------- */
+#dock{display:none}.s2 #dock{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.s2 .slot{z-index:2;pointer-events:none}.s2 .slot>*{pointer-events:auto}
+.s2 .slot .t{left:48%}.s2 .slot .bod{left:31%}.s2 .tk{max-width:205px;min-width:128px;padding:6px 8px 26px}
+.s2 .slot:nth-child(3) .t{left:51%}
+.bay{position:absolute;top:58px;height:275px;width:330px;left:83.3%;margin-left:-165px;border-radius:10px 10px 0 0;border:9px solid #5b3b7c;border-bottom:0;background:linear-gradient(#8fd6f5 0 46%,#cfeefb 46% 58%,#7d8390 58%)}
+.bay.b2{width:176px;margin-left:-88px;border-width:6px}.bay.b2.n0,.truck.t2.n0{left:75.4%}.bay.b2.n1,.truck.t2.n1{left:91.4%}
+.truck{position:absolute;left:83.3%;top:84px;width:0;transition:transform .9s ease-in,opacity .3s .7s;transform-origin:0 60px}
+.truck>img{position:absolute;max-width:none;margin-left:var(--ml,-138px)}
+.truck .cargo{position:absolute;left:0;top:0;transform:translateX(-50%);pointer-events:auto;border-radius:3px;background-image:linear-gradient(#ffffff2e 1.5px,transparent 1.5px),linear-gradient(90deg,#ffffff2e 1.5px,transparent 1.5px);background-size:var(--z) var(--z)}
+.truck .vb{position:absolute;left:0;top:-23px;transform:translateX(-50%);width:270px;height:22px;display:flex;align-items:center;gap:7px;background:var(--ink);border-radius:11px;padding:0 4px 0 10px;color:#fff;font-size:15px;line-height:1;white-space:nowrap;z-index:3}
+.truck.t2 .vb{width:160px;font-size:14px;gap:5px;padding-left:8px}
+.vb .mt{position:relative;inset:auto;flex:1;height:14px;border-width:2px;left:auto;right:auto;bottom:auto}
+.truck .roll{position:absolute;left:0;top:-4px;width:286px;height:0;transform:translateX(-50%);background:repeating-linear-gradient(#d9dce3 0 15px,#aeb3bd 15px 18px);transition:height .35s}
+.truck.t2 .roll{width:168px}
+.truck.gone .roll{height:150px}.truck.t2.gone .roll{height:128px}
+.truck.gone{transform:scale(.45) translateY(20px);opacity:0;transition-delay:.35s,.35s}.truck.gone .vb{opacity:0}
+.truck.back{transition:transform .6s ease-out}.truck.back .roll{height:0}
+.pc{position:absolute;padding:0;min-height:0;background:#1c0f2b38;border-radius:5px;display:grid;place-items:center;overflow:visible}.pc svg,.pc img{display:block;max-width:100%;pointer-events:none}
+.pv{position:absolute;border:3px dashed #ffd23f;background:#ffd23f3d;border-radius:5px;pointer-events:none}
+.lb{position:absolute;right:-3px;bottom:-3px;pointer-events:none;line-height:0}.lb.sp{width:18px;height:18px;border-radius:9px;background:var(--wall);font:800 13px/18px Nunito,sans-serif;color:var(--ink);text-align:center}
+.s2 #shk{top:236px;height:135px}.s2 .spot{position:relative;width:88px;height:135px}.s2 .spot .lb{left:50%;right:auto;bottom:34px;transform:translateX(-50%)}.spot .lb b{font:800 13px/1 Nunito,sans-serif;background:var(--wall);border-radius:6px;padding:4px 5px;white-space:nowrap}
+.s2.solo #shk{top:204px;height:166px}.s2.solo .spot{width:108px;height:166px}
+#phone{position:absolute;left:2.6%;top:266px;width:104px;height:104px;padding:0;background:none;z-index:2}#phone img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
+#phone .mt{left:4px;right:4px;top:-20px;bottom:auto;height:17px}
+#phone.ringing img{animation:ringy .11s linear infinite alternate}@keyframes ringy{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-3px)}}
+#phone.ringing::before{content:"";position:absolute;inset:0;border-radius:50%;animation:rw .8s ease-out infinite}@keyframes rw{from{box-shadow:0 0 0 0 #ffd23fcc}to{box-shadow:0 0 0 34px #ffd23f00}}
+#psay{position:absolute;left:1.4%;top:190px;pointer-events:none!important;z-index:5}.ps{background:var(--ink);color:#fff;border-radius:14px;padding:7px 13px;font-size:20px;font-weight:800;max-width:280px;line-height:1.15}
+#clip{position:absolute;right:calc(2.5% + 192px);bottom:228px;width:162px;background:#fffdf5;border:5px solid #a8703c;border-radius:9px;padding:9px 4px 4px;z-index:2;box-shadow:0 5px 8px #1c0f2b66}
+#clip::before{content:"";position:absolute;left:50%;top:-12px;width:58px;height:15px;margin-left:-29px;border-radius:7px 7px 3px 3px;background:#aeb3bd;border:2px solid #6d7280}
+#clip>b{display:block;text-align:center;font-size:15px;line-height:1.1}
+.s2.vv #clip,.s2.vv #shk{top:auto}
+.jr{display:flex;align-items:center;gap:4px;height:30px;padding:0 3px;border-radius:8px;cursor:pointer}.jr img{display:block}.jr .chip{width:24px;height:24px;font-size:15px;border-width:2px}.jr svg{display:block}.jr u{text-decoration:none;font-weight:800;font-size:16px}
+.jr.on{background:#ffd76b}.jr.lt{box-shadow:inset 4px 0 0 var(--pop)}.jr em{font:800 14px/20px Nunito,sans-serif;font-style:normal;background:var(--teal);color:#fff;width:20px;height:20px;border-radius:6px;text-align:center;flex:none}
+#clip.many .jr{height:24px}#clip.many .jr .chip{width:20px;height:20px;font-size:13px}#clip.many .jr img{max-height:20px}#clip.many .jr svg{width:22px;height:22px}
+.jr.it2{cursor:default;gap:5px;justify-content:center;border-top:2px solid #e0d6c2;border-radius:0}.jr.it2 span{display:flex;align-items:center;gap:1px}.jr.it2 img{height:24px}
+#mach{position:absolute;right:calc(2.5% + 360px);top:222px;width:100px;height:150px;padding:0;background:none}#mach img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mach svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#mach .lb{display:none}
+#broke{position:absolute;right:calc(2.5% + 98px);top:292px;transform:rotate(-7deg);width:84px;text-align:center;background:var(--wall);border:3px solid var(--ink);border-radius:8px;font-size:15px;line-height:1.05;padding:5px 2px;pointer-events:none!important}
+#dim{position:absolute;inset:0;background:#0b0620;opacity:0;pointer-events:none!important;transition:opacity .15s}#dim.on{opacity:.62}
+#brk{position:absolute;left:21.5%;top:150px;z-index:6;background:var(--wall);font-size:20px;border:4px solid var(--ink);min-height:74px;animation:pul .4s ease-in-out infinite alternate}
+#split{position:absolute;left:30%;top:86px;width:440px;z-index:7;background:#fffdf5;border:5px solid var(--ink);border-radius:20px;padding:8px 14px 34px;text-align:center;touch-action:none}#split svg{display:block;width:100%;background:#e9e6ee;border-radius:12px}#split b{font-size:22px}#split .mt{left:14px;right:14px;bottom:9px}#split>*{pointer-events:none}
+.s2 #streak{font-size:18px;white-space:nowrap}.gl{color:#fff}.gl.ok{color:#8dffa8}.gl.bad{color:#ffb3a6}
+.s2 #tip{font-size:22px}
+.own{display:flex;gap:4px;justify-content:center;font-size:14px;font-weight:800;margin-bottom:2px}.own span{background:var(--steel);border-radius:6px;padding:1px 6px}.own .y{background:#bdf0cf}
+.chip.pat{width:44px;border-radius:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{font-size:19px;padding:12px 14px;min-height:92px;border:4px solid transparent}.two .on{border-color:var(--ok);background:#e2f8ea!important}.two b{display:block;font-size:16px;margin-top:5px;color:var(--teal)}
+.rp.sm{height:130px}.rp.sm img{max-height:130px}
+.jr .chip.pat{width:30px}
+.s2 .slot:nth-child(3) .say{top:118px;left:20%}.s2 .slot:nth-child(3) .say::before{display:none}
+</style><link rel="stylesheet" href="app/app.css"></head><body>
+<div id="stage">
+<div id="menu"></div>
+<div id="rooms" hidden><div id="pan"></div><div class="top"><button data-m="back">Back</button><span id="rtip"></span><span class="num" id="rbank"></span></div></div>
+<div id="game" hidden>
+ <div id="hud"><button data-a="quit">Quit</button><button data-m="snd" id="snd"></button><span id="lname"></span><div id="tip" aria-live="polite"></div><span id="streak"></span><span id="left"></span><span id="clock" role="timer"><svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#fff" stroke="#2c1a3d" stroke-width="2.5"/><path id="cpie" fill="#0b8a72"/><circle cx="18" cy="18" r="2.4" fill="#2c1a3d"/></svg><b id="ctxt"></b></span><span class="num" id="cash">$0</span></div>
+ <div id="bd"></div>
+ <div id="dock"></div>
+ <div id="line"></div>
+ <img id="counter" src="art/counter.webp" alt="" draggable="false">
+ <div id="work"></div>
+ <div id="tools"><div id="cans"></div><div id="toners"></div><div id="exts"></div></div>
+ <svg id="fx"></svg>
+ <div id="boom">Bang!</div>
+</div>
+<div id="ghost" hidden></div>
+<div id="over" hidden></div>
+</div>
+<script src="art/sounds.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const put=(el,h)=>{if(el&&el._h!==h){el.innerHTML=h;el._h=h}};
+
+// The stage is 600 high and as wide as the screen allows. On a phone held upright it is turned a quarter, so it still plays widescreen.
+const ST={s:1,ox:0,oy:0,w:1200,rot:false,vw:0};
+function fit(){const vw=innerWidth,vh=innerHeight,rot=vh>vw&&matchMedia('(pointer:coarse)').matches,a=rot?vh:vw,b=rot?vw:vh,w=Math.max(1080,Math.min(1340,600*a/b)),s=Math.min(a/w,b/600);
+ Object.assign(ST,{s,w,rot,vw,ox:(a-w*s)/2,oy:(b-600*s)/2});const e=$('stage').style;e.width=w+'px';e.transform=rot?`translate(${vw-ST.oy}px,${ST.ox}px) rotate(90deg) scale(${s})`:`translate(${ST.ox}px,${ST.oy}px) scale(${s})`}
+const loc=(x,y)=>ST.rot?[(y-ST.ox)/ST.s,(ST.vw-ST.oy-x)/ST.s]:[(x-ST.ox)/ST.s,(y-ST.oy)/ST.s]; // screen point to stage point
+addEventListener('resize',fit);fit();
+
+// Toners: number, name, color, text color
+const T={1:['White','#f7f5ee','#2c1a3d'],2:['Black','#25232b','#fff'],3:['Red','#d62839','#fff'],4:['Blue','#1f5fd0','#fff'],5:['Yellow','#ffd21f','#2c1a3d'],6:['Green','#1d9a57','#fff'],
+ 7:['Flake','#c3cad6','#2c1a3d'],8:['Pearl','#f3dcec','#2c1a3d'],9:['Silver','#aeb6c4','#2c1a3d'],10:['Gold','#d9a93a','#2c1a3d'],
+ 11:['Candy','#c4001f','#fff'],12:['Candy','#0a3fc4','#fff'],13:['Candy','#00793a','#fff'],14:['Candy','#6a16b0','#fff']};
+// How each item goes in. pour: hold to a line. scoop: tap to count. drip: hold, drops speed up. candy: hold, tiny target.
+const kind=k=>k==7?'scoop':k==8?'drip':k>10?'candy':'pour';
+const WORK=.5; // the patience meter runs at half speed while their can is being worked on
+const LO={pour:.04,scoop:0,drip:0,candy:.05},HI={pour:.04,scoop:1,drip:1,candy:.05},PF={pour:.015,scoop:0,drip:0,candy:.02};
+const counted=k=>k==7||k==8;
+const room=k=>(k=='pour'?.012:k=='candy'?.01:0)*(has('scale')-1); // extra room from the scale upgrade
+// ---------- the store: rooms, what is in them, money ----------
+// l is the level of the thing, 1 to 3. One-time things are 0 or 1.
+const RI=[
+ {id:'counter',room:0,n:'Front counter',at:1,c:[350,1200],fx:l=>l>1?`Customers pay ${8*(l-1)}% more`:'Normal pay'},
+ {id:'tv',room:0,n:'TV',at:3,c:[400,1300],fx:l=>l>1?`Customers wait ${12*(l-1)}% longer`:'Customers wait the normal time'},
+ {id:'display',room:0,n:'Product display',at:5,c:[300,900],fx:l=>l>1?`Tape, cups and hardener earn $${4*(l-1)} extra each`:'Tape, cups and hardener earn nothing extra'},
+ {id:'coffee',room:0,n:'Coffee bar',at:9,c:[450,1400],fx:l=>l>1?`Coffee refills a low patience meter by ${15*(l-1)}%, once per customer`:'Coffee doesn’t help anyone wait yet'},
+ {id:'neon',room:0,n:'Neon sign',at:10,one:1,c:[700],fx:()=>'Customers pay 5% more'},
+ {id:'shaker',room:1,n:'Paint shaker',at:1,c:[300,1100],fx:l=>l>1?`Shakes ${20*(l-1)}% faster`:'Normal shaking speed'},
+ {id:'scale',room:1,n:'Mixing scale',at:3,c:[400,1200],fx:l=>l>1?`${l>2?'A lot more':'More'} room for error around the line`:'Normal room for error'},
+ {id:'rack',room:1,n:'Toner rack',at:5,c:[250,800],fx:l=>l>2?'Fixing a heavy mix is free and quick':l>1?'Fixing a heavy mix costs half and is faster':'Fixing a heavy mix costs full price'},
+ {id:'bench',room:1,n:'Lid bench',at:7,c:[350,1000],fx:l=>l>2?'Any hit seals a lid':l>1?'One good hit seals a lid':'Lids take a full swing or a few hits'},
+ {id:'shaker2',room:1,n:'Second shaker',at:6,one:1,c:[800],fx:()=>'Shake two cans at once'},
+ {id:'lamp',room:1,n:'Color lamp',at:18,one:1,c:[900],fx:()=>'One extra test card when you match by eye, and $4 more for every Perfect'}
+];
+const RB=Object.fromEntries(RI.map(r=>[r.id,r]));
+const S={bank:0,items:{},stars:[],open:false};
+try{const o=JSON.parse(localStorage.getItem('pc-store-1')||'null');if(o){Object.assign(S,o)}else{ // the old test's money, and what was spent on its upgrades, carries over
+ const q=JSON.parse(localStorage.getItem('pc-test-shop')||'{}'),n=k=>Number.isFinite(q[k])?q[k]:0,sum=(a,k)=>a.slice(0,n(k)).reduce((x,y)=>x+y,0);S.bank=n('bank')+sum([250,500,900],'shaker')+sum([700],'spot')+sum([300,600],'steady')}}catch(e){}
+const save=()=>{try{localStorage.setItem('pc-store-1',JSON.stringify(S))}catch(e){}};
+const has=id=>S2.in?has2(id):S.items[id]||(RB[id].one?0:1);
+const reached=()=>S.open?30:Math.min(30,S.stars.findIndex((_,i)=>!S.stars[i])<0?S.stars.length+1:S.stars.findIndex(x=>!x)+1); // the highest level open
+const cost=r=>RB[r].c[has(r)-(RB[r].one?0:1)],unlocked=r=>reached()>=RB[r].at,canBuy=r=>unlocked(r)&&cost(r)<=S.bank;
+const EX=['Tape','Cups','Hardener'];
+
+// ---------- the first store's 30 levels: something new on every odd one, a boss on 10, 20 and 30 ----------
+// nw: what is new. n customers, max at once, pat seconds they wait, ton how many colors, ex chance of an extra, big: gallons too, prob: problem customers in order
+const CH=['Learning the counter','Trickier customers','Special finishes'];
+const L=[
+ {name:'Learn the counter',nw:'Grab a can, add the colors, hammer the lid, shake it, slide it over',mode:'tap',n:4,max:1,shake:3,pat:40,ton:[1,2],gap:.4},
+ {name:'Two at a time',about:'Two customers can wait at once now.',mode:'tap',n:6,max:2,shake:3,pat:34,ton:[1,2],gap:3},
+ {name:'Tip and pour',nw:'You pour by hand. Lift the bottle to pour faster, lower it to slow down',n:5,max:2,shake:3,pat:34,ton:[1,1],gap:4},
+ {name:'Steady hands',about:'Two colors in some cans. Stop at each line.',n:6,max:2,shake:3,pat:36,ton:[1,2],gap:4},
+ {name:'Off the shelf',nw:'Tape, cups and hardener. Handing one over calms a customer down',n:6,max:2,shake:4,pat:32,ton:[1,1],ex:.8,gap:4},
+ {name:'Three in line',about:'All three spots at the counter fill up.',n:8,max:3,shake:4,pat:40,ton:[1,1],ex:.5,gap:4},
+ {name:'Gallons',nw:'Some customers want a big can. Check the size in their thoughts',n:6,max:2,shake:4,pat:36,ton:[1,2],ex:.4,big:.6,gap:4},
+ {name:'Big and small',about:'Two colors in every can.',n:8,max:3,shake:4,pat:46,ton:[2,2],ex:.4,big:.4,gap:5},
+ {name:'In a hurry',nw:'Customers in a hurry. They won’t wait long, but they pay a lot more',n:7,max:3,shake:4,pat:52,ton:[1,2],ex:.4,big:.3,prob:[0,'rush',0,0,'rush',0,'rush'],gap:5},
+ {name:'Saturday rush',boss:1,about:'Twelve customers and the counter never empties.',n:12,max:3,shake:4,pat:54,ton:[1,2],ex:.5,big:.3,prob:[0,0,'rush',0,0,0,'rush',0,0,'rush',0,0],gap:3},
+ {name:'It doesn’t match',nw:'Some cans come back. Put it on the scale and add what it’s short on',n:7,max:3,shake:4,pat:44,ton:[2,2],ex:.4,big:.3,prob:[0,'back',0,0,'back',0,'back'],gap:5},
+ {name:'Fix and mix',about:'Comebacks and customers in a hurry on the same shift.',n:8,max:3,shake:4,pat:46,ton:[1,2],ex:.5,big:.3,prob:[0,'back','rush',0,'back',0,'rush',0],gap:5},
+ {name:'Changed my mind',nw:'Some customers turn a quart into a gallon halfway through. Keep pouring',n:7,max:3,shake:4,pat:46,ton:[2,2],ex:.4,prob:[0,'change',0,'change',0,0,'change'],gap:5},
+ {name:'Anything goes',about:'Hurries, comebacks and changed minds.',n:9,max:3,shake:4,pat:46,ton:[1,2],ex:.5,big:.2,prob:[0,'rush','change',0,'back',0,'change','rush',0],gap:4.5},
+ {name:'Metallic',nw:'Metallic paint. Shake in the flake, and don’t let the finished can sit or it sinks',paint:'metal',n:5,max:2,shake:3,pat:40,ton:[1,1],gap:4,rack:[2,3,4,5,6,7]},
+ {name:'Flake and rush',about:'Metallics mixed in with plain colors.',paint:['metal','','metal'],n:8,max:3,shake:4,pat:46,ton:[1,1],ex:.5,big:.2,prob:[0,0,'rush',0,0,'rush',0,0],gap:5,rack:[2,3,4,5,6,7]},
+ {name:'Three colors',nw:'Three colors in one can. Each one gets its own line',n:6,max:2,shake:4,pat:44,ton:[3,3],ex:.4,big:.3,gap:6},
+ {name:'Full recipe',about:'Three-color cans, metallics and a full counter.',paint:['','metal',''],n:8,max:3,shake:4,pat:56,ton:[2,3],ex:.4,big:.2,prob:[0,0,0,'back',0,'rush',0,0],gap:6,rack:[2,3,4,5,6,7]},
+ {name:'Match it by eye',nw:'No recipe. Mix a color, test it on their part, and adjust it',mode:'eye',eye:[0,1],max:1,pat:70,gap:.4},
+ {name:'The restorer',boss:1,about:'Three parts off one old car. No recipe for any of them.',mode:'eye',eye:[2,3,4],max:1,pat:66,gap:.4},
+ {name:'Pearl',nw:'Pearl goes in by the drop. Count them, and lift higher for faster drops',paint:'pearl',n:5,max:2,shake:3,pat:40,ton:[1,1],gap:4,rack:[1,3,4,5,6,8]},
+ {name:'Drops and scoops',about:'Pearl and metallic cans on the same shift.',paint:['pearl','metal'],n:8,max:3,shake:4,pat:50,ton:[1,1],ex:.5,big:.2,prob:[0,0,0,'back',0,'rush',0,0],gap:5.5,rack:[1,3,4,5,7,8]},
+ {name:'3-stage',nw:'Two cans for one order: the base, then the pearl coat',paint:'three',n:5,max:2,shake:4,pat:50,ton:[1,1],ex:.3,gap:7,rack:[1,3,4,5,6,8]},
+ {name:'Two-can shuffle',about:'3-stage orders with plain ones in between.',paint:['three','','pearl'],n:7,max:3,shake:4,pat:58,ton:[1,1],ex:.5,prob:[0,0,0,0,'change',0,0],gap:7,rack:[1,3,4,5,6,8]},
+ {name:'Candy',nw:'Candy color. It’s strong, so add just a touch and stop inside the white bracket',paint:'candy',n:5,max:2,shake:4,pat:46,gap:5,rack:[9,10,11,12,13,14]},
+ {name:'Candy shop',about:'Candy all day, with comebacks and changed minds.',paint:'candy',n:7,max:3,shake:4,pat:58,ex:.5,prob:[0,0,'change',0,'back',0,'rush'],gap:6,rack:[9,10,11,12,13,14]},
+ {name:'The show judge',nw:'Show judges only want a Perfect. Hit it and they pay double',n:7,max:3,shake:4,pat:50,ton:[1,2],ex:.4,big:.2,prob:[0,'judge',0,'judge',0,0,'judge'],gap:5.5},
+ {name:'Show week',about:'Judges, metallics and pearls together.',paint:['metal','','pearl'],n:9,max:3,shake:4,pat:52,ton:[1,1],ex:.5,big:.2,prob:[0,'judge',0,0,'rush','judge',0,'back',0],gap:5,rack:[1,3,4,5,7,8]},
+ {name:'Everything on the menu',nw:'Every kind of paint in one shift, even candy',paint:['candy','metal','pearl','three',''],n:8,max:3,shake:4,pat:60,ton:[1,1],ex:.4,prob:[0,0,'rush',0,0,0,'judge',0],gap:7,rack:[3,4,7,8,9,12]},
+ {name:'Car show weekend',boss:1,about:'Twelve customers, every kind of paint, and the judges are in town.',paint:['','metal','pearl','candy','three'],n:12,max:3,shake:4,pat:60,ton:[1,1],ex:.5,prob:[0,0,'rush',0,0,'judge',0,'rush',0,0,'judge',0],gap:5,rack:[3,4,7,8,9,12]}
+].map(l=>({mode:'hold',ex:0,settle:9,spots:1,ton:[1,1],...l,n:l.eye?l.eye.length:l.n}));
+const TIME=[90,85,105,125,130,170,130,165,155,260,140,145,155,190,120,170,145,180,150,190,140,180,165,195,155,230,150,180,215,290]; // how long each level's store stays open
+const mmss=t=>{t=Math.max(0,Math.ceil(t));return(t/60|0)+':'+String(t%60).padStart(2,'0')};
+const PRICE={metal:1.3,pearl:1.4,three:1.8,candy:2};
+const EYE=[{ton:[1,4,5],goal:{1:1,4:1,5:3},what:'a fender'},{ton:[1,2,3,5],goal:{1:3,2:1,3:3,5:3},what:'a gas cap'},{ton:[1,3,4],goal:{1:1,3:3,4:1},what:'a door'},{ton:[1,3,5],goal:{1:4,3:1,5:2},what:'a fender'},{ton:[1,2,4],goal:{1:4,2:1,4:3},what:'a door'}];
+
+// ---------- customers ----------
+const WHO=['Dale','Marge','Tony','Keisha','Walt','Jo','Hank','Andre','Rosa','Mei','Ellie'].map(n=>({n}));
+// mood: 0 thrilled, 1 happy, 2 waiting, 3 annoyed, 4 fed up
+const MOOD=['thrilled','happy','waiting','annoyed','fed up'];
+const art=n=>`art/${n}.webp`,person=(w,m)=>art(w.n.toLowerCase()+'-'+m);
+// Load every picture up front, so a face never blinks out when a mood changes.
+const ITEM={7:'flake',8:'pearl'},bottle=k=>art(ITEM[k]||'b'+k);
+const keep=[...WHO.flatMap(w=>MOOD.map((_,m)=>person(w,m))),...[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(bottle),...['quart','gallon','scale','shaker','tape','cups','hardener','card','lid','mallet','mirror','fender','door'].map(art)].map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
+// A can: picture, then where its glass window is (parts of its width and height)
+const CAN={Quart:{im:'quart',ar:281/360,w:[.137,.878],h:[.205,.884]},Gallon:{im:'gallon',ar:394/420,w:[.113,.894],h:[.178,.884]}};
+const win=(size,cx,by,h)=>{const c=CAN[size],w=h*c.ar,x=cx-w/2,y=by-h;return{x,y,w,h,wx:x+w*c.w[0],ww:w*(c.w[1]-c.w[0]),wt:y+h*c.h[0],wb:y+h*c.h[1]}};
+const canImg=(size,q)=>`<image href="${art(CAN[size].im)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`;
+// Light on the glass, drawn over the paint
+const glass=q=>`<rect x="${q.wx+q.ww*.09}" y="${q.wt+2}" width="${q.ww*.09}" height="${q.wb-q.wt-6}" rx="2" fill="#fff" opacity=".3"/><rect x="${q.wx+q.ww*.22}" y="${q.wt+2}" width="${q.ww*.035}" height="${q.wb-q.wt-6}" fill="#fff" opacity=".22"/><rect x="${q.wx+q.ww*.86}" y="${q.wt+2}" width="${q.ww*.14}" height="${q.wb-q.wt-5}" fill="#160a24" opacity=".16"/>`;
+// lid: how far up it sits and how much it leans; it settles as it gets hammered
+const lidOn=(q,up=0,lean=0)=>{const w=q.w*1.03,h=q.h*.17,x=q.x+q.w/2,y=q.y+q.h*.075-up;return`<image href="${art('lid')}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" transform="rotate(${lean} ${x} ${y})"/>`};
+const smallCan=(size,cx,by,h,col,extra='',lid=0)=>{const q=win(size,cx,by,h),t=q.wt+(q.wb-q.wt)*.14;return canImg(size,q)+(col?`<rect x="${q.wx}" y="${t}" width="${q.ww}" height="${q.wb-t}" rx="${h*.04}" fill="${col}"/>${extra}${glass(q)}`:'')+(lid?lidOn(q):'')};
+
+// ---------- color by eye ----------
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4, unlin=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
+function mixLin(p){let n=0,s=[0,0,0];for(const k in p){n+=p[k];rgb(T[k][1]).forEach((c,i)=>s[i]+=p[k]*Math.log(Math.max(.02,lin(c))))}return n?s.map(x=>Math.exp(x/n)):null}
+const css=l=>'rgb('+l.map(c=>Math.round(255*unlin(c))).join()+')';
+function lab([r,g,b]){const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return[116*y-16,500*(x-y),200*(y-z)]}
+function gap(p,q){const a=mixLin(p);if(!a)return{d:99,v:[0,0,0]};const A=lab(a),B=lab(mixLin(q)),v=A.map((x,i)=>x-B[i]);return{d:Math.hypot(...v),v}}
+function hint(v){const[l,a,b]=v,m=Math.max(Math.abs(l),Math.abs(a),Math.abs(b));return m==Math.abs(l)?(l>0?'It’s too light.':'It’s too dark.'):m==Math.abs(a)?(a>0?'It’s too red.':'It needs to be warmer.'):(b>0?'It’s too yellow.':'It needs more yellow.')}
+
+// ---------- game state ----------
+let G=null,id=0,last=0,hold=0,D=null;
+const OK=.04,PERF=.015;
+
+// Everyone gets a turn before anyone comes back, and nobody stands at the counter twice at once
+function next(){const here=w=>G.cust.some(c=>c&&c.w==w);let i=G.bag.findIndex(w=>!here(w));
+ if(i<0){G.bag=G.bag.concat(WHO.slice().sort(()=>Math.random()-.5));i=G.bag.findIndex(w=>!here(w))}
+ return G.bag.splice(i,1)[0]}
+function order(lv,i){
+ const w=next();
+ const c={id:++id,w,p:lv.pat,max:lv.pat,st:'wait',say:'',sayT:0,out:0,can:null};
+ if(lv.mode=='eye'){const e=EYE[lv.eye[i]];return Object.assign(c,{eye:e,base:160,ex:{},parts:{},tries:3+has('lamp'),cards:3+has('lamp'),hist:[],mood:1,rec:[]})}
+ const prob=lv.prob?lv.prob[i]:0,size=prob=='change'||Math.random()>=(lv.big||0)?'Quart':'Gallon',n=lv.ton[0]+rnd(lv.ton[1]-lv.ton[0]+1),pt=Array.isArray(lv.paint)?lv.paint[i%lv.paint.length]:lv.paint,price=PRICE[pt]||1;
+ const ks=(lv.rack||[1,2,3,4,5,6]).filter(k=>k<7).sort(()=>Math.random()-.5).slice(0,n).sort();
+ const amt=n==1?[pick([.45,.55,.65,.75])]:n==2?pick([[.3,.45],[.45,.3],[.25,.4]]):pick([[.2,.35,.2],[.3,.2,.25],[.15,.3,.3],[.35,.15,.2]]);
+ const ex={};if(Math.random()<lv.ex)ex[pick(EX)]=0;
+ const can=(rec,o)=>({rec,st:'wait',name:'',clear:0,...o}),main=ks.map((k,j)=>({k,t:amt[j]}));
+ let cans;
+ if(pt=='metal')cans=[can([...main,{k:7,t:2+rnd(4)}])];
+ else if(pt=='pearl')cans=[can([...main,{k:8,t:4+rnd(6)}])];
+ else if(pt=='three')cans=[can(main,{name:'Base'}),can([{k:8,t:4+rnd(5)}],{name:'Pearl coat',clear:.6})];
+ else if(pt=='candy')cans=[can([{k:pick(lv.rack.filter(k=>k==9||k==10)),t:pick([.5,.6,.7])},{k:pick(lv.rack.filter(k=>k>10)),t:pick([.3,.4,.5,.6])}])];
+ else cans=[can(main)];
+ const o=Object.assign(c,{size,prob,base:Math.round((size=='Quart'?30:80)*price),price,cans,ex});if(prob=='judge')o.base=Math.round(o.base*1.7);
+ if(prob=='rush'){o.p=o.max=lv.pat*.6;o.base=Math.round(o.base*1.6)}
+ if(prob=='back'){ // the can comes back a little short of one thing
+  const rec=cans[0].rec,miss=rec.find(r=>kind(r.k)=='candy')||rec[0],a={};
+  rec.forEach(r=>a[r.k]=r==miss?r.t-.13:r.t);cans[0].pre=a;o.ex={};o.base=Math.round(o.base*.7)}
+ return o;
+}
+const MIR=`<div id="mir"><svg viewBox="0 0 158 200"><image href="${art('mirror')}" width="158" height="200"/><g id="mdisc"></g><g id="mfx"></g></svg></div>`; // the bench mirror looks down into the can
+function start_(){FX=[];sndText()}
+function start(i){if(S2.in)return start2(i);$('game').className='';$('dock').innerHTML='';start_();
+ const lv={...L[i],time:TIME[i]};lv.pat*=1+.12*(has('tv')-1);lv.shake*=1-.2*(has('shaker')-1);
+ G={i,lv,t:0,clk:lv.time,cust:[null,null,null],rack:lv.rack||[1,2,3,4,5,6],made:0,spawn:.2,money:0,max:0,served:0,lost:0,perf:0,act:0,scale:null,shk:Array(lv.mode=='eye'?0:lv.spots+has('shaker2')).fill(null),streak:0,bestStreak:0,bag:[],tip:'',tipT:0,over:false};
+ hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;
+ $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-a="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
+ $('work')._h=null;buildRack();$('bd').innerHTML=[['tv',26,250,has('tv')],['neon',57.5,250,has('neon')],['display',93,350,has('display')]].filter(d=>d[3]).map(([k,x,b,l])=>`<img src="${rpic(k,l)}" alt="" style="left:${x}%;bottom:${600-b}px;width:${POS[k][2][l-1]*(k=='display'?1.15:1)}px">`).join('');
+ put($('work'),lv.mode=='eye'?MIR+'<div id="mixc" data-a="mixcan"></div><button id="fresh" data-a="fresh">Start fresh</button><div id="part"></div>':MIR+'<button id="mal" data-a="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="scale" data-a="shake"><svg viewBox="0 0 200 200"><g id="sbk"></g><g id="sfl"></g><g id="slid"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><div id="shk"></div>');
+ last=performance.now();draw();
+}
+const HITS=3; // how much hitting a lid needs: a tap is 1, a good hit 2, a full swing 3
+// Where the lid is on the stage right now, if there is one to hit
+function lidAt(){const s=G.scale,c=s&&byId(s.c);if(!c||!enough(s)||s.pour||s.fix>0||s.lid>=HITS)return null;const q=box($('scale')),u=q.width/200,b=canBox(c.size);
+ return{x:q.left+q.width/2,y:q.top+(b.y+b.h*.05-LIFT[s.lid])*u,w:b.w*u/2}}
+const LIFT=[14,9,4,0],LEAN=[-6,7,-4,0];
+// Paint that jumps out from under the lid, sparks, and a ring where the mallet lands
+let FX=[];
+function splash(pw,c,s){const q=box($('scale')),u=q.width/200,b=canBox(c.size),x=q.left+q.width/2,y=q.top+(b.y+b.h*.09)*u,w=b.w*u/2,cs=s.can.rec.filter(r=>kind(r.k)!='scoop'&&kind(r.k)!='drip').map(r=>T[r.k][1]);if(!cs.length)cs.push('#e4eef5');
+ FX.push({ring:1,x,y,w,t:0,d:.32,pw});
+ for(let i=0;i<[0,6,16,30][pw];i++){const sd=i%2?1:-1,sp=(120+Math.random()*190)*(.55+pw*.28);FX.push({x:x+sd*w*(.75+Math.random()*.3),y,vx:sd*sp*(.35+Math.random()*.8),vy:-sp*(.5+Math.random()*.9),r:2.5+Math.random()*(1.5+pw*1.6),c:pick(cs),t:0,d:2.2,fl:362+Math.random()*34})}
+ for(let i=0;i<[0,4,8,14][pw];i++){const a=-Math.PI*(.08+.84*i/([0,4,8,14][pw]-1||1));FX.push({ray:1,x:x+Math.cos(a)*w*.7,y:y-6,a,l:16+pw*16+Math.random()*12,t:0,d:.2+.05*pw})}}
+function drawFx(dt){if(!FX.length)return put($('fx'),'');let o='';FX=FX.filter(p=>(p.t+=dt)<p.d);
+ for(const p of FX){const k=p.t/p.d;
+  if(p.ring)o+=`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.w*(1+k*(.5+p.pw*.45))}" ry="${p.w*.2*(1+k*(.5+p.pw*.6))}" fill="none" stroke="#fff" stroke-width="${(1-k)*(4+p.pw*3)}" opacity="${1-k}"/>`;
+  else if(p.ray)o+=`<path d="M${p.x+Math.cos(p.a)*p.l*k*2} ${p.y+Math.sin(p.a)*p.l*k*2}l${Math.cos(p.a)*p.l*(1-k)} ${Math.sin(p.a)*p.l*(1-k)}" stroke="#ffe27a" stroke-width="${7*(1-k)+1}" stroke-linecap="round"/>`;
+  else{if(!p.down){p.vy+=1100*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>p.fl&&p.vy>0){p.y=p.fl;p.down=1}}
+   o+=p.down?`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*2.1}" ry="${p.r*.8}" fill="${p.c}" opacity="${Math.min(1,3*(1-k))}"/>`:`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.c}"/>`}}
+ put($('fx'),o)}
+// The bang itself, made in code: a low thump, a slap, and the ring of a steel lid
+let AC=null,SND=true;try{SND=localStorage.getItem('pc-test-sound')!='off'}catch(e){}
+const sndText=()=>{$('snd').textContent=SND?'Sound on':'Sound off'};
+// Recorded sounds live in art/sounds.js. Loops start and stop with what is on the counter.
+const BUF={},LOOP={},VOX={Dale:['m',1.06],Tony:['m',.92],Walt:['m',.84],Hank:['m',.8],Andre:['m',.99],Marge:['w',.88],Keisha:['w',1],Jo:['w',1.1],Rosa:['w',.94],Mei:['w',1.16],Ellie:['w',1.05]};
+function wake(){if(!SND)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const Q=window.SOUNDS||{};for(const k in Q)if(typeof Q[k]=='string'){const b=atob(Q[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);AC.decodeAudioData(u.buffer,x=>BUF[k]=x,()=>{})}}if(AC.state!='running'&&!document.hidden)AC.resume()}catch(e){}}
+for(const n of['pointerdown','pointerup','click','keydown'])addEventListener(n,wake,true);
+function play(k,vol=1,rate=1){if(!SND||!AC||!BUF[k])return false;try{const n=AC.createBufferSource(),g=AC.createGain();n.buffer=BUF[k];n.playbackRate.value=rate;g.gain.value=vol;n.connect(g).connect(AC.destination);n.start();PLAYED.push(k);if(PLAYED.length>400)PLAYED.shift()}catch(e){}return true}
+const PLAYED=[],voice=(c,k)=>{const v=VOX[c.w.n]||['m',1];play(k+'-'+v[0],.7,v[1])};
+function hum(k,on,vol,rate=1){on=on&&SND&&AC&&BUF[k];const l=LOOP[k];
+ if(on&&!l){const n=AC.createBufferSource(),g=AC.createGain();n.buffer=BUF[k];n.loop=true;n.loopStart=.15;n.loopEnd=.15+window.SOUNDS[k+'P'];g.gain.value=0;g.gain.setTargetAtTime(vol,AC.currentTime,.03);n.connect(g).connect(AC.destination);n.start(0,.15);LOOP[k]={n,g};PLAYED.push(k)}
+ else if(!on&&l){l.g.gain.setTargetAtTime(0,AC.currentTime,.04);l.n.stop(AC.currentTime+.3);LOOP[k]=null}
+ if(on&&LOOP[k])LOOP[k].n.playbackRate.setTargetAtTime(rate,AC.currentTime,.05)}
+function hums(){const g=G&&!G.over?G:null,s=g&&g.scale,k=s&&s.pour?kind(s.pour):'';hum('pour',k=='pour'||k=='candy',.55,.9+.25*(s?s.tilt:0));hum('shaker',!!g&&(g.shk.some(x=>x&&x.t>0)&&!g.dark||!!g.mac&&g.mac.t>0&&!g.dark),.32)}
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():SND&&AC.resume()});
+function thunk(pw,sealed){if(!SND||play(sealed?'slam':'hit',sealed?.95:[0,.4,.65,.95][pw],sealed?1:1.08-.05*pw))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime,out=AC.createGain();out.gain.value=[0,.25,.5,.8][pw];out.connect(AC.destination);
+ const tone=(f,f2,d,g,ty)=>{const o=AC.createOscillator(),a=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d)};
+ tone(150+20*pw,45,.16+.05*pw,.9);for(const[f,g]of sealed?[[523,.16],[1180,.1],[1890,.06]]:[[690,.16],[1510,.1],[2320,.06]])tone(f,f*.985,.18+.12*pw,g,'triangle');
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;n.buffer=b;const h=AC.createGain();h.gain.value=.5;n.connect(h).connect(out);n.start(t)}catch(e){}}
+const tell=(s,t=2.2)=>{G.tip=s;G.tipT=t};
+const byId=i=>G.cust.find(c=>c&&c.id==i&&!c.out)||(G.jobs&&G.jobs.find(j=>j.id==i&&!j.out));
+// Handing over any product they asked for calms a customer down: the timer starts over.
+const calm=(c,s)=>{c.p=c.max;c.calm=1.2;speak(c,s,2.5)};
+const speak=(c,s,t=1.6)=>{c.say=s;c.sayT=t};
+const amt=(s,k)=>s.a[k]||0;
+const short=(s,r)=>amt(s,r.k)<r.t-LO[kind(r.k)]-room(kind(r.k)),heavy=(s,r)=>amt(s,r.k)>r.t+HI[kind(r.k)]+room(kind(r.k));
+const enough=s=>s.can.rec.every(r=>!short(s,r)),over=s=>s.can.rec.some(r=>heavy(s,r));
+const waiting=c=>c&&!c.out&&!c.eye&&c.cans.some(n=>n.st=='wait');
+function current(){const a=byId(G.act);if(G.s2){if(waiting(a)&&!a.scan)return a;const q=c=>c.id+(c.stop==1&&pend(c.van).some(j=>j.stop==2)?1e6:0);return[...G.cust,...G.jobs].filter(c=>waiting(c)&&!c.scan).sort((x,y)=>q(x)-q(y))[0]}return waiting(a)?a:G.cust.filter(waiting).sort((a,b)=>a.id-b.id)[0]}
+function oops(c,s){tell(s);if(c)c.p-=2}
+
+function act(a,v,k){
+ if(!G||G.over)return;
+ if(G.s2&&(a=='phone'||a=='breaker'))return a=='phone'?answer():grab2(a);
+ const sc=G.scale,sCust=sc&&byId(sc.c);
+ if(a=='cust'){const c=G.cust[v];if(!c||c.out)return;if(waiting(c)){if(sc)tell('Finish the can on the scale first.');else G.act=c.id}}
+ if(a=='size'){
+  if(sc)return tell('There’s already a can on the scale.');
+  let c=current();if(!c)return tell(G.s2&&G.cust.some(c=>c&&c.scan)?'Slide the camera onto their part first.':'No tickets waiting.');if(G.s2&&c.size!=v)c=[...G.cust,...G.jobs].find(o=>waiting(o)&&!o.scan&&o.size==v)||c;
+  if(c.size!=v)return oops(c,`${c.w.n} wants a ${c.size.toLowerCase()}.`);
+  const can=c.cans.find(n=>n.st=='wait');G.scale={c:c.id,can,a:{},seq:[],pour:0,held:0,fix:0,wait:0,lid:0};can.st='mix';G.act=c.id;play('can',.8);if(can.pre){Object.assign(G.scale.a,can.pre);G.scale.seq=can.rec.filter(r=>kind(r.k)=='pour').map(r=>r.k);tell(`It came back short on ${can.rec.filter(r=>can.pre[r.k]<r.t-.1).map(r=>r.k+' '+T[r.k][0].toLowerCase())[0]}. Top it up.`,3)}
+ }
+ if(a=='toner'){
+  if(G.lv.mode=='eye'){const c=G.cust[1];if(!c||c.out)return;const n=Object.values(c.parts).reduce((x,y)=>x+y,0);if(n>=16)return tell('The can is full. Start a fresh one.');c.parts[v]=(c.parts[v]||0)+1;return}
+  if(!sCust)return tell('Put a can on the scale first.');
+  if(sc.fix>0||sc.pour)return;
+  if(sc.lid)return tell('The lid is already on.');
+  const r=sc.can.rec.find(r=>r.k==v),kd=kind(+v);
+  if(G.s2){if(!r&&sc.can.rec.some(q=>q.hid))return guess(sCust,sc.can,v);if(r&&r.hid)r.hid=0}
+  if(!r)return oops(sCust,sc.can.name?`${v} doesn’t go in the ${sc.can.name.toLowerCase()}.`:`${v} isn’t on this ticket.`);
+  if(G.lv.mode=='tap'&&amt(sc,v)>=r.t)return tell('That one’s already in.');
+  if(heavy(sc,r))return tell('Already too heavy. Fix it, or shake it as is.');
+  if(kd!='pour'&&sc.can.rec.some(q=>kind(q.k)=='pour'&&short(sc,q)))return tell(`Color first, then the ${T[v][0].toLowerCase()}.`);
+  if(kd=='pour'&&sc.can.rec.some(q=>kind(q.k)=='candy'&&amt(sc,q.k)))return tell('The candy is already in.');
+  if(kd=='scoop'){sc.a[v]=amt(sc,v)+1;sc.last=+v;return}
+  if(!sc.seq.includes(+v))sc.seq.push(+v);
+  sc.pour=sc.last=+v;sc.held=0;sc.wait=.12;sc.tilt=0;sc.auto=typeof k=='string';hold=k||'x';
+ }
+ if(a=='shake'){
+  if(!sCust||sc.pour||sc.fix>0)return;
+  if(!enough(sc))return tell('The mix isn’t finished yet.');
+  if(sc.lid<HITS)return tell(sc.lid?'Hit it again. The lid isn’t down yet.':'Hammer the lid on first.');
+  const s=G.shk.indexOf(null);if(s<0)return tell('The shaker is full.');
+  sc.can.q=Math.min(...sc.can.rec.map(r=>{const e=Math.abs(amt(sc,r.k)-r.t),k=kind(r.k);const x=room(k);return e<=PF[k]+x/2+1e-6?2:e<=HI[k]+x+1e-6?1:0}));sc.can.st='shake';if(G.s2){sc.can.got={...sc.a};if(!sc.can.q)G.waste++;if(sCust.prob=='owner'&&sc.can.q==2)sCust.o1=1}
+  G.shk[s]={c:sCust.id,can:sc.can,t:G.lv.shake,tot:G.lv.shake,sit:0,size:sCust.size};G.scale=null;play('can',.6,.85);
+ }
+ if(a=='spot'){const s=G.shk[v];if(!s)return act('shake');if(s.t>0)return tell('Still shaking.');if(sunk(s)){s.t=s.tot=2;s.sit=0;s.can.st='shake';return}give(byId(s.c),+v)}
+ if(a=='extra'){
+  const c=k||G.cust.filter(c=>c&&!c.out&&c.ex[v]===0).sort((x,y)=>x.p-y.p)[0];
+  if(!c)return tell(`Nobody asked for ${v.toLowerCase()}.`);
+  if(c.ex[v]!==0){speak(c,'I don’t need that.');c.p-=2;return}
+  c.ex[v]=1;play('can',.4,1.3);{const x=4*(has('display')-1);G.money+=x;calm(c,'Thanks! I can wait.'+(x?` +$${x}`:''))}finish(c);
+ }
+ if(a=='bang'){
+  if(!sCust)return tell('No can on the scale yet.');
+  if(sc.pour||sc.fix>0||sc.lid>=HITS)return;
+  if(!enough(sc))return tell('Finish the paint first, then the lid.');
+  const pw=k||1,was=sc.lid;sc.lid=Math.min(HITS,sc.lid+pw+has('bench')-1);sc.side=v||0;const one=!was&&pw>=3;if(one){G.money+=5;if(sCust.prob=='owner')sCust.o2=1}
+  const re=(e,c,all)=>{e.classList.remove(...all);void e.offsetWidth;e.classList.add(c)};
+  re($('boom'),'on',['on','p1','p2','p3']);$('boom').classList.add('p'+pw);re($('scale'),pw>2?'bang3':'bang',['bang','bang3']);re($('game'),'q'+pw,['q1','q2','q3']);
+  splash(pw,sCust,sc);thunk(pw,sc.lid>=HITS);
+  if(one)tell('One-hit seal! $5 extra.',2);
+  $('boom').textContent=['','Tap','Bang!','SLAM!'][pw];return true;
+ }
+ if(a=='fix'&&sCust&&!(sc.fix>0)&&!sc.lid){const l=has('rack'),co=Math.round((sCust.size=='Quart'?5:12)*[0,1,.5,0][l]);sc.fix=[0,2.5,1.5,.8][l];G.money-=co;if(G.s2)G.waste++;tell(`Adding more of everything.${co?` That cost $${co}.`:''}`,2.5)}
+ if(a=='spray'){
+  const c=G.cust[1];if(!c||c.out)return;
+  if(!Object.keys(c.parts).length)return tell('Add some toner first.');
+  if(!c.tries)return tell('No test cards left. Slide the can over.');
+  c.tries--;const g=gap(c.parts,c.eye.goal);c.hist.push(css(mixLin(c.parts)));
+  c.mood=g.d<6?0:g.d<14?1:g.d<28?2:3;
+  speak(c,g.d<6?'That’s it!':g.d<14?'So close!':c.hist.length>1?hint(g.v):g.d<28?'Getting there.':'Not even close.',5);
+ }
+ if(a=='fresh'){const c=G.cust[1];if(c&&!c.out)c.parts={}}
+ if(a=='hand'){
+  const c=G.cust[1];if(!c||c.out)return;
+  if(!Object.keys(c.parts).length)return tell('Add some toner first.');
+  const d=gap(c.parts,c.eye.goal).d;c.q=d<6?2:d<14?1:0;c.can=1;finish(c);
+ }
+}
+const flaky=s=>s&&s.can.rec.some(r=>r.k==7),sunk=s=>flaky(s)&&s.sit>=G.lv.settle;
+function give(c,i){if(!c)return;const s=G.shk[i];G.shk[i]=null;s.can.st='has';
+ const left=c.cans.find(n=>n.st!='has');if(left)return calm(c,`Now my ${left.name.toLowerCase()}!`);
+ c.q=Math.min(...c.cans.map(n=>n.q));c.can=1;finish(c)}
+function finish(c){
+ if(!c.can)return;
+ const need=Object.keys(c.ex).filter(e=>!c.ex[e]);
+ if(need.length)return calm(c,`And my ${need[0].toLowerCase()}?`);
+ const f=Math.max(0,c.p/c.max),skill=G.lv.mode!='tap';
+ let pay=c.q?c.base*(1+.3*f+(skill&&c.q==2?.2:0)):c.base*.6;if(c.prob=='judge'&&c.q<2)pay=c.base*.3;if(skill&&c.q==2&&has('lamp'))pay+=4;pay=Math.round(pay*(1+.08*(has('counter')-1)+.05*has('neon')));if(c.prob=='owner'){c.won=(c.q==2)+(c.o2||0)+(f>.45);pay+=12*c.won}
+ const good=skill?c.q==2:f>.62;let bonus=0;
+ if(good){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);if(G.streak>1)bonus=Math.round(c.base*.1*Math.min(5,G.streak-1))}else if(!c.q||!skill)G.streak=0;
+ pay+=bonus;G.money+=pay;G.served++;if(skill&&c.q==2)G.perf++;
+ c.pay=pay;c.end=c.q==2?0:c.q?1:3;c.out=1.3;play('cash',.7);if(c.q==2||c.q&&!skill)voice(c,'happy');else if(!c.q)voice(c,'huff');
+ c.say=(c.prob=='owner'?`${['Hmm. ','Not bad. ','Nice work! ','That’s how it’s done! '][c.won]}`:c.prob=='judge'?['No. Not even close. ','I said perfect. ','Best in show! '][c.q]:skill?['A bit off. ','Good match! ','Perfect! '][c.q]:pick(['Thanks! ','Great! ']))+'$'+pay+(bonus?`, streak +$${bonus}`:'');c.sayT=9;
+}
+function changeMind(s,c){ // quart becomes a gallon: same paint in the can, but now a quarter of what is needed
+ if(!c||c.prob!='change'||c.changed||c.size!='Quart'||!s.can.rec.some(r=>kind(r.k)=='pour'&&!short(s,r)))return false;
+ c.changed=1;c.size='Gallon';const b=c.base;c.base=Math.round(80*c.price);G.max+=(c.base-b)*1.5;for(const k in s.a)s.a[k]=kind(+k)=='pour'?s.a[k]/4:s.a[k];
+ c.p=Math.min(c.max,c.p+10);speak(c,'Wait, make it a gallon!',3.5);tell('Gallon now. Keep pouring.',3);return true}
+function stop(k){if(G&&G.scale&&G.scale.pour&&G.lv.mode=='hold'&&(k===undefined||k==hold)){G.scale.pour=0;hold=0;const c=byId(G.scale.c);if(changeMind(G.scale,c))return;
+  if(c){const r=G.scale.can.rec.find(r=>r.k==G.scale.last),k=kind(r.k);if(Math.abs(amt(G.scale,r.k)-r.t)<=PF[k]+1e-6)tell(k=='drip'?'Exactly right!':k=='candy'?'That’s candy!':'Right on the line!',1.2)}}}
+
+function step(dt){
+ const g=G,lv=g.lv;g.t+=dt;
+ if(g.made||g.s2&&g.t>2){const w=g.clk;g.clk-=dt;if(w>20&&g.clk<=20)tell('Closing in 20 seconds!',2.5);if(g.clk<20&&Math.ceil(w)!=Math.ceil(g.clk))play('tick',g.clk<10?.9:.5,Math.ceil(g.clk)%2?1:.9);if(g.clk<=0)return closing()}
+ if((g.tipT-=dt)<=0)g.tip='';
+ // arrivals
+ const here=g.cust.filter(Boolean).length;
+ if(g.made<lv.n&&here<lv.max&&(g.spawn-=dt)<=0){
+  const spot=g.s2&&lv.calls?[0,1].find(i=>!g.cust[i]):lv.max==1?1:lv.max==2?[0,2].find(i=>!g.cust[i]):[1,0,2].find(i=>!g.cust[i]);
+  const c=(g.s2?order2:order)(lv,g.made++);g.cust[spot]=c;play('door',.6);g.max+=c.base*(lv.mode=='tap'?1.3:1.5);g.spawn=lv.gap;
+  if(c.eye)speak(c,`Match ${c.eye.what}?`,4);
+  if(g.s2&&HELLO[c.prob])speak(c,HELLO[c.prob],3.5);
+  if(c.prob=='rush')speak(c,'I’m in a hurry! Big tip!',3.5);if(c.prob=='judge')speak(c,'I only want perfect.',3.5);if(c.prob=='back')speak(c,'This doesn’t match!',3.5);
+ }
+ // patience
+ g.cust.forEach((c,i)=>{if(!c)return;
+  if(c.sayT>0&&(c.sayT-=dt)<=0)c.say='';
+  if(c.out){if((c.out-=dt)<=0)g.cust[i]=null;return}
+  c.p-=dt*(c.cans&&c.cans.some(n=>n.st!='wait'&&n.st!='has')?(g.s2&&pk('shaker')=='b'&&c.cans.some(n=>n.st=='done')?0:WORK):1);if(c.calm>0)c.calm-=dt;if(c.p>c.max*.4)c.huf=0;else if(!c.huf&&c.p<c.max*.3){c.huf=1;voice(c,'huff')}
+  if(!c.cof&&c.p<c.max*.25&&c.p>0&&has('coffee')>1){c.cof=1;c.p+=c.max*.15*(has('coffee')-1);c.calm=.9;speak(c,'Mmm, free coffee.',2)}
+  if(c.p<=0){c.out=1.3;c.end=4;voice(c,'huff');c.say='I’m leaving!';c.sayT=9;g.lost++;g.streak=0;if(g.s2)g.gs=0;
+   if(g.scale&&g.scale.c==c.id){g.scale=null;hold=0;tell(`${c.w.n} left. That can went in the bin.`);if(g.s2)g.waste++}
+   g.shk=g.shk.map(s=>{if(s&&s.c==c.id){tell(`${c.w.n} left. That can went in the bin.`);if(g.s2)g.waste++;return null}return s})}
+ });
+ // pouring
+ const s=g.scale;
+ if(s){const c=byId(s.c);
+  if(s.fix>0){if((s.fix-=dt)<=0)s.can.rec.forEach(r=>{if(s.a[r.k]>r.t)s.a[r.k]=r.t})}
+  else if(s.pour){const r=s.can.rec.find(r=>r.k==s.pour),k=kind(r.k);s.held+=dt;if(s.auto)s.tilt=Math.min(1,s.held*.5);
+   if(lv.mode=='tap'){s.a[r.k]=Math.min(r.t,amt(s,r.k)+dt*.75);if(s.a[r.k]>=r.t)s.pour=0}
+   else if(k=='drip'){if((s.wait-=dt)<=0){s.a[r.k]=amt(s,r.k)+1;s.wait=(.62-.5*s.tilt)*(1+.15*(has('scale')-1));if(s.a[r.k]>=r.t+6)stop()}}
+   else if(k=='candy'){s.a[r.k]=amt(s,r.k)+dt*(.035+.4*s.tilt**1.5);if(s.a[r.k]>=1){s.a[r.k]=1;stop()}}
+   else{s.a[r.k]=amt(s,r.k)+dt*(.05+.6*s.tilt**1.5);
+    if(s.can.rec.reduce((x,r)=>x+(kind(r.k)=='pour'?amt(s,r.k):0),0)>=1.02)stop()}}
+ }
+ if(g.s2)step2(dt);
+ g.shk.forEach(k=>{if(!k)return;if(k.t>0){if(!g.dark&&(k.t-=dt)<=0)k.can.st='done'}else k.sit+=dt});
+ if(g.s2?done2():g.made==lv.n&&!g.cust.some(Boolean))end();
+}
+
+// ---------- drawing ----------
+// Closing time: whoever is still waiting, or never got in, goes home without paint
+function closing(){if(G.s2)return closing2();const g=G;g.clk=0;g.max*=g.lv.n/Math.max(1,g.made);g.late=g.lv.n-g.served-g.lost;g.scale=null;hold=0;end()}
+function mood(c){if(c.out)return c.end;if(c.calm>0)return 0;if(c.eye&&c.sayT>0)return c.mood;const f=c.p/c.max;return f>.62?1:f>.36?2:f>.16?3:4}
+function ticket(c){if(G.s2)return ticket2(c);
+ if(c.eye)return `<div class="want"><svg width="112" height="78" viewBox="0 0 240 170">${carPart(c,'tb')}</svg></div><div class="want"><b>Match this</b></div><div class="chips">${[1,2,3,4].slice(0,c.cards).map(i=>`<img src="${art('card')}" alt="" class="${i>c.tries?'done':''}" style="height:36px;filter:drop-shadow(0 0 1.5px #000)">`).join('')}</div>`;
+ const es=Object.keys(c.ex),ex=es.length?`<div class="exs">${es.map(e=>`<span class="${c.ex[e]?'gone':''}"><img src="${art(e.toLowerCase())}" alt="${e}"></span>`).join('')}</div>`:'';
+ const row=n=>{const sc=G.scale&&G.scale.can==n?G.scale:null,past=n.st!='wait'&&n.st!='mix';
+  return n.rec.map(r=>`<span class="${past||sc&&!short(sc,r)||n.pre&&!sc&&n.pre[r.k]>=r.t?'done':''}"><i class="chip" style="background:${T[r.k][1]};color:${T[r.k][2]}">${r.k}</i>${counted(r.k)?`<b>×${r.t}</b>`:''}</span>`).join('')};
+ const pic=h=>`<img src="${art(c.size.toLowerCase())}" alt="" style="height:${h}px">`,big=c.size=='Gallon';
+ const tag=c.prob=='rush'?'<span class="tag">Hurry!</span>':c.prob=='back'?'<span class="tag">Fix my color</span>':c.prob=='judge'?'<span class="tag">Perfect only</span>':'';
+ if(c.cans.length>1)return `${tag}<div class="want"><b>${c.size} each</b>${ex}</div>${c.cans.map(n=>`<div class="want${n.st=='has'?' got':''}">${pic(big?40:32)}<span class="chips">${row(n)}</span></div>`).join('')}`;
+ return `${tag}<div class="want">${pic(big?52:38)}<b>${c.size}</b></div><div class="chips">${row(c.cans[0])}${ex}</div>`;
+}
+function scaleBack(){ // the parts that hold still: scale and empty can
+ const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c),q=c&&canBox(c.size);
+ return `<image href="${art('scale')}" x="15" y="122" width="170" height="78"/>`+(c?`<ellipse cx="100" cy="141" rx="${q.w/2+3}" ry="5" fill="#160a24" opacity=".35"/>`+canImg(c.size,q):'<path d="M56 140V46h88v94" fill="#1c0f2b" fill-opacity=".5" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><text x="100" y="90" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Can</text><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">goes here</text>')}
+function lidSvg(){const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c);if(!c||!s.lid&&!(D&&D.t=='mallet'&&D.near&&enough(s)&&!s.pour))return'';
+ return lidOn(canBox(c.size),LIFT[s.lid],LEAN[s.lid]*(s.side<0?-1:1))}
+// Looking straight down into the can. Colors you added show as streaks that turn while you pour.
+function mirror(){
+ const cx=80,cy=73,R=59,inn=50;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2a2433"/>`,f='',cols=[],s=null,spin=0;
+ if(G.lv.mode=='eye'){const c=G.cust[1];if(c&&!c.out){cols=c.eye.ton.filter(k=>c.parts[k]).map(k=>[T[k][1],c.parts[k]]);s={eye:1}}}
+ else{s=D&&D.t=='mix'&&D.moved?null:G.scale;const c=s&&byId(s.c);if(!c)s=null;else{const cd=s.can.rec.find(r=>kind(r.k)=='candy'),ca=cd?amt(s,cd.k):0;
+  if(s.can.clear)cols.push(['#e4eef5',1]);for(const k of s.seq)if(kind(k)=='pour'&&amt(s,k)>0)cols.push([ca?candyCol(k,cd,ca):T[k][1],amt(s,k)]);
+  if(ca)cols.push([T[cd.k][1],.12]);if(s.pour&&kind(s.pour)!='drip')spin=1}}
+ if(!s){put($('mdisc'),g+`<path d="M${cx-34} ${cy-22}l22-22M${cx-32} ${cy-4}l40-40" stroke="#fff" stroke-width="5" opacity=".14" stroke-linecap="round"/>`);put($('mfx'),'');return}
+ const lid=!s.eye&&lidSvg()!='';if(G.s2&&s.can&&s.can.sw&&!lid&&!s.can.rec.every(r=>r.hid)){put($('mdisc'),swatch(s));put($('mfx'),'');return}
+ g+=`<circle cx="${cx}" cy="${cy}" r="${inn+6}" fill="#cfd2d9"/><circle cx="${cx}" cy="${cy}" r="${inn+2}" fill="#7d8390"/><circle cx="${cx}" cy="${cy}" r="${inn}" fill="#aeb3bd"/><circle cx="${cx}" cy="${cy}" r="${inn-13}" fill="#c9cdd5"/>`;
+ if(cols.length){const lv=cols.reduce((x,c)=>x+c[1],0),r=inn-9+8*Math.min(1,lv),base=cols[cols.length-1][0];
+  let sw=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${base}"/>`;
+  cols.slice(0,-1).forEach(([c],i)=>{for(let j=0;j<2;j++){const a=j*180+i*62;sw+=`<path d="M${cx} ${cy}c${r*.1} ${-r*.5} ${r*.62} ${-r*.62} ${r*.8} ${-r*.12}c${-r*.12} ${-r*.3} ${-r*.5} ${-r*.28} ${-r*.8} ${r*.12}z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round" transform="rotate(${a} ${cx} ${cy})"/>`}});
+  g+=`<g class="sw">${sw}</g><path d="M${cx-r*.62} ${cy-r*.45}a${r*.76} ${r*.76} 0 0 1 ${r*.5} ${-r*.35}" fill="none" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>`}
+ put($('mdisc'),g);const e=$('mdisc').querySelector('.sw');if(e){if(spin||s.held&&s.pour)G.sp=(G.sp||0)+4+8*(s.tilt||0);else G.sp=(G.sp||0)+.25;e.setAttribute('transform',`rotate(${G.sp%360} ${cx} ${cy})`)}
+ if(!s.eye){for(const r of s.can.rec)if(counted(r.k)){const n=amt(s,r.k);for(let i=0;i<Math.min(48,n*6);i++){const a=i*2.4,d=(inn-10)*Math.sqrt(((i*.618)%1));f+=r.k==7?`<path d="M${cx+Math.cos(a)*d} ${cy+Math.sin(a)*d-3}l2 3l-2 3l-2-3z" fill="#fff"/>`:`<circle cx="${cx+Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" r="2.3" fill="${['#ffd9ef','#d9e8ff','#fff3c9'][i%3]}"/>`}}
+  if(s.pour){const w=(s.held*2.2)%1,cl=T[s.pour][1],drip=kind(s.pour)=='drip',z=drip?3:4+8*(G.lv.mode=='tap'?.6:s.tilt);
+   f+=`<circle cx="${cx}" cy="${cy}" r="${z+22*w}" fill="none" stroke="#fff" stroke-width="2.5" opacity="${.8*(1-w)}"/><circle cx="${cx}" cy="${cy}" r="${z}" fill="${cl}" stroke="#fff" stroke-width="1.5"/>`}
+  if(lid)f=`<circle cx="${cx}" cy="${cy}" r="${inn+5}" fill="#b9bdc7" stroke="#6d7280" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${inn-5}" fill="none" stroke="#7d8390" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${inn-10}" fill="#d3d6dd"/><path d="M${cx-28} ${cy-12}a30 30 0 0 1 20-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`+[[-46,-10],[42,-20],[8,46]].slice(0,s.lid).map(([x,y])=>`<circle cx="${cx+x}" cy="${cy+y}" r="6" fill="#6d7280"/>`).join('')}
+ put($('mfx'),f)}
+const canBox=size=>win(size,100,144,size=='Gallon'?126:116);
+function scalePour(){ // the bottle being tipped
+ const s=G.scale,b=$('sbt');if(!s||!s.pour||!byId(s.c)){b.style.display='none';return}
+ const u=bottle(s.pour),ti=G.lv.mode=='tap'?.6:s.tilt,W=ITEM[s.pour]?.545:.425;if(b._u!=u){b._u=u;b.setAttribute('href',u);b.setAttribute('width',86*W);b.setAttribute('height',86);b.setAttribute('x',-43*W);b.setAttribute('y',0)}
+ b.setAttribute('transform',`translate(100 12) rotate(${(95+50*ti-180)*(kind(s.pour)=='candy'?-1:1)})`);b.style.display=''}
+function scaleSvg(){
+ const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c);if(!c)return led('');
+ const q=canBox(c.size),x=q.wx,w=q.ww,H=q.wb-q.wt,lb=c.size=='Quart'?800:3200;let b=q.wb,line='',o='';
+ const rec=s.can.rec,cd=rec.find(r=>kind(r.k)=='candy'),ca=cd?amt(s,cd.k):0,nowK=s.pour||s.last;
+ o+=`<clipPath id="cw"><rect x="${x}" y="${q.wt}" width="${w}" height="${H}" rx="5"/></clipPath><g clip-path="url(#cw)">`;let top=null;
+ const fill=(hh,col)=>{if(hh<=0)return;o+=`<rect x="${x}" y="${b-hh}" width="${w}" height="${hh+.6}" fill="${col}"/>`;top=b-hh};
+ if(s.can.clear){const hh=s.can.clear*H;fill(hh,'#e4eef5');o+=`<path d="M${x} ${b-hh}h${w}" stroke="#8fa6b8" stroke-width="2"/><text x="${x+w/2}" y="${b-hh/2+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#2c1a3d">Clear</text>`;b-=hh}
+ for(const k of s.seq){if(kind(k)!='pour')continue;const r=rec.find(r=>r.k==k),hh=amt(s,k)*H;
+  fill(hh,ca?candyCol(k,cd,ca):T[k][1]);
+  if(k==1&&hh>1)o+=`<path d="M${x} ${b-hh}h${w}" stroke="#8d8799" stroke-width="1.5"/>`;
+  if(k==nowK)line=[b-r.t*H,r];b-=hh}
+ if(top!=null)o+=`<rect x="${x}" y="${top}" width="${w}" height="2.4" fill="#fff" opacity=".45"/>`;
+ for(const r of rec)if(counted(r.k))o+=sparkle(amt(s,r.k),r.k,x+7,b+4,w-14,q.wb-6-b,1);
+ o+=glass(q)+'</g>';
+ const nx=rec.find(r=>short(s,r)),cr=rec.find(r=>counted(r.k));
+ if(G.lv.mode=='hold'){
+  if(!s.pour&&nx&&kind(nx.k)=='pour'&&!(line&&short(s,line[1])))line=[b-nx.t*H,nx];
+  if(line&&!s.pour&&!short(s,line[1])&&!heavy(s,line[1]))line='';if(line&&s.pour&&kind(s.pour)!='pour')line='';if(line&&line[1].hid)line='';if(line&&line[1].fz&&!heavy(s,line[1])){o+=band(s,line,q,H);line=''}
+  if(line&&(s.pour||nx||heavy(s,line[1]))){const[ly,r]=line,l=q.x-4,e=q.x+q.w+4;o+=`<path d="M${l} ${ly}H${e}" stroke="#fff" stroke-width="7"/><path d="M${l} ${ly}H${e}" stroke="#e8364f" stroke-width="3.5"/><circle cx="${l-9}" cy="${ly}" r="11.5" fill="${T[r.k][1]}" stroke="#fff" stroke-width="2.5"/><text x="${l-9}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${T[r.k][2]}">${r.k}</text>`}
+  // Candy gauge: runs light to dark, stop inside the white bracket
+  if(cd&&!rec.some(r=>kind(r.k)=='pour'&&short(s,r))){const Y=138,g=116;
+   for(let i=0;i<14;i++)o+=`<rect x="174" y="${Y-(i+1)*g/14}" width="16" height="${g/14+.5}" fill="${candyCol(rec[0].k,cd,(i+.5)/14)}"/>`;
+   o+=`<rect x="174" y="${Y-g}" width="16" height="${g}" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="170" y="${Y-(cd.t+.05)*g}" width="24" height="${.1*g}" fill="none" stroke="#2c1a3d" stroke-width="6"/><rect x="170" y="${Y-(cd.t+.05)*g}" width="24" height="${.1*g}" fill="none" stroke="#fff" stroke-width="3"/><path d="M172 ${Y-ca*g}l-12 -7v14z" fill="#e8364f" stroke="#fff" stroke-width="1.5"/>`}
+ }
+ if(s.pour){const ti=G.lv.mode=='tap'?.6:s.tilt,sw=kind(s.pour)=='candy'?2+4*ti:3+11*ti,by=Math.min(b,q.wb-2);
+  if(kind(s.pour)=='drip')o+=`<circle cx="100" cy="${Math.max(16,by-4-(by-18)*Math.min(1,s.wait/.4))}" r="5" fill="${T[8][1]}" stroke="#a884a0" stroke-width="1.5"/>`;
+  else o+=`<rect x="${100-sw/2}" y="12" width="${sw}" height="${Math.max(0,by-12)}" rx="${sw/2}" fill="${T[s.pour][1]}"/><rect x="${100-sw*.3}" y="13" width="${sw*.22}" height="${Math.max(0,by-14)}" fill="#fff" opacity=".45"/><ellipse cx="100" cy="${by}" rx="${sw+7+3*Math.sin(s.held*14)}" ry="3.5" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>`}
+ const now=s.pour?rec.find(r=>r.k==s.pour):nx||cr;
+ const read=G.lv.mode!='hold'||!now?c.size:now.hid?'What color?':now.fz?`${Math.round(amt(s,now.k)*lb)} g`:kind(now.k)=='pour'?`${Math.round(amt(s,now.k)*lb)} / ${Math.round(now.t*lb)} g`:counted(now.k)?`${amt(s,now.k)} of ${now.t}`:'Candy';
+ return o+led(s.fix>0?'Fixing…':s.lid>=HITS?'Sealed':enough(s)&&!s.pour&&!over(s)?'Lid next':read);
+}
+const led=t=>`<text x="100" y="181" text-anchor="middle" fill="#8dffa8" font-size="${t.length>11?11:13}" font-weight="800">${t}</text>`;
+// Candy goes from the bare metallic, to the rich color at its target, to nearly black past it.
+function candyCol(b,cd,a){const m=(p,q,f)=>p.map((x,i)=>x+(q[i]-x)*f),B=rgb(T[b][1]),K=rgb(T[cd.k][1]),t=cd.t;
+ const c=a<=t?m(B,K,(a/t)**.7):m(K,[.05,.02,.06],Math.min(1,(a-t)/.3));return'rgb('+c.map(v=>Math.round(v*255)).join()+')'}
+// Flecks of flake or pearl; sink 1 = floating evenly, 0 = all on the bottom
+function sparkle(n,k,x,y,w,h,up){let o='';for(let i=0;i<n*4;i++){const u=(i*.618)%1,v=(i*.755+.2)%1;const X=x+u*w,Y=y+h-(up*v*h);o+=k==7?`<path d="M${X} ${Y-3.5}l2.2 3.5l-2.2 3.5l-2.2-3.5z" fill="#fff" stroke="#6d7484" stroke-width=".8"/>`:`<circle cx="${X}" cy="${Y}" r="2.6" fill="${['#ffd9ef','#d9e8ff','#fff3c9'][i%3]}" stroke="#a884a0" stroke-width=".8"/>`}return o}
+const SHB=`<svg viewBox="0 0 100 152"><image href="${art('shaker')}" width="100" height="151.4"/><g></g></svg>`; // the machine itself holds still
+function shakerSvg(k){
+ if(D&&D.t=='ready'&&D.moved&&D.k==k)k=null;
+ const done=k&&k.t<=0,bad=sunk(k);let can='';
+ if(k){const cd=k.can.rec.find(r=>kind(r.k)=='candy'),col=k.can.clear?'#e4eef5':cd?T[cd.k][1]:T[k.can.rec[0].k][1],cr=k.can.rec.find(r=>counted(r.k)),up=flaky(k)&&done?Math.max(0,1-Math.floor(k.sit/G.lv.settle*6)/6):1,h=k.size=='Gallon'?66:56,q=win(k.size,51.5,106,h);
+  can=`<g class="${done?'':'jig'}">${smallCan(k.size,51.5,106,h,col,cr?sparkle(Math.min(6,cr.t),cr.k,q.wx+5,q.wt+12,q.ww-10,q.wb-q.wt-16,up):'',1)}</g>`}
+ return `${can}<rect class="bar" x="18.5" y="121.5" width="${done?64:0}" height="17" rx="3" fill="${bad?'#a85a00':done?'#157a4a':'#8a5cb0'}"/><text x="50.5" y="134.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!k?'Shaker':bad?'Stir again':done?'Ready':'Shaking'}</text>`;
+}
+// The customer's part, tinted to the color they want. The picture is white, so the tint is the exact color.
+function carPart(c,id){const f=c.eye.what=='a fender';return`<filter id="${id}" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feFlood flood-color="${css(mixLin(c.eye.goal))}" result="f"/><feBlend in="SourceGraphic" in2="f" mode="multiply" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter><image href="${art(f?'fender':'door')}" x="${f?20:28}" y="0" width="${f?202:184}" height="170" filter="url(#${id})"/>`}
+function partSvg(c){const n=c.hist.length,f=c.eye.what=='a fender';
+ return `<svg viewBox="0 0 240 170" role="img" aria-label="Customer's part with test cards against it">${carPart(c,'pt')}${c.hist.map((h,i)=>{const x=f?74+i*40:50+i*50,y=f?52-i*10:46;return`<rect x="${x}" y="${y}" width="${f?37:44}" height="${f?46:66}" rx="3" fill="${h}"/><circle cx="${x+(f?18:22)}" cy="${y+6}" r="3" fill="#1c0f2b" opacity=".5"/><text x="${x+(f?18:22)}" y="${y+(f?42:60)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="#2c1a3d" stroke-width="3" paint-order="stroke">${i+1}</text>`}).join('')}</svg>`}
+function mixSvg(c){ // each part is one layer in the can
+ const q=canBox('Quart'),H=(q.wb-q.wt)/16;let b=q.wb,o='',ks=c.eye.ton.filter(k=>c.parts[k]);
+ for(const k of ks){const h=c.parts[k]*H;o+=`<rect x="${q.wx}" y="${b-h}" width="${q.ww}" height="${h+.5}" fill="${T[k][1]}"/>`;for(let i=1;i<c.parts[k];i++)o+=`<path d="M${q.wx} ${b-i*H}h${q.ww}" stroke="#0003" stroke-width="1"/>`;b-=h}
+ let y=q.wb-12;const lab=ks.map((k,i)=>`<circle cx="${q.x-22}" cy="${56+i*27}" r="12" fill="${T[k][1]}" stroke="#fff" stroke-width="2"/><text x="${q.x-22}" y="${61+i*27}" text-anchor="middle" font-size="15" font-weight="800" fill="${T[k][2]}">${k}</text><text x="${q.x-38}" y="${62+i*27}" text-anchor="end" font-size="18" font-weight="800" fill="#fff" stroke="#1c0f2b" stroke-width="4" paint-order="stroke">${c.parts[k]}</text>`).join('');
+ const n=ks.reduce((x,k)=>x+c.parts[k],0);
+ return `<svg viewBox="0 0 200 200"><image href="${art('scale')}" x="15" y="122" width="170" height="78"/>${D&&D.t=='eyecan'&&D.moved?'':canImg('Quart',q)+o+glass(q)+lab}${led(n?`${n} part${n>1?'s':''}`:'Empty')}</svg>`;
+}
+function guide(){if(G.s2){const q=guide2();if(q)return q}
+ const lv=G.lv;
+ if(lv.mode=='eye'){const c=G.cust[1];if(!c||c.out)return['',''];if(!Object.keys(c.parts).length)return['Lift paint over the can. Each lift adds one part.',''];if(!c.hist.length)return['Slide a test card onto the part.','spray'];return[c.tries?'Add more, test again, or slide the can to them.':'Last chance. Adjust it, then slide the can over.','']}
+ const s=G.scale,c=s&&byId(s.c),rdy=G.shk.findIndex(k=>k&&k.t<=0),free=G.shk.includes(null);
+ if(c&&s.pour){const k=kind(s.pour);return[lv.mode!='hold'?'Pouring…':s.held<1.2&&s.tilt<.15?'Lift higher to pour faster.':k=='drip'?'Stop at the right number of drops.':k=='candy'?'Go slow. Stop inside the white bracket.':'Lower it to slow down. Stop at the red line.','']}
+ if(rdy>=0)return sunk(G.shk[rdy])?['The flake sank. Tap the shaker to stir it again.','spot']:[`Slide the can to ${(byId(G.shk[rdy].c)||{w:{n:'them'}}).w.n}${flaky(G.shk[rdy])?' before the flake sinks':''}.`,'spot'];
+ if(c&&over(s)&&!s.lid)return['Too heavy. Fix it, or lose the tip.',''];
+ if(c&&enough(s)&&s.lid<HITS)return[s.lid?'Not down yet. Hit it again!':D&&D.t=='mallet'?'Lift it high and swing down hard!':'Grab the mallet and hammer the lid on.','mal'];
+ if(c&&enough(s))return[free?'Slide the can to the shaker.':'Wait for the shaker.',''];
+ if(c){const r=s.can.rec.find(r=>short(s,r)),k=kind(r.k),d=r.t-amt(s,r.k);return[lv.mode!='hold'?`Grab ${r.k} and lift it over the can.`:k=='scoop'?`Shake 7 up and down over the can. ${d} more.`:k=='drip'?`Lift 8 over the can. Stop at ${r.t} drops.`:k=='candy'?`Lift ${r.k} over the can, just a touch.`:`Lift ${r.k} over the can to pour.`,'t'+r.k]}
+ const w=current();if(w&&w.prob=='back')return[`${w.w.n}’s color is off. Put that can back on the scale.`,''];if(w)return[`${w.w.n} ${w.cans.length>1?`needs a ${w.cans.find(n=>n.st=='wait').name.toLowerCase()}`:`wants a ${w.size.toLowerCase()}`}. Grab one off the shelf.`,w.size];
+ return[G.shk.some(Boolean)?'Shaking. It runs by itself.':'',''];
+}
+const EXT=(a,on)=>a.map(e=>{const n=e.toLowerCase(),h={tape:88,cups:112,hardener:122,card:112,clear:112}[n],w={tape:98,cups:92,hardener:84,card:80,clear:84}[n],bk=n=='tape'?'margin-left:12px;height:88px':n=='card'?'margin-left:9px;height:112px':`margin-left:12px;height:${h}px`;
+ return`<button class="it${on?' need':''}" data-a="${n=='card'?'spray':'extra'}" data-v="${e}" style="width:${w}px"><img class="bk" src="${art(n)}" alt="" style="${bk}"><img src="${art(n)}" alt="" style="height:${h}px"><i>${n=='card'?'Test card':e}</i></button>`}).join('');
+function draw(){mirror();
+ const lv=G.lv,[g,key]=guide(),show=!!(G.s2?HELP(lv):lv.nw);
+ $('lname').textContent=lv.name;if(!G.s2)$('streak').textContent=G.streak>1?`Streak ${G.streak}`:'';$('left').textContent=`${G.served+G.lost} of ${lv.n}`;{const t=mmss(G.clk),f=Math.max(0,Math.min(.9999,G.clk/lv.time)),a=f*6.2832;if($('ctxt').textContent!=t)$('ctxt').textContent=t;$('cpie').setAttribute('d',`M18 18V5A13 13 0 ${f>.5?1:0} 1 ${18+13*Math.sin(a)} ${18-13*Math.cos(a)}z`);$('cpie').setAttribute('fill',f>.4?'#0b8a72':f>.2?'#f0a21c':'#e2503f');$('clock').className=G.clk<=20?'low':''}{const h=$('cash'),t=(G.money<0?'-$':'$')+Math.abs(G.money);if(h.textContent!=t){h.textContent=t;h.className='num';void h.offsetWidth;if(G.money)h.classList.add('bump')}}
+ const cur=G.scale?G.scale.c:(current()||{}).id;
+ [...$('line').children].forEach((el,i)=>{const c=G.cust[i];
+  el.style.visibility=c?'visible':'hidden';if(!c){el._c=0;return}
+  if(el._c!=c.id){el._c=c.id;el.className='slot';void el.offsetWidth;el.classList.add('new')}
+  el.classList.toggle('out',!!c.out);el.classList.toggle('act',c.id==cur&&lv.max>1);
+  const m=mood(c),im=el.querySelector('img'),u=person(c.w,m);if(im._u!=u){im._u=u;im.src=u;im.alt=`${c.w.n}, ${MOOD[m]}`;im.className='m'+m}
+  const tm=el.children[1].lastChild,f=Math.max(0,c.p/c.max),br=tm.firstChild;tm.hidden=!!c.out;br.style.width=f*100+'%';br.style.backgroundColor=`hsl(${Math.round(135*Math.min(1,f*1.15))} 78% 46%)`;tm.className='mt'+(c.calm>0?' calm':f<=.2?' low':'');
+  const hs=el.children[0].children[1];
+  put(hs,c.cans&&(c.prob=='back'&&waiting(c)&&!(D&&D.t=='ret'&&D.moved)||c.out&&c.can)?`<div class="held${c.out?'':' back'}">${canPic(c.size,mainCol(c.cans[0]),1)}</div>`:'');put(el.children[2],c.say?`<div class="say">${c.say}</div>`:'');put(el.children[1].firstChild,c.out?'':`<div class="tk">${ticket(c)}</div>`)});
+ $('tip').textContent=G.tip||(show||backNow()?g:over2()?'Too heavy. Fix it, or lose the tip.':'');
+ if(lv.mode=='eye'){const c=G.cust[1];put($('part'),c?partSvg(c):'');put($('mixc'),c?mixSvg(c):'');
+  $('fresh').hidden=!(c&&!c.out&&Object.keys(c.parts).length);$('cans').innerHTML&&put($('cans'),'');put($('exts'),EXT(['card'],key=='spray'));
+  const ks=c?c.eye.ton:[];toners(k=>ks.includes(k),'')
+ }else{
+  $('scale').classList.toggle('pulse',!!(show&&G.scale&&!G.scale.pour&&!over2()&&enough(G.scale)&&G.scale.lid>=HITS&&G.shk.includes(null)&&!D));
+  put($('sbk'),scaleBack());put($('sfl'),scaleSvg());scalePour();put($('sfix'),over2()&&!(G.scale.fix>0)&&!G.scale.lid?'<button id="fix" data-a="fix">Pay to fix it</button>':'');
+  if($('shk').children.length!=G.shk.length)$('shk').innerHTML=G.shk.map((k,i)=>`<button class="spot" data-a="spot" data-v="${i}">${SHB}</button>`).join('');
+  G.shk.forEach((k,i)=>{const b=$('shk').children[i];put(b.querySelector('g'),shakerSvg(k));b.classList.toggle('pulse',!!(k&&k.t<=0))});
+  G.shk.forEach((k,i)=>{if(k&&k.t>0){$('shk').children[i].querySelector('.bar').setAttribute('width',64*(1-k.t/k.tot))}});
+  put($('cans'),['Quart','Gallon'].map(z=>`<button class="it${show&&key==z?' need':''}" data-a="size" data-v="${z}" style="width:${z=='Quart'?92:116}px"><img class="bk" src="${art(z.toLowerCase())}" alt="" style="height:${z=='Quart'?92:116}px;margin-left:-10px"><img src="${art(z.toLowerCase())}" alt="" style="height:${z=='Quart'?96:120}px"><i>${z}</i></button>`).join(''));
+  put($('exts'),G.s2?EXT2(lv):lv.ex?EXT(['Tape','Cups','Hardener']):'');put($('slid'),lidSvg());$('mal').classList.toggle('need',!!(show&&key=='mal'&&!D));$('mal').style.opacity=D&&D.t=='mallet'&&!gh.hidden?.15:1;
+  toners(()=>true,show?key:'');if(G.s2)draw2();
+ }
+}
+const backNow=()=>{const c=G.scale?byId(G.scale.c):current();return c&&c.prob=='back'}; // this customer always gets the hint line
+const over2=()=>{const s=G.scale,c=s&&byId(s.c);return c&&!s.pour&&!s.lid&&over(s)};
+// Built once per level and only restyled after that: replacing a button under a finger would lose the "let go" on phones.
+function buildRack(){$('toners').innerHTML=G.rack.map(k=>`<button class="it tn" data-a="toner" data-v="${k}"><img src="${bottle(k)}" alt=""><span class="num${ITEM[k]?' lab':''}" style="${ITEM[k]?'':'color:'+T[k][2]}">${k}</span><i>${T[k][0]}</i></button>`).join('')}
+function toners(on,key){[...$('toners').children].forEach(b=>{const k=+b.dataset.v;b.classList.toggle('need',key=='t'+k);b.style.visibility=on(k)?'':'hidden'})}
+
+const stars=n=>`<span class="st" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>i<=n?'<i>★</i>':'★').join('')}</span>`;
+const TOPS=[[.76,.58,.35],[.84,.64,.38],[.92,.7,.42]]; // share of the possible money for 3, 2 and 1 stars, by chapter
+function end(){if(G.s2)return end2();
+ G.over=true;letGo(null,true);const i=G.i,earned=Math.max(0,G.money),f=G.money/G.max,TOP=TOPS[i/10|0],n=f>=TOP[0]?3:f>=TOP[1]?2:f>=TOP[2]?1:0,wasOpen=reached();const early=n&&!G.late?Math.floor(G.clk/2):0;S.bank+=earned+early;if(n>(S.stars[i]||0))S.stars[i]=n;save();
+ const fresh=RI.filter(r=>r.at>wasOpen&&r.at<=reached()),l=G.lv;
+ $('over').innerHTML=`<div class="card"><h2>${G.late&&!n?'Out of time':n?(G.late?'Closing time':l.boss?'Boss beaten!':'Counter closed'):'Rough shift'}</h2>${stars(n)}<div class="num">$${G.money}</div><p>${G.served} served${G.lost?`, ${G.lost} walked out`:G.late?'':', nobody walked out'}${l.mode!='tap'?`, ${G.perf} perfect`:''}${G.bestStreak>1?`, best streak ${G.bestStreak}`:''}</p>${G.late?`<p><b>Time ran out with ${G.late} customer${G.late>1?'s':''} left.</b></p>`:early?`<p><span class="nw">Done with ${mmss(G.clk)} to spare: +$${early}</span></p>`:''}${n?'':'<p><b>You need one star to open the next level.</b></p>'}${fresh.length?`<p><span class="nw">New in your rooms: ${fresh.map(r=>r.n.toLowerCase()).join(' and ')}</span></p>`:''}<div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI.some(r=>canBuy(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&reached()>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:i==29&&n?'<button class="big" data-m="store2">Second store</button>':''}</div></div>`;
+ $('over').hidden=false;
+}
+function menu(){if(S2.in)return menu2();
+ letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached(),nx=L.findIndex((_,i)=>!S.stars[i]),t=S.stars.reduce((a,b)=>a+(b||0),0);
+ $('menu').innerHTML=`<div class="top"><h1>First paint store</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button data-m="store2">Second store</button><button class="big" data-m="rooms">Rooms</button></div>`+
+  CH.map((c,j)=>`<div class="ch"><b>${c}</b><div class="row10">${L.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${stars(S.stars[i]||0)}</button>`}).join('')}</div></div>`).join('');
+}
+function levelCard(i){if(S2.in)return levelCard2(i);const l=L[i],o=i<reached();
+ $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p><p><b>${l.n} customer${l.n>1?'s':''}, ${mmss(TIME[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S.open?'':'<button data-m="openall">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
+// ---------- rooms ----------
+const RW=1587,POS={counter: [170, 572, [289, 309, 306], 3], coffee: [425, 552, [217, 200, 259], 2], display: [610, 535, [90, 104, 123], 2], tv: [455, 262, [97, 176, 250], 1], neon: [95, 262, [67, 67, 67], 1], shaker: [880, 545, [91, 102, 106], 2], shaker2: [1000, 545, [102, 102, 102], 2], scale: [1130, 560, [85, 103, 120], 3], rack: [1330, 300, [191, 192, 219], 1], bench: [1385, 572, [259, 274, 270], 3], lamp: [985, 226, [125, 125, 125], 1]}; // where each thing stands: middle, bottom, width
+const DECO=[['round',245,212,100,1],['palm',712,548,150,1],['cans',1540,582,100,3],['plant',1225,548,95,1]];
+const rpic=(id,l)=>art(`r-${id}${RB[id].one?'':'-'+Math.max(1,l)}`);
+let panX=0,P=null;
+function rooms(){if(S2.in)return rooms2();letGo(null,true);if(G){G=null;$('game').hidden=true}$('over').hidden=true;$('menu').hidden=true;$('rooms').hidden=false;
+ $('pan').style.width=RW+'px';$('rbank').textContent='$'+S.bank;$('rtip').textContent='Slide to look around. Tap something to upgrade it.';
+ $('pan').innerHTML=`<img class="bg" src="${art('rooms1')}" alt="">`+DECO.map(([n,x,y,w,z])=>`<img class="dc" src="${art('d-'+n)}" alt="" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}">`).join('')+RI.map(r=>{const l=has(r.id),c=cost(r.id),u=unlocked(r.id),[x,y,ws,z]=POS[r.id],w=ws[Math.max(0,l-1)];
+  return`<button class="ri${r.one&&!l?' no':''}" data-r="${r.id}" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z||1}" aria-label="${r.n}"><img src="${rpic(r.id,l)}" alt=""><span class="rt${canBuy(r.id)?' can':''}">${!u?`Level ${r.at}`:c?'$'+c:r.one?'Owned':'<i>★</i> Best'}</span></button>`}).join('');slide(panX)}
+function slide(x){panX=Math.max(ST.w-RW,Math.min(0,x));$('pan').style.transform=`translateX(${panX}px)`}
+function thing(id){if(S2.in)return thing2(id);const r=RB[id],l=has(id),c=cost(id),u=unlocked(id);
+ $('over').innerHTML=`<div class="card"><h2>${r.n}</h2><div class="rp"><img src="${rpic(id,u&&c&&!r.one?l+1:l)}" alt=""></div>${r.one?'':`<div class="pips">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>`}<p>${r.one?r.fx()+'.':`<b>Now:</b> ${r.fx(l)}.${c?`<br><b>Next:</b> ${r.fx(l+1)}.`:''}`}</p>${u?'':`<p><b>Opens when you reach level ${r.at}.</b></p>`}<div class="row"><button data-m="shutcard">Close</button>${u&&c?`<button class="big" data-m="buy" data-k="${id}" ${c>S.bank?'aria-disabled="true" style="opacity:.5"':''}>${c>S.bank?`You need $${c}`:`${r.one?'Buy':'Upgrade'} for $${c}`}</button>`:''}</div></div>`;$('over').hidden=false}
+function buy(id){if(!canBuy(id))return;S.bank-=cost(id);S.items[id]=has(id)+1;save();thunk(2,true);rooms();const e=$('pan').querySelector(`[data-r="${id}"]`);e.classList.add('pop');$('rtip').textContent=`${RB[id].n}: ${RB[id].fx(has(id))}.`}
+$('rooms').addEventListener('pointerdown',e=>{if(e.button||e.target.closest('[data-m]'))return;const b=e.target.closest('[data-r]'),x=loc(e.clientX,e.clientY)[0];P={id:e.pointerId,x,p0:panX,r:b&&b.dataset.r,mv:0,v:0,lx:x,lt:e.timeStamp};try{$('rooms').setPointerCapture(e.pointerId)}catch(_){}});
+$('rooms').addEventListener('pointermove',e=>{if(!P||e.pointerId!=P.id)return;const x=loc(e.clientX,e.clientY)[0];if(Math.abs(x-P.x)>8)P.mv=1;if(P.mv){P.v=(x-P.lx)/Math.max(8,e.timeStamp-P.lt);P.lx=x;P.lt=e.timeStamp;slide(P.p0+x-P.x)}});
+$('rooms').addEventListener('pointerup',e=>{if(!P||e.pointerId!=P.id)return;const q=P;P=null;if(!q.mv)return q.r&&thing(q.r);let v=q.v*16;const g=()=>{if(P||Math.abs(v)<.4)return;slide(panX+v);v*=.93;requestAnimationFrame(g)};if(e.timeStamp-q.lt<60)g()});
+$('rooms').addEventListener('pointercancel',()=>P=null);
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&e.detail===0)thing(b.dataset.r)});
+
+// ---------- input ----------
+// Everything is picked up and carried. D is the piece in hand: what it is, which finger, where it started.
+const canPic=(size,col,lid)=>`<svg viewBox="0 0 84 84">${smallCan(size,42,82,size=='Gallon'?80:66,col,'',lid)}</svg>`;
+const bottlePic=k=>`<svg viewBox="0 0 84 84"><image href="${bottle(k)}" x="12" y="0" width="60" height="84"/><circle cx="42" cy="56" r="13" fill="#fff"/><text x="42" y="63" text-anchor="middle" font-size="20" font-weight="800" fill="#2c1a3d">${k}</text></svg>`;
+const mainCol=c=>{const q=c.rec.find(r=>kind(r.k)=='candy')||c.rec.find(r=>kind(r.k)=='pour');return q?T[q.k][1]:'#e4eef5'};
+const gh=$('ghost'),box=el=>{const r=el.getBoundingClientRect(),a=loc(r.left,r.top),b=loc(r.right,r.bottom),left=Math.min(a[0],b[0]),top=Math.min(a[1],b[1]),width=Math.abs(a[0]-b[0]),height=Math.abs(a[1]-b[1]);return{left,top,width,height,right:left+width,bottom:top+height}};
+const place=(x,y)=>gh.style.transform=`translate(${x}px,${y}px)`;
+const POUR=318; // a bottle above this height and near the can is over it
+const overCan=(x,y,pad=0)=>{const q=box($('scale')||$('mixc'));return y<POUR+pad&&Math.abs(x-q.left-q.width/2)<150+pad*2};
+function targets(){ // where the piece in hand may land
+ if(!D)return[];if(G.s2){const t=targets2();if(t)return t}const sl=[...$('line').children].filter((e,i)=>G.cust[i]&&!G.cust[i].out);
+ return{empty:[$('scale')],ret:[$('scale')],mix:[$('shk')],ready:sl,extra:sl,card:[$('part')],eyecan:sl}[D.t]||[]}
+function hit(x,y){let b=null,bd=40;for(const el of targets()){const q=box(el),dx=Math.max(q.left-x,0,x-q.right),dy=Math.max(q.top-y,0,y-q.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;b=el}}return b}
+function grab(a,v,e){
+ {const b=G.cust[2];if((a=='spot'||a=='shake')&&!G.scale&&!G.shk[v|0]&&b&&!b.out&&b.prob=='back'&&waiting(b)){a='cust';v=2}}
+ const c=a=='cust'?G.cust[v]:null,k=a=='spot'?G.shk[v]:null;let d=null,pic='';
+ if(G.s2){const q=grab2(a,v);if(q&&!q.length||q===undefined)return;if(q)[d,pic]=q}
+ if(!d){
+ if(a=='size'){d={t:'empty'};pic=canPic(v)}
+ if(a=='toner'){d={t:'bottle'};pic=bottlePic(v)}
+ if(a=='shake'&&G.scale&&!G.scale.pour&&!(G.scale.fix>0)){d={t:'mix'};pic=canPic(byId(G.scale.c).size,Object.keys(G.scale.a).length?mainCol(G.scale.can):0,G.scale.lid)}
+ if(a=='mallet'){auto=0;d={t:'mallet',arm:false};pic='<img src="art/mallet.webp" alt="">'}
+ if(a=='spot'&&k){if(k.t>0||sunk(k))return act('spot',v);d={t:'ready',k};pic=canPic(k.size,mainCol(k.can),1)}
+ if(a=='extra'){d={t:'extra'};pic=`<img src="${art(v.toLowerCase())}" alt="">`}
+ if(a=='cust'&&c&&!c.out){if(c.prob=='back'&&waiting(c)){d={t:'ret',c};pic=canPic(c.size,mainCol(c.cans[0]),1)}else return act('cust',v)}
+ if(a=='spray'){d={t:'card'};pic=`<img src="${art('card')}" alt="">`}
+ if(a=='mixcan'&&G.cust[1]&&!G.cust[1].out){d={t:'eyecan'};pic=canPic('Quart')}}
+ if(!d)return;
+ const[X,Y]=loc(e.clientX,e.clientY);D={...d,v,id:e.pointerId,x0:X,y0:Y,x:X,y:Y,tr:[],moved:false,over:false};
+ try{$('game').setPointerCapture(e.pointerId)}catch(_){} // events keep coming even when the picked-up piece is redrawn
+ gh.className=d.t=='mallet'?'mal':'';gh.style.opacity=1;gh.innerHTML=pic;if(D.t=='pour4')move2();
+ if(D.t=='bottle'){const el=$('toners').querySelector(`[data-v="${v}"]`);D.el=el;el.classList.add('lift');gh.hidden=false;place(D.x,D.y)}
+}
+function move(e){
+ if(!D||e.pointerId!=D.id||!G)return;
+ [D.x,D.y]=loc(e.clientX,e.clientY);D.tr.push([e.timeStamp,D.x,D.y]);if(D.tr.length>8)D.tr.shift();
+ if(!D.moved&&Math.hypot(D.x-D.x0,D.y-D.y0)>8){D.moved=true;gh.hidden=false}
+ if(D.t=='mallet')return swing();if(G.s2&&move2())return;
+ place(D.x,D.y);
+ if(D.t!='bottle')return mark(hit(D.x,D.y));
+ const s=G.scale;
+ if(!D.over&&overCan(D.x,D.y)){D.over=true;act('toner',D.v,D.id+1)}
+ else if(D.over&&!overCan(D.x,D.y,14)){D.over=false;stop(D.id+1)}
+ if(s&&s.pour&&hold===D.id+1){s.auto=false;s.tilt=Math.max(0,Math.min(1,(POUR-D.y)/190))} // higher is faster
+ const tipping=s&&s.pour==D.v;gh.style.opacity=tipping?0:1;
+}
+// The mallet head follows the hand and stops on the lid. Speed at the moment it lands decides how hard the hit is.
+const HL=218; // from the end of the handle to the middle of the head
+function pose(x,y,h){const a=(-88+Math.max(0,Math.min(1,h/130))*66)*Math.PI/180,cy=y-50;gh.firstChild.style.transform=`rotate(${a*180/Math.PI}deg)`;place(x-HL*Math.sin(a),cy+HL*Math.cos(a))}
+function swing(){const l=lidAt(),q=$('scale')&&box($('scale'));D.near=!!q&&Math.abs(D.x-q.left-q.width/2)<170&&D.y<360;
+ if(!l||Math.abs(D.x-l.x)>l.w+26){D.stuck=false;D.arm=!!l&&D.y<l.y-16;return pose(D.x,D.y,D.stuck?0:l?l.y-D.y:80)}
+ if(D.y<l.y-16){D.arm=true;D.stuck=false}
+ if(D.arm&&D.y>=l.y){D.arm=false;D.stuck=true;const n=D.tr.length,b=D.tr[n-1];let v=0;for(let i=n-2;i>=0;i--){const dt=b[0]-D.tr[i][0];if(dt>70&&i<n-2)break;v=Math.max(v,(b[2]-D.tr[i][2])/Math.max(8,dt))}
+  const x=D.x,y=l.y;act('bang',Math.sign(x-l.x)||1,v>2.1?3:v>.8?2:1);return pose(x,y,0)}
+ pose(D.x,D.stuck?Math.min(D.y,l.y+4):D.y,D.stuck&&D.y>=l.y?0:l.y-D.y)}
+// A plain click swings it for you: a tap's worth each time
+let auto=0;
+function selfSwing(){if(auto||!lidAt()){return act('bang')}const l=lidAt(),t0=performance.now();auto=1;gh.className='mal';gh.innerHTML='<img src="art/mallet.webp" alt="">';gh.style.opacity=1;gh.hidden=false;
+ const f=t=>{if(!G||D||!auto){auto=0;if(!D)gh.hidden=true;return}const k=(t-t0)/260;if(k<1){const h=k<.55?40+70*Math.sin(k/.55*1.57):110*(1-((k-.55)/.45)**2);pose(l.x,l.y-h,h);requestAnimationFrame(f)}else if(auto==1){auto=2;act('bang',1,1);pose(l.x,l.y,0);setTimeout(()=>{auto=0;if(!D)gh.hidden=true},150)}};requestAnimationFrame(f);return true}
+const mark=el=>{for(const o of document.querySelectorAll('.drop'))if(o!=el)o.classList.remove('drop');if(el)el.classList.add('drop')};
+function letGo(e,cancel){
+ if(!D||e&&e.pointerId!=D.id)return;const d=D;
+ if(d.t=='phone'||d.t=='pour4'){D=null;gh.hidden=true;if(G&&G.split)G.split.on=-1;if(d.t=='phone'&&!cancel&&G&&!G.over)answer();return}
+ if(d.el){d.el.classList.remove('lift')}
+ if(d.t=='mallet'){D=null;gh.hidden=true;if(!d.moved&&!cancel&&G&&!G.over){if(!selfSwing()&&!G.tip)tell('Swing the mallet down on the lid.')}return}
+ if(d.t=='bottle'){stop(d.id+1);if(G&&!d.moved&&!cancel)tell('Lift the bottle up over the can.');D=null;gh.hidden=true;return}
+ let el=null;
+ if(d.t=='ret'&&!d.moved&&!cancel&&G&&!G.over){d.moved=true;d.x=0;el=$('scale')} // a plain tap works too
+ if(!el&&!cancel&&d.moved&&G&&!G.over){el=hit(d.x,d.y);
+  if(!el&&d.tr.length>1){const[a,b]=[d.tr[0],d.tr.at(-1)],t=Math.max(16,b[0]-a[0]);if(e.timeStamp-b[0]<80)for(const m of[70,140,210,280]){el=el||hit(d.x+(b[1]-a[1])/t*m,d.y+(b[2]-a[2])/t*m)}}} // a flick carries on
+ mark(null);D=null;
+ if(!el){gh.hidden=true;if(!cancel&&G&&!G.over){if(G.s2&&MISS[d.t]!==undefined){if(!d.moved)tell(MISS[d.t])}else if(!d.moved)tell({empty:'Slide the can onto the scale.',ret:'Slide it onto the scale.',mix:'Slide the can to the shaker.',ready:'Slide the can to the customer.',extra:`Slide the ${d.v} to a customer.`.toLowerCase().replace('s','S'),card:'Slide the card onto the part.',eyecan:'Slide the can to the customer.'}[d.t])}return}
+ const q=box(el);gh.classList.add('fly');place(q.left+q.width/2,q.top+q.height/2);gh.style.opacity=0;setTimeout(()=>{if(!D)gh.hidden=true},170);
+ if(G.s2&&drop2(d,el))return;
+ const c=G.cust[el.dataset.v];
+ if(d.t=='empty')act('size',d.v);
+ if(d.t=='ret'&&waiting(d.c)){if(G.scale)tell('Finish the can on the scale first.');else{G.act=d.c.id;act('size',d.c.size)}}
+ if(d.t=='mix')act('shake');
+ if(d.t=='ready'){const i=G.shk.indexOf(d.k);if(i>=0){if(sunk(d.k))tell('The flake sank. Stir it again first.');else if(c.id!=d.k.c){speak(c,'That’s not mine!');c.p-=3}else give(c,i)}}
+ if(d.t=='extra')act('extra',d.v,c);
+ if(d.t=='card')act('spray');
+ if(d.t=='eyecan')act('hand');
+}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(!b||e.button||b.dataset.a=='quit')return;e.preventDefault();if(D&&e.isPrimary){letGo(null,true);stop()}if(!G||G.over||D)return;
+ const{a,v}=b.dataset;if(a=='fix'||a=='fresh')act(a,v);else grab(a,v,e)});
+addEventListener('pointermove',move);
+addEventListener('pointerup',e=>letGo(e));addEventListener('pointercancel',e=>letGo(e,true));
+for(const[o,n]of[[window,'blur'],[document,'visibilitychange']])o.addEventListener(n,()=>{letGo(null,true);stop()});
+document.addEventListener('contextmenu',e=>{if(G)e.preventDefault()});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),b=e.target.closest('[data-a]');
+ if(m){const v=m.dataset.m;if(click2(v,m))return;if(v=='snd'){SND=!SND;try{localStorage.setItem('pc-test-sound',SND?'on':'off')}catch(e){}SND?wake():AC&&AC.suspend();return sndText()}return v=='menu'||v=='back'?menu():v=='rooms'?rooms():v=='buy'?buy(m.dataset.k):v=='shutcard'?void($('over').hidden=true):v=='openall'?(S.open=true,save(),menu()):v.startsWith('go')?(G&&menu(),levelCard(+v.slice(2))):start(+v)}
+ if(b&&b.dataset.a=='quit')return menu();
+ if(b&&e.detail===0&&!(b.dataset.a=='toner'&&G&&G.lv.mode=='hold'||b.dataset.a=='mixcan'))b.dataset.a=='mallet'?selfSwing():act(b.dataset.a,b.dataset.v)});
+// Keyboard: 1 to 6 are the six toners from left to right (hold the key to pour)
+addEventListener('keydown',e=>{if(!e.repeat&&/^[1-6]$/.test(e.key)&&G&&G.rack[e.key-1])act('toner',G.rack[e.key-1],'k'+e.key)});
+addEventListener('keyup',e=>stop('k'+e.key));
+
+// =====================================================================
+// Store 2: Body shop supply. Phones ring, a van leaves on time, and walk-ins still wait at the counter.
+// A can (or a tape, cups...) for the van is a "job": to the scale and the shaker it looks like a customer with one can.
+// =====================================================================
+const S2={items:{},pick:{},stars:[],open:false,in:false};
+try{Object.assign(S2,JSON.parse(localStorage.getItem('pc-store-2')||'{}'))}catch(e){}
+const lvl2=id=>S2.items[id]||(RB2[id]&&!RB2[id].one?1:0),pk=id=>lvl2(id)>2?S2.pick[id]||'a':'';
+// Store 1's things keep a meaning here: lids seal in one good hit, and a heavy mix is cheaper to fix
+const has2=id=>id=='scale'&&pk('scale')=='b'?2:RB2[id]?lvl2(id):({neon:lvl2('sign'),rack:2,bench:2,lamp:pk('scale')=='b'?1:0,display:pk('table')=='b'?2:lvl2('table')})[id]??(RB[id]&&RB[id].one?0:1);
+// p: what the third look lets you choose between
+const RI2=[
+ {id:'shaker',room:0,n:'Paint shakers',at:1,c:[600,1900],fx:l=>l>1?'Shake 20% faster':'Normal shaking speed',p:['Shake 45% faster','Shake 20% faster, and people wait calmly once their can is ready']},
+ {id:'scale',room:0,n:'Mixing scale',at:3,c:[700,2100],fx:l=>l>1?'More room for error around the line':'Normal room for error',p:['A lot more room for error','More room for error, and every Perfect pays $4 extra']},
+ {id:'machine',room:0,n:'Mixing machine',at:7,c:[700,2300],fx:l=>l>1?'Mixes a plain color 30% faster':'Mixes a plain color by itself',p:['Mixes 55% faster','Mixes 30% faster, and can do two colors']},
+ {id:'camera',room:0,n:'Color camera',at:11,c:[600,2000],fx:l=>l>1?'The recipe comes out closer':'Gives a close recipe. You finish it by eye',p:['The recipe is exact','A closer recipe, and matches pay $12 extra']},
+ {id:'gen',room:0,n:'Backup generator',at:18,one:1,c:[1400],fx:()=>'The power comes back by itself after a moment'},
+ {id:'phone',room:1,n:'Phone',at:1,c:[500,1600],fx:l=>l>1?'Callers hold on 40% longer':'Callers hold on the normal time',p:['Callers hold on twice as long','Callers hold on 40% longer, and tip $12 when you pick up fast']},
+ {id:'van',room:1,n:'Delivery van',at:3,c:[800,2600],fx:l=>l>1?'The driver waits 15% longer':'The driver waits the normal time',p:['The driver waits 35% longer','The driver waits 15% longer, and the van holds an extra row']},
+ {id:'table',room:1,n:'Packing table',at:5,c:[500,1700],fx:l=>l>1?'Tape, cups, clear and hardener earn $4 extra each':'Supplies earn nothing extra',p:['Supplies earn $8 extra each','Supplies earn $4 extra, and take up no room in the van']},
+ {id:'board',room:1,n:'Order board',at:4,c:[650,2200],fx:l=>l>1?'Phone orders pay 10% more':'Phone orders pay the normal price',p:['Phone orders pay 25% more','Phone orders pay 10% more, and leaving nothing behind pays a double bonus']},
+ {id:'sign',room:1,n:'Dock sign',at:10,one:1,c:[1200],fx:()=>'Everyone pays 5% more'}
+].map(r=>r.p?{...r,f1:r.fx,fx(l){return l>2?this.p[pk(this.id)=='b'?1:0]:this.f1(l)}}:r);
+const RB2=Object.fromEntries(RI2.map(r=>[r.id,r]));
+const SHOP=[{n:'Fender Bob’s',c:'#e2503f',i:'F'},{n:'Bumper Barn',c:'#1c76c9',i:'B'},{n:'Crunch Motors',c:'#157a4a',i:'C'},{n:'Dixie Paintworks',c:'#8a3fb0',i:'D'}];
+const badge=(s,z=26)=>`<svg viewBox="0 0 30 30" width="${z}" height="${z}" aria-label="${SHOP[s].n}"><rect x="1.5" y="1.5" width="27" height="27" rx="7" fill="${SHOP[s].c}" stroke="#fff" stroke-width="2.5"/><text x="15" y="22" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${SHOP[s].i}</text></svg>`;
+
+// ---------- the 30 levels ----------
+// n walk-ins, max at once. calls: phone orders, per: cans in each. van: seconds before it leaves (0 = it waits until it's full).
+// pack: you choose where things go. mach, cam, label, kit, stops, split, ret, pow, fleet, vans: what is in play. goal: what the third star needs.
+const CH2=['Phones and the van','Getting it right','Running the whole place'];
+const L2=[
+ {name:'Ring, ring',nw:'Shops phone in orders. Lift the phone, mix their cans, and slide them into the van',n:3,max:1,pat:44,ton:[1,1],calls:2,per:[2,2],cg:16,gap:5},
+ {name:'Never miss a call',about:'Phones ring more, and people still walk in.',goal:{k:'calls',t:'Don’t miss a call'},n:4,max:1,pat:56,ton:[1,2],calls:4,per:[1,2],cg:11,gap:6},
+ {name:'The van leaves',nw:'The van drives off when its bar runs out. Cans that miss it pay half',n:3,max:1,pat:58,ton:[1,1],calls:3,per:[2,3],van:90,cg:12,gap:8},
+ {name:'Load it up',about:'The driver doesn’t want to make a second trip.',goal:{k:'late',t:'Leave nothing behind'},n:4,max:1,pat:60,ton:[1,2],calls:3,per:[2,3],van:100,cg:12,gap:9},
+ {name:'Pack it tight',nw:'Gallons, cups and tape have to fit. Drop things where you want them, and slide them around',n:3,max:1,pat:50,ton:[1,1],calls:3,per:[2,3],van:95,big:.5,kitx:2,pack:1,ex:.4,cg:12,gap:9},
+ {name:'One shaker down',about:'A shaker broke, so everything goes through one.',goal:{k:'late',t:'No can misses the van'},n:4,max:1,pat:56,ton:[1,1],calls:3,per:[2,3],van:95,spots:1,broke:1,big:.3,pack:1,cg:12,gap:10},
+ {name:'The mixing machine',nw:'Put a can on the machine for a one-color order. It works alone, but it never makes a Perfect',n:5,max:2,pat:58,ton:[1,1],calls:3,per:[2,3],van:95,mach:1,pack:1,big:.2,ex:.3,cg:12,gap:8},
+ {name:'Full counter',about:'Two at the counter, the phone, and the van.',goal:{k:'lost',t:'Nobody walks out'},n:7,max:2,pat:62,ton:[1,2],calls:3,per:[2,3],van:100,mach:1,pack:1,big:.2,ex:.4,cg:12,gap:8},
+ {name:'The usual',nw:'Some painters come back and want “the usual.” Remember what they had',n:6,max:2,pat:62,ton:[2,2],calls:2,per:[2,2],van:100,mach:1,pack:1,prob:['reg',0,'usual','reg',0,'usual'],cg:18,gap:9},
+ {name:'Monday morning',boss:1,about:'Three shops call one after another, and the van leaves again and again.',n:6,max:2,pat:66,ton:[1,2],calls:6,per:[2,3],van:95,mach:1,pack:1,big:.2,ex:.3,kitx:1,prob:['reg',0,0,'usual',0,'rush'],cg:4,gap:12},
+
+ {name:'Color camera',nw:'No recipe? Slide the camera onto their part. It gets you close, and you finish by matching the two halves',n:5,max:2,pat:66,ton:[2,2],calls:2,per:[2,2],van:100,mach:1,pack:1,cam:1,prob:['match',0,'match','match',0],cg:18,gap:9},
+ {name:'Dead on',about:'Slow down and get it exactly right.',goal:{k:'perf',v:5,t:'Mix five Perfects'},n:6,max:2,pat:72,ton:[1,2],calls:2,per:[2,3],van:115,pack:1,cam:1,prob:[0,'match',0,0,'match',0],cg:16,gap:9},
+ {name:'Label it',nw:'Two shops share the van. Slide each shop’s label onto its can, or they get each other’s paint',n:4,max:1,pat:62,ton:[1,1],calls:3,per:[2,3],van:105,mach:1,pack:1,label:1,two:1,cg:12,gap:12},
+ {name:'All gallons',about:'Every shop wants the big cans today.',goal:{k:'late',t:'No can misses the van'},n:4,max:1,pat:66,ton:[1,2],calls:3,per:[2,3],van:105,mach:1,pack:1,label:1,two:1,big:1,cg:12,gap:12},
+ {name:'Full kits',nw:'Kits go out complete: color, clear and hardener',n:5,max:1,pat:66,ton:[1,2],calls:3,per:[2,2],van:105,mach:1,pack:1,kit:1,big:.3,cg:12,gap:12},
+ {name:'Waste nothing',about:'Paint costs money. No heavy pours, and nothing in the bin.',goal:{k:'waste',t:'Waste no paint'},n:6,max:2,pat:74,ton:[1,2],calls:2,per:[2,3],van:115,mach:1,pack:1,kit:1,big:.2,cg:14,gap:11},
+ {name:'Two stops',nw:'The van makes two stops. Load everything for stop 2 first, because it comes out last',n:4,max:1,pat:70,ton:[1,1],calls:3,per:[3,3],van:115,mach:1,pack:1,two:1,stops:1,big:.2,cg:6,gap:13},
+ {name:'Power trouble',about:'When the lights go out, the shakers stop. Flip the breaker.',goal:{k:'lost',t:'Nobody walks out'},n:6,max:2,pat:78,ton:[1,2],calls:3,per:[2,3],van:115,mach:1,pack:1,pow:1,big:.2,cg:12,gap:11},
+ {name:'Mid-car panic',nw:'A shop ran out halfway through a car. Drop everything: they pay double, but they can’t wait',n:6,max:2,pat:72,ton:[1,2],calls:3,per:[2,3],van:115,mach:1,pack:1,label:1,two:1,prob:[0,'runner',0,'runner',0,'runner'],cg:12,gap:12},
+ {name:'The fleet',boss:1,about:'Ten cans of one color for a whole fleet. Every can has to match your first.',n:3,max:1,pat:80,ton:[1,1],calls:2,per:[5,5],van:150,pack:1,fleet:1,cg:8,gap:40},
+
+ {name:'Split the batch',nw:'Mix one gallon, then pour it evenly into four quarts. Hold and slide across them',n:4,max:1,pat:72,ton:[1,2],calls:3,per:[2,2],van:115,mach:1,pack:1,split:1,cg:12,gap:13},
+ {name:'On a roll',about:'Keep a clean run going, twice.',goal:{k:'runs',v:2,t:'Two runs of five good orders'},n:7,max:2,pat:78,ton:[1,2],calls:3,per:[2,3],van:115,mach:1,pack:1,big:.2,ex:.3,cg:12,gap:10},
+ {name:'Save the return',nw:'The van brings back unused cans. Slide one onto the scale and turn it into another color',n:5,max:1,pat:74,ton:[2,2],calls:3,per:[2,2],van:115,pack:1,ret:1,cg:12,gap:12},
+ {name:'Dead phones',about:'No calls and no van. Everyone came in person.',goal:{k:'lost',t:'Nobody walks out'},n:12,max:3,pat:66,ton:[1,2],calls:0,per:[0,0],mach:1,ex:.5,big:.3,prob:[0,0,'rush',0,'reg',0,0,'rush',0,'usual',0,0],cg:9,gap:6},
+ {name:'Second van',nw:'Now there are two vans, each on its own clock. Check which van each can goes in',n:3,max:1,pat:76,ton:[1,1],calls:4,per:[2,2],van:110,vans:2,mach:1,pack:1,cg:12,gap:16},
+ {name:'Never miss a van',about:'Both vans, all shift long.',goal:{k:'late',t:'No can misses its van'},n:4,max:1,pat:78,ton:[1,2],calls:5,per:[1,2],van:115,vans:2,mach:1,pack:1,label:1,cg:11,gap:16},
+ {name:'The owner watches',nw:'Shop owners watch you work. A Perfect, a one-hit lid and fast hands each earn a bonus',n:5,max:2,pat:78,ton:[1,2],calls:3,per:[2,3],van:115,mach:1,pack:1,kit:1,prob:['owner',0,'owner',0,'owner'],cg:13,gap:12},
+ {name:'Smudged tickets',about:'One color is missing from each recipe. Use the color patch to work it out.',goal:{k:'perf',v:3,t:'Mix three Perfects'},n:5,max:2,pat:84,ton:[2,2],calls:2,per:[2,2],van:130,pack:1,smudge:1,cg:16,gap:12},
+ {name:'Storm coming',nw:'Every shop orders early, and both vans leave sooner',n:4,max:1,pat:78,ton:[1,1],calls:6,per:[1,2],van:80,vans:2,mach:1,pack:1,pow:1,storm:1,cg:7,gap:15},
+ {name:'Hail weekend',boss:1,about:'Every shop in town is calling, both vans are running, and the counter is full.',n:8,max:2,pat:86,ton:[1,2],calls:7,per:[1,2],van:105,vans:2,mach:1,pack:1,kit:1,storm:1,prob:[0,'reg',0,'match','runner','usual','owner',0],cam:1,cg:8,gap:12}
+].map(l=>({mode:'hold',ex:0,settle:9,spots:2,big:0,shake:5,...l}));
+const TIME2=[150,170,185,205,190,215,210,230,200,330,215,235,215,250,225,235,250,250,250,330,235,240,235,190,220,250,235,240,240,370];
+const NOTE={calls:'missed calls',late:'late cans',lost:'walked out',waste:'cans wasted',perf:'Perfects',runs:'runs'};
+function goal(g){const q=g.lv.goal;if(!q)return null;const v={calls:g.missed,late:g.late2,lost:g.lost,waste:g.waste,perf:g.perf,runs:g.runs}[q.k];
+ return{t:q.t,ok:q.v?v>=q.v:!v&&!(g.over&&g.late),bad:!q.v&&v>0,s:q.v?`${Math.min(v,q.v)} of ${q.v}`:v?`${v} ${NOTE[q.k]}`:'so far so good'}}
+
+// ---------- phone orders ----------
+const DIM={Quart:[1,1],Gallon:[2,2],Box:[2,2],Tape:[1,1],Cups:[1,2],Hardener:[1,2],Clear:[1,2]};
+const roomy=(j)=>j.item&&pk('table')=='b'?0:DIM[j.box?'Box':j.item||j.size].reduce((a,b)=>a*b);
+const AMT=n=>n==1?[pick([.45,.55,.65,.75])]:pick([[.3,.45],[.45,.3],[.25,.4]]);
+function recipe(lv,n){const ks=(G?G.rack:[1,2,3,4,5,6]).slice().sort(()=>Math.random()-.5).slice(0,n).sort(),a=AMT(n);return ks.map((k,j)=>({k,t:a[j]}))}
+function job(lv,s,van,o={}){
+ if(o.item)return{id:++id,job:1,item:o.item,w:{n:SHOP[s].n},shop:s,van,cans:[],ex:{},base:o.item=='Tape'?8:12,p:1,max:1,...o};
+ const size=o.size||(o.split?'Gallon':Math.random()<lv.big?'Gallon':'Quart'),n=o.split?1:lv.ton[0]+rnd(lv.ton[1]-lv.ton[0]+1),rec=o.rec||recipe(lv,n);
+ const can={rec,st:'wait',name:'',clear:0};if(lv.smudge&&rec.length>1)smudge(can);
+ return{...o,id:++id,job:1,w:{n:SHOP[s].n},shop:s,van,size,cans:[can],ex:{},price:1,base:Math.round((size=='Quart'?30:80)*(o.split?1.25:1)),p:1,max:1}}
+function smudge(can){const r=can.rec[can.rec.length-1];r.hid=r.fz=1;can.sw=1}
+function makeCalls(lv){const out=[];let fl=null;if(lv.fleet)fl=[{k:3,t:.45},{k:5,t:.3}];
+ for(let i=0;i<lv.calls;i++){const v=lv.vans==2?i%2:0,a=lv.vans==2?v*2+rnd(2):(i+rnd(2)*(lv.two?0:1))%4,b=(a+1+rnd(3))%4,n=lv.per[0]+rnd(lv.per[1]-lv.per[0]+1),js=[];
+  for(let j=0;j<n;j++)js.push({s:lv.two&&j%2?b:a,o:{split:lv.split&&j==0?1:0,rec:fl&&fl.map(r=>({...r})),size:fl?'Quart':0,stop:lv.stops?(j%2?2:1):0}});
+  if(lv.kit)for(const e of['Clear','Hardener'])js.push({s:a,o:{item:e,stop:lv.stops?1:0}});
+  for(let j=0;j<(lv.kitx||0);j++)js.push({s:a,o:{item:pick(EX)}});
+  out.push({s:a,b:lv.two?b:a,van:v,js})}return out}
+const pend=v=>G.jobs.filter(j=>!j.out&&(v===undefined||j.van==v));
+const grid=()=>{const nv=G.vans.length,rows=3+(pk('van')=='b'?1:0);return{cols:nv==2?4:6,rows,z:rows==4?35:nv==2?40:46}};
+const estJob=q=>q.o.item?12:(q.o.split?100:q.o.size=='Quart'||!G.lv.big?30:30+50*G.lv.big);
+function ring(call){G.ring={call,p:0,max:0};G.ring.p=G.ring.max=(G.lv.i2<2?16:13)*(1+.4*(lvl2('phone')-1)*(pk('phone')=='a'?1.25:pk('phone')=='b'?.5:1));bell()}
+function answer(){const r=G.ring;if(!r)return tell('Nobody’s on the line right now.');G.ring=null;const c=r.call;
+ if(pk('phone')=='b'&&r.p>r.max*.6){G.money+=12;tell('Fast pickup! $12 tip.',2)}
+ const js=c.js.map(q=>job(G.lv,q.s,c.van,{...q.o}));js.forEach(j=>{j.base=Math.round(j.base*(1+(pk('board')=='a'?.25:.1*Math.min(1,lvl2('board')-1))));if(!j.item)G.max+=j.base*1.32;else G.max+=j.base});
+ G.jobs.push(...js);G.callT=G.lv.cg;const n=js.filter(j=>!j.item).length;
+ G.sayP={s:c.s,b:c.b,n,t:3.2};play('can',.4,1.5)}
+let bellT=0;function bell(){if(!SND||!AC)return;try{const t=AC.currentTime;for(const d of[0,.34])for(let i=0;i<7;i++){const o=AC.createOscillator(),g=AC.createGain(),a=t+d+i*.036;o.type='triangle';o.frequency.value=i%2?1180:930;g.gain.setValueAtTime(.12,a);g.gain.exponentialRampToValueAtTime(.001,a+.05);o.connect(g).connect(AC.destination);o.start(a);o.stop(a+.06)}}catch(e){}}
+
+// ---------- packing the van ----------
+const dimOf=j=>j.item&&pk('table')=='b'?[0,0]:DIM[j.box?'Box':j.item||j.size];
+function fits(v,j,x,y){const g=grid(),[w,h]=dimOf(j);if(x<0||y<0||x+w>g.cols||y+h>g.rows)return false;return!v.in.some(p=>p.j!=j&&p.w&&x<p.x+p.w&&p.x<x+w&&y<p.y+p.h&&p.y<y+h)}
+function spotAt(v,j,px,py){ // the free place closest to where it was dropped
+ const g=grid(),[w,h]=dimOf(j);if(!w)return{x:0,y:0,w,h};const e=cargo(v);if(!e)return null;const q=box(e),K=(a,m)=>Math.max(0,Math.min(m,a)),cx=K((px-q.left)/g.z-w/2,g.cols-w),cy=K((py-q.top)/g.z-h/2,g.rows-h);let b=null,bd=G.lv.pack?2.2:99;
+ for(let x=0;x<g.cols;x++)for(let y=0;y<g.rows;y++)if(fits(v,j,x,y)){const d=G.lv.pack?Math.hypot(x-cx,y-cy):x+(g.rows-y)*.1;if(d<bd){bd=d;b={x,y,w,h}}}
+ return b}
+const cargo=v=>document.querySelector(`.cargo[data-van="${v.i}"]`);
+function load(j,v,px,py){ // true if it went in
+ if(v.st!='here'){tell('The van is out. It’ll be right back.');return false}
+ if(j.van!=v.i){tell(`${j.w.n} is on the other van.`);return false}
+ if(j.stop==1&&pend(v.i).some(q=>q.stop==2)){tell('Stop 2 goes in first. It comes out last.');return false}
+ const s=spotAt(v,j,px,py);if(!s){tell('It doesn’t fit there. Slide things around to make room.');return false}
+ v.in.push({j,...s});j.out=1;j.in=1;play('can',.8,.8);
+ if(j.item){const x=4*(has('display')-1);G.money+=j.base+x;G.jdone++;tell(x?`+$${x} for the ${j.item.toLowerCase()}`:'In it goes.',1.2)}
+ return true}
+function payJob(j){const q=j.cans[0].q,late=j.late;let p=q?j.base*(1.12+(q==2?.2:0)):j.base*.6;if(late)p*=.5;if(q==2&&has('lamp'))p+=4;p=Math.round(p*(1+.05*has('neon')));G.money+=p;G.jdone++;good(q);if(q==2){G.perf++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else if(!q)G.streak=0;play('cash',.45);tell(`${['A bit off. ','Loaded. ','Perfect! '][q]}$${p}${late?' (late, half pay)':''}`,1.8)}
+function good(q){if(q){if(++G.gs>=5){G.gs=0;G.runs++}}else G.gs=0}
+function depart(v,why){const g=G,left=pend(v.i),full=!left.length&&v.in.length;v.st='gone';v.t=0;
+ let bad=0;for(const p of v.in)if(p.j.lbl!==undefined&&p.j.lbl!=p.j.shop)bad+=Math.round(p.j.base*.7);
+ if(bad){g.money-=bad;g.wrong++;g.waste++;tell(`Wrong labels! The shops got each other’s paint. -$${bad}`,3.5)}
+ else if(full&&g.lv.van){const b=(10+Math.round(25*Math.max(0,v.p/v.max)))*(pk('board')=='b'?2:1);g.money+=b;tell(`Nothing left behind! +$${b}`,2.5)}
+ else if(left.length)tell(`The van left without ${left.length} thing${left.length>1?'s':''}. ${left.length>1?'They go':'It goes'} on the next one for half pay.`,3.5);
+ for(const j of left)if(!j.late){j.late=1;g.late2++;if(j.item)j.base=Math.round(j.base/2)}
+ play('door',.5,.8)}
+function vanStep(v,dt){const g=G;
+ if(v.st=='gone'){v.t+=dt;if(v.t>1.3&&v.in.length)v.in=[];if(v.t>4&&(pend(v.i).length||g.calls.length||g.ring)){v.st='here';v.t=0;v.p=v.max;if(g.lv.ret&&!g.ret&&g.rets<3)returned()}return}
+ v.t+=dt;const p=pend(v.i);
+ if(!p.length){if(v.in.length&&(!g.calls.some(c=>c.van==v.i)&&!(g.ring&&g.ring.call.van==v.i)||!g.ring&&(g.callT>4||g.callT<=0)||v.in.reduce((a,q)=>a+q.w*q.h,0)>8))depart(v);return}
+ if(g.lv.van&&!g.dark&&(v.p-=dt)<=0)depart(v)}
+// a can the shops sent back: half of it is already the first color of a later order
+function returned(){const j=[...G.jobs.filter(q=>!q.out&&waiting(q)),...G.cust.filter(waiting)].find(c=>c.size=='Quart'&&c.cans[0].rec.length>1);const k=j?j.cans[0].rec[0].k:pick(G.rack);G.ret={k,a:.22};G.rets++;tell(`The driver brought back a can of ${T[k][0].toLowerCase()}. Turn it into something else.`,4)}
+
+// ---------- walk-ins ----------
+function order2(lv,i){let c=order({...lv,prob:null,paint:''},i),pr=lv.prob?lv.prob[i]:0;c.prob=pr;const can=c.cans[0];
+ if(pr=='reg'){c.size='Quart';c.base=30;can.rec=recipe(lv,2);G.usual={w:c.w,rec:can.rec.map(r=>({...r}))};G.bag=G.bag.filter(w=>w!=c.w)}
+ if(pr=='usual'&&G.usual){c.w=G.usual.w;c.size='Quart';c.base=50;can.rec=G.usual.rec.map(r=>({...r,hid:1}));can.usual=1}
+ if(pr=='runner'){c.p=c.max=lv.pat*.72;c.base*=2}
+ if(pr=='rush'){c.p=c.max=lv.pat*.65;c.base=Math.round(c.base*1.6)}
+ if(pr=='owner'){c.base=Math.round(c.base*1.2);c.ex={}}
+ if(pr=='match'){c.size='Quart';c.base=60;c.ex={};can.rec=recipe(lv,2);can.rec.forEach(r=>r.hid=1);can.sw=1;c.scan=1;c.part=pick(['a fender','a door'])}
+ else if(lv.smudge&&can.rec.length>1)smudge(can);
+ return c}
+const HELLO={rush:'I’m in a hurry! Big tip!',runner:'We ran out mid-car! Double pay!',usual:'The usual, please!',match:'Can you match this?',owner:'Show me how it’s done.',reg:'Remember this one.'};
+function guess(c,can,v){can.miss=(can.miss||0)+1;if(can.miss>1){const r=can.rec.find(r=>r.hid);r.hid=0;return oops(c,`Not ${v}. It has ${r.k} in it.`)}oops(c,`Not ${v}. Try again.`)}
+const BAND=()=>[.075,.05,pk('camera')=='a'?0:.05][lvl2('camera')-1];
+function scan(c){if(!c.scan)return tell('They don’t need a match.');c.scan=0;c.cans[0].rec.forEach(r=>r.hid=0);if(BAND())c.cans[0].rec.at(-1).fz=1;if(pk('camera')=='b')c.base+=12;c.flash=.5;play('tick',1,1.8);tell(BAND()?'Got it, close enough. Finish the last color by eye.':'Got the exact recipe.',3)}
+
+// ---------- the machine, labels and splitting ----------
+const PLAIN=()=>pk('machine')=='b'?2:1;
+function toMachine(size){if(G.mac)return tell('The machine is busy.');if(G.dark)return tell('No power. Flip the breaker.');
+ const ok=c=>waiting(c)&&!c.scan&&c.size==size&&c.cans[0].rec.length<=PLAIN()&&!c.cans[0].rec.some(r=>r.hid||r.fz),a=byId(G.act),c=ok(a)?a:[...G.cust,...G.jobs].filter(ok).sort((x,y)=>x.id-y.id)[0];
+ if(!c)return tell(`No ${size.toLowerCase()} order with ${PLAIN()>1?'one or two colors':'just one color'} right now.`,3);
+ const can=c.cans.find(n=>n.st=='wait');can.st='shake';can.q=1;const t=16*[1,.7,pk('machine')=='a'?.45:.7][lvl2('machine')-1]*(size=='Gallon'?1.25:1);G.mac={c:c.id,can,t,tot:t,sit:0,size,mac:1};play('can',.8);tell(`Mixing ${can.rec.map(r=>T[r.k][0].toLowerCase()).join(' and ')} for ${c.w.n}.`,2)}
+const kOf=v=>v=='m'?G.mac:G.shk[v],clearK=k=>{if(k==G.mac)G.mac=null;else{const i=G.shk.indexOf(k);if(i>=0)G.shk[i]=null}};
+function stick(s,k){if(!k||k.t>0)return tell('Wait until the can is ready.');const j=byId(k.c);if(!j||!j.job)return tell('That one’s for a walk-in. No label.');j.lbl=s;play('can',.3,1.8);tell(`${SHOP[s].n} label is on.`,1.3)}
+function openSplit(k){G.split={k,a:[0,0,0,0],left:1,on:-1};tell('Fill all four to the line. Hold and slide across.',3)}
+function splitStep(dt){const s=G.split;if(!s)return;if(s.on>=0&&s.left>0){const d=Math.min(s.left,dt*.17);s.a[s.on]=Math.min(1,s.a[s.on]+d*4/3.6);s.left-=d}
+ if(s.left<=0&&!s.end)s.end=.7;if(s.end&&(s.end-=dt)<=0){const dv=Math.max(...s.a.map(x=>Math.abs(x-.278*1)*3.6)),j=byId(s.k.c);G.split=null;D&&D.t=='pour4'&&(D=null);
+  s.k.box=1;if(j){j.box=1;j.cans[0].q=Math.min(j.cans[0].q,dv<.14?2:dv<.38?1:0)}tell(dv<.14?'Perfectly even! Now into the van.':dv<.38?'Close enough. Now into the van.':'Pretty uneven. They’ll grumble.',2.5)}}
+
+// ---------- the clock for all of it ----------
+function step2(dt){const g=G,lv=g.lv;
+ if(g.sayP&&(g.sayP.t-=dt)<=0)g.sayP=null;
+ g.cust.forEach(c=>{if(c&&c.flash>0)c.flash-=dt});
+ if(g.ring){if(Math.floor(g.ring.p/1.6)!=Math.floor((g.ring.p-dt)/1.6))bell();if((g.ring.p-=dt)<=0){const c=g.ring.call;g.ring=null;g.missed++;g.streak=0;g.gs=0;g.callT=lv.cg;g.max+=c.js.reduce((a,q)=>a+estJob(q)*1.3,0);g.jdone+=c.js.length;tell(`You missed ${SHOP[c.s].n}. They called someone else.`,3)}}
+ else if(g.calls.length){const c=g.calls[0],v=g.vans[c.van],cap=grid().cols*grid().rows-2,use=pend(c.van).concat(v.in.map(p=>p.j)).reduce((a,j)=>a+roomy(j),0),need=c.js.reduce((a,q)=>a+(q.o.item?2:q.o.split||lv.big?4:1),0);
+  if((g.callT-=dt)<=0&&v.st=='here'&&(use?use+need<=cap&&!lv.stops&&!lv.fleet&&!lv.ret:true))ring(g.calls.shift())}
+ g.vans.forEach(v=>vanStep(v,dt));
+ if(g.dark){if(has2('gen')&&(g.dark-=dt)<=1){g.dark=0;tell('The generator kicked in.',2)}}
+ else if(lv.pow&&(g.powT-=dt)<=0){g.dark=3;g.powT=34+rnd(12);tell('Power’s out! Flip the breaker.',3)}
+ if(g.mac){if(!byId(g.mac.c)){g.mac=null;g.waste++}else if(g.mac.t>0){if(!g.dark&&(g.mac.t-=dt)<=0){g.mac.can.st='done';play('tick',1,.7)}}else g.mac.sit+=dt}
+ splitStep(dt);
+ if(lv.fleet&&!g.ref){const j=g.jobs.find(j=>['shake','done'].includes(j.cans[0]&&j.cans[0].st));if(j){g.ref=1;const a=j.cans[0].got||{};for(const o of[...g.jobs.filter(o=>o!=j).map(o=>o.cans[0].rec),...g.calls.flatMap(c=>c.js.map(q=>q.o.rec))])for(const r of o||[])r.t=Math.max(.15,Math.min(.5,a[r.k]||r.t));for(const o of g.jobs)if(o!=j&&o.cans[0]){o.cans[0].rec.at(-1).fz=1;o.cans[0].sw=1}g.fz=1;tell('That’s the fleet color. Now match it nine more times.',3.5)}}
+ if(g.fz)for(const o of g.jobs)if(o.cans[0]&&o.cans[0].st=='wait'&&!o.cans[0].sw){o.cans[0].rec.at(-1).fz=1;o.cans[0].sw=1}
+}
+const done2=()=>G.made==G.lv.n&&!G.cust.some(Boolean)&&!G.calls.length&&!G.ring&&!pend().length&&!G.split&&G.vans.every(v=>v.st=='gone'?v.t>1.4:!v.in.length);
+const total2=g=>g.lv.n+g.njobs,count2=g=>g.served+g.lost+g.jdone;
+
+function start2(i){start_();
+ const lv={...L2[i],time:TIME2[i],i2:i};lv.shake*=[1,.8,pk('shaker')=='a'?.55:.8][lvl2('shaker')-1];
+ G={i,lv,t:0,clk:lv.time,cust:[null,null,null],rack:lv.rack||(lv.cam||lv.ret?[1,2,3,4,5]:[1,2,3,4,5,6]),who:WHO2,made:0,spawn:lv.calls?6:.2,money:0,max:0,served:0,lost:0,perf:0,act:0,scale:null,shk:Array(lv.spots).fill(null),streak:0,bestStreak:0,bag:[],tip:'',tipT:0,over:false,
+  s2:1,jobs:[],calls:[],vans:[],ring:null,callT:1,missed:0,late2:0,waste:0,runs:0,gs:0,jdone:0,wrong:0,mac:null,dark:0,powT:22,rets:0};
+ G.calls=makeCalls(lv);G.njobs=G.calls.reduce((a,c)=>a+c.js.length,0);
+ if(lv.calls)for(let v=0;v<(lv.vans||1);v++){const m=(lv.van||1)*(1+(lvl2('van')>1?pk('van')=='a'?.35:.15:0));G.vans.push({i:v,st:'here',t:2,p:m,max:m,in:[]})}
+ hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='s2'+(lv.calls?'':' solo');
+ $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-a="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
+ $('work')._h=null;buildRack();$('bd').innerHTML='';
+ const g=grid(),nv=G.vans.length;
+ $('dock').innerHTML=G.vans.map((v,n)=>`<div class="bay b${nv} n${n}"></div>`).join('')+G.vans.map((v,n)=>`<div class="truck t${nv} n${n}" style="--ml:${-g.cols*g.z/2}px"><img style="${vanBox(g)}" src="${art('r2-van-'+lvl2('van'))}" alt=""><div class="cargo" data-van="${n}" data-a="cargo" style="width:${g.cols*g.z}px;height:${g.rows*g.z}px;--z:${g.z}px"></div><div class="vb"><b></b><div class="mt"><i></i></div></div><div class="roll"></div></div>`).join('');
+ put($('work'),MIR+'<button id="mal" data-a="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="scale" data-a="shake"><svg viewBox="0 0 200 200"><g id="sbk"></g><g id="sfl"></g><g id="slid"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><div id="shk"></div>'
+  +(lv.calls?`<button id="phone" data-a="phone" aria-label="Phone"><img src="${art('r2-phone-'+lvl2('phone'))}" alt=""><span class="mt"><i></i></span></button><div id="clip"></div><div id="psay"></div>`:'')
+  +(lv.mach?`<button id="mach" data-a="spot" data-v="m" aria-label="Mixing machine"><img src="${art('r2-machine-'+lvl2('machine'))}" alt=""><svg viewBox="0 0 100 150"></svg></button>`:'')
+  +(lv.broke?'<div id="broke">Out of order</div>':'')+'<button id="brk" data-a="breaker" hidden>Flip the<br>breaker</button><div id="split" data-a="split" hidden></div><div id="dim"></div>');
+ last=performance.now();draw()}
+
+// ---------- drawing ----------
+const chips2=(j)=>{const c=j.cans[0],sc=G.scale&&G.scale.can==c?G.scale:null,past=c.st!='wait'&&c.st!='mix';return c.rec.map(r=>`<i class="chip${past||sc&&!short(sc,r)?' done':''}" style="${r.hid?'background:#fff;color:#2c1a3d':`background:${T[r.k][1]};color:${T[r.k][2]}`}">${r.hid?'?':r.k}</i>`).join('')};
+function ticket2(c){const n=c.cans[0],es=Object.keys(c.ex),ex=es.length?`<div class="exs">${es.map(e=>`<span class="${c.ex[e]?'gone':''}"><img src="${art(e.toLowerCase())}" alt="${e}"></span>`).join('')}</div>`:'';
+ const tag={rush:'Hurry!',runner:'Mid-car! Double pay',usual:'“The usual”',owner:'Watching you',match:'Match this',reg:'My usual'}[c.prob],T1=tag?`<span class="tag">${tag}</span>`:'';
+ if(c.prob=='match')return`${T1}<div class="want"><svg width="82" height="57" viewBox="0 0 240 170">${carPart({eye:{what:c.part,goal:goalOf(n)}},'tm'+c.id)}</svg></div><div class="chips">${chips2(c)}</div>`;
+ const own=c.prob=='owner'?`<div class="own"><span class="${c.o1?'y':''}">Perfect</span><span class="${c.o2?'y':''}">One-hit lid</span></div>`:'';
+ return`${T1}<div class="want"><img src="${art(c.size.toLowerCase())}" alt="" style="height:${c.size=='Gallon'?52:38}px"><b>${c.size}</b></div><div class="chips">${chips2(c)}${n.sw&&n.rec.some(r=>r.hid)?patch(n):''}${ex}</div>${own}`}
+const goalOf=n=>Object.fromEntries(n.rec.map(r=>[r.k,r.t]));
+const patch=n=>`<i class="chip pat" style="background:${css(mixLin(goalOf(n)))}"></i>`;
+// Two halves in the bench mirror: the color they want, and the color you have
+function swatch(s){const cx=80,cy=73,r=52,a={};for(const q of s.can.rec)if(amt(s,q.k)>.004)a[q.k]=amt(s,q.k);const b=mixLin(a);
+ return`<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="#fff"/><path d="M${cx} ${cy-r}a${r} ${r} 0 0 0 0 ${2*r}z" fill="${css(mixLin(goalOf(s.can)))}"/><path d="M${cx} ${cy-r}a${r} ${r} 0 0 1 0 ${2*r}z" fill="${b?css(b):'#d9d3e0'}"/><g font-size="15" font-weight="800" text-anchor="middle" fill="#fff" stroke="#1c0f2b" stroke-width="4" paint-order="stroke"><text x="${cx-25}" y="${cy+6}">Want</text><text x="${cx+25}" y="${cy+6}">Yours</text></g>`}
+function band(s,line,q,H){const[ly,r]=line,b=lvl2('camera')?Math.max(.05,G.lv.fleet||G.lv.smudge?.07:BAND()):.07,o=((r.k*7+s.can.rec.length*3)%5-2)*.012;return`<rect x="${q.x-3}" y="${ly-(b-o)*H}" width="${q.w+6}" height="${2*b*H}" fill="#e8364f" opacity=".28"/><path d="M${q.x-3} ${ly-(b-o)*H}h${q.w+6}M${q.x-3} ${ly+(b+o)*H}h${q.w+6}" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>`}
+const itemPic=(j,h)=>j.item?`<img src="${art(j.item.toLowerCase())}" alt="${j.item}" style="height:${h}px">`:j.box?boxPic(j,h):`<svg viewBox="0 0 84 84" style="height:${h}px">${smallCan(j.size,42,83,82,mainCol(j.cans[0]),'',1)}</svg>`;
+const boxPic=(j,h)=>`<svg viewBox="0 0 84 84" style="height:${h}px">${[[24,44],[60,44],[24,80],[60,80]].map(([x,y])=>smallCan('Quart',x,y,40,mainCol(j.cans[0]),'',1)).join('')}</svg>`;
+function draw2(){const g=G,lv=g.lv,k=grid();
+ $('left').textContent=`${count2(g)} of ${total2(g)}`;
+ const gl=goal(g);$('streak').innerHTML=gl?`<span class="gl ${gl.bad?'bad':gl.ok&&lv.goal.v?'ok':''}">${lv.goal.v?`${NOTE[lv.goal.k]}: ${gl.s}`:gl.bad?'Goal lost':'Goal: '+gl.t}</span>`:g.streak>1?`Streak ${g.streak}`:'';
+ g.vans.forEach(v=>{const e=$('dock').children[v.i+g.vans.length],b=e.children[2];e.classList.toggle('gone',v.st=='gone');e.classList.toggle('back',v.st=='here'&&v.t<.7);
+  const f=Math.max(0,v.p/v.max);b.lastChild.style.visibility=lv.van?'':'hidden';b.lastChild.className='mt'+(f<.25&&pend(v.i).length?' low':'');const m=b.lastChild.firstChild;m.style.width=f*100+'%';m.style.backgroundColor=`hsl(${Math.round(135*Math.min(1,f*1.15))} 78% 46%)`;
+  const t=(g.vans.length>1?`Van ${v.i+1}`:lv.van?'Van leaves':'Van waits');if(b.firstChild.textContent!=t)b.firstChild.textContent=t;
+  let pv='';if(D&&D.moved&&D.job&&v.st=='here'){const q=box(e.children[1]);if(D.x>q.left-50&&D.x<q.right+50&&D.y<q.bottom+60&&D.job.van==v.i){const s=spotAt(v,D.job,D.x,D.y);if(s&&s.w)pv=`<div class="pv" style="left:${s.x*k.z}px;top:${s.y*k.z}px;width:${s.w*k.z}px;height:${s.h*k.z}px"></div>`}}
+  put(e.children[1],v.in.map((p,n)=>p.w&&!(D&&D.t=='piece'&&D.moved&&D.job==p.j)?`<button class="pc" data-a="piece" data-v="${v.i}:${n}" aria-label="${p.j.item||p.j.size}" style="left:${p.x*k.z}px;top:${p.y*k.z}px;width:${p.w*k.z}px;height:${p.h*k.z}px">${itemPic(p.j,p.h*k.z-3)}${p.j.lbl!==undefined?`<span class="lb">${badge(p.j.lbl,18)}</span>`:p.j.stop?`<span class="lb sp">${p.j.stop}</span>`:''}</button>`:'').join('')+pv)});
+ if($('phone')){const p=$('phone');p.className=(g.ring?'ringing':'')+(D&&D.t=='phone'?' up':'');p.lastChild.style.display=g.ring?'':'none';if(g.ring){const f=g.ring.p/g.ring.max,m=p.lastChild.firstChild;m.style.width=f*100+'%';m.style.backgroundColor=`hsl(${Math.round(135*f)} 78% 46%)`}
+  const s=g.sayP;put($('psay'),s&&!g.ring?`<div class="ps">${SHOP[s.s].n}${s.b!=s.s?` and ${SHOP[s.b].n}`:''}: ${s.n} can${s.n>1?'s':''}, please!</div>`:'');
+  const cur=G.scale?G.scale.c:(current()||{}).id,js=pend();
+  $('clip').className=js.filter(j=>!j.item).length>4?'many':'';put($('clip'),`<b>${js.length?'Van orders':'No orders'}</b>`+js.filter(j=>!j.item).slice(0,6).map(j=>`<div class="jr${j.id==cur?' on':''}${j.late?' lt':''}" data-a="job" data-v="${j.id}">${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}${lv.label?`<span data-a="label" data-v="${j.id}">${badge(j.shop,26)}</span>`:''}<img src="${art(j.size.toLowerCase())}" alt="${j.size}" style="height:${j.size=='Gallon'?27:20}px">${chips2(j)}${j.cans[0].sw&&j.cans[0].rec.some(r=>r.hid)?patch(j.cans[0]):''}${j.split?'<u>÷4</u>':''}</div>`).join('')
+   +(js.some(j=>j.item)?`<div class="jr it2">${js.filter(j=>j.item).map(j=>`<span>${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}<img src="${art(j.item.toLowerCase())}" alt="${j.item}"></span>`).join('')}</div>`:''))}
+ if($('mach')){const m=g.mac,dn=m&&m.t<=0,hid=D&&D.t=='ready'&&D.moved&&D.k==m;put($('mach').lastChild,(m&&!hid?`<g class="${dn?'':'jig'}">${smallCan(m.size,50,112,m.size=='Gallon'?52:44,mainCol(m.can),'',dn)}</g>`:'')+`<rect x="14" y="122" width="72" height="19" rx="4" fill="#1c0f2b"/>${m&&!dn?`<rect class="bar" x="16" y="124" width="68" height="15" rx="3" fill="#8a5cb0"/>`:''}<text x="50" y="136.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!m?'1 color':dn?'Ready':g.dark?'No power':'Mixing'}</text>`);const b=$('mach').querySelector('.bar');if(b)b.setAttribute('width',68*(1-m.t/m.tot));$('mach').classList.toggle('pulse',!!dn)}
+ G.shk.forEach((s,i)=>{const b=$('shk').children[i];if(!b)return;let q=b.querySelector('.lb');const j=s&&byId(s.c),h=j&&j.lbl!==undefined?badge(j.lbl,30):j&&j.box?'<b>4 quarts</b>':j&&j.split&&s.t<=0?'<b>Split it</b>':'';if(!q){q=document.createElement('span');q.className='lb';b.append(q)}put(q,h)});
+ $('dim').className=g.dark?'on':'';$('brk').hidden=!g.dark;
+ const s=g.split;$('split').hidden=!s;if(s)put($('split'),`<b>Pour it evenly</b><svg viewBox="0 0 400 200">${s.a.map((a,i)=>{const q=win('Quart',55+i*97,190,118),H=q.wb-q.wt,h=Math.min(1,a*2.6)*H,ly=q.wb-.278*2.6*H;return canImg('Quart',q)+`<rect x="${q.wx}" y="${q.wb-h}" width="${q.ww}" height="${h}" fill="${mainCol(s.k.can)}"/>${glass(q)}<path d="M${q.x-3} ${ly}h${q.w+6}" stroke="#fff" stroke-width="6"/><path d="M${q.x-3} ${ly}h${q.w+6}" stroke="#e8364f" stroke-width="3"/>`+(s.on==i&&s.left>0?`<rect x="${q.x+q.w/2-4}" y="40" width="8" height="${q.wb-h-40}" rx="4" fill="${mainCol(s.k.can)}"/><g transform="translate(${q.x+q.w/2+6} 34) rotate(-118)">${smallCan('Gallon',0,30,58,mainCol(s.k.can))}</g>`:'')}).join('')}</svg><div class="mt"><i style="width:${s.left*100}%;background-color:${mainCol(s.k.can)}"></i></div>`);
+ if(lv.ret){const c=$('cans');if(!c.querySelector('.rt2')){const b=document.createElement('button');b.className='it rt2';b.style.width='84px';b.dataset.a='ret2';c.append(b)}put(c.querySelector('.rt2'),g.ret&&!(D&&D.t=='ret2'&&D.moved)?`<svg viewBox="0 0 84 84">${smallCan('Quart',42,82,80,T[g.ret.k][1],'',1)}</svg><i>Returned</i>`:'<i>Returns</i>');c.querySelector('.rt2').classList.toggle('need',!!g.ret)}
+}
+const EXT2=lv=>{const a=lv.kit?['Clear','Cups','Hardener']:lv.ex||lv.kitx?['Tape','Cups','Hardener']:[];return(a.length?EXT(a):'')+(lv.cam?`<button class="it" data-a="camera" style="width:84px"><img src="${art('r2-camera-'+lvl2('camera'))}" alt="" style="height:104px"><i>Camera</i></button>`:'')};
+function guide2(){const g=G,lv=g.lv;
+ if(g.split)return['Hold and slide across the four cans. Fill each to its line.',''];
+ if(g.dark)return['No power! Flip the breaker on the left.',''];
+ if(g.ring&&!(g.scale&&g.scale.pour))return[`${SHOP[g.ring.call.s].n} is calling. Lift the phone!`,''];
+ const m=[...g.shk,g.mac].filter(k=>k&&k.t<=0).map(k=>[k,byId(k.c)]).filter(x=>x[1]);
+ for(const[k,j]of m){if(!j.job)return[`Slide the can to ${j.w.n}.`,'spot'];if(j.split&&!j.box)return['Slide the gallon to the van to split it.','spot'];if(lv.label&&j.lbl===undefined)return[`Slide the ${j.w.n} label from the board onto its can.`,''];const v=g.vans[j.van];if(v.st=='here'&&!(j.stop==1&&pend(v.i).some(q=>q.stop==2)))return[`Slide the can into ${g.vans.length>1?'van '+(j.van+1):'the van'}.`,'spot']}
+ const s=g.scale;if(s&&s.pour&&(s.can.rec.find(r=>r.k==s.pour)||{}).fz)return['Watch the two halves. Stop when they match.',''];
+ if(s&&!s.lid){const r=s.can.rec.find(r=>short(s,r));if(r&&r.hid)return[s.can.usual?'What was their usual? Lift that color over the can.':'Which color is missing? Look at the patch.','']}
+ const q=g.cust.find(c=>c&&!c.out&&c.scan);if(!s&&q)return[`Slide the camera onto ${q.w.n}’s part.`,''];
+ if(!s&&g.ret)return['Slide the returned can onto the scale to save it.',''];
+ if(!s&&lv.i2==6&&!g.mac&&[...g.cust,...g.jobs].some(c=>waiting(c)&&c.cans[0].rec.length==1))return['Slide a can onto the mixing machine and let it work.',''];
+ if(!s&&!current()){const i=pend().find(j=>j.item&&g.vans[j.van].st=='here');if(i)return[`The van still needs ${i.item.toLowerCase()}. Slide it in.`,'']}
+ return null}
+
+// ---------- hands ----------
+function grab2(a,v){const J=k=>k&&byId(k.c);
+ if(a=='phone')return[{t:'phone'},''];
+ if(a=='breaker'){G.dark=0;play('tick',1,.6);tell('Lights on!',1.5);return 1}
+ if(a=='camera')return[{t:'camera'},`<img src="${art('r2-camera-'+lvl2('camera'))}" alt="">`];
+ if(a=='label'){const j=G.jobs.find(j=>j.id==v);return j?[{t:'label',s:j.shop,row:j.id},`<div style="display:grid;place-items:center;padding-top:30px">${badge(j.shop,62)}</div>`]:1}
+ if(a=='job'){const j=byId(+v);if(j&&waiting(j)){if(G.scale)tell('Finish the can on the scale first.');else G.act=j.id}return 1}
+ if(a=='piece'){const[i,n]=v.split(':'),vn=G.vans[i],p=vn&&vn.in[n];if(!p||vn.st!='here'||!G.lv.pack)return 1;return[{t:'piece',job:p.j,vn},itemPic(p.j,110)]}
+ if(a=='ret2'){if(!G.ret)return 1;return[{t:'ret2'},canPic('Quart',T[G.ret.k][1],1)]}
+ if(a=='spot'){const k=kOf(v);if(!k)return v=='m'?(tell('Slide a can onto the machine. One color only.'),1):0;if(k.t>0)return tell(G.dark?'No power. Flip the breaker.':v=='m'?'Still mixing.':'Still shaking.'),1;const j=J(k);if(!j)return 1;return[{t:'ready',k,job:j.job&&!(j.split&&!j.box)?j:null},j.box?boxPic(j,110):canPic(k.size,mainCol(k.can),1)]}
+ if(a=='extra'){const j=pend().find(j=>j.item==v&&G.vans[j.van].st=='here');return[{t:'extra',job:j},`<img src="${art(v.toLowerCase())}" alt="">`]}
+ if(a=='split')return G.split?[{t:'pour4'},'']:1;
+ if(a=='cargo')return 1;
+ return 0}
+function targets2(){const sl=[...$('line').children].filter((e,i)=>G.cust[i]&&!G.cust[i].out),cg=[...document.querySelectorAll('.cargo')].filter(e=>G.vans[e.dataset.van].st=='here'),mac=$('mach')?[$('mach')]:[];
+ return{empty:[$('scale'),...mac],ready:[...sl,...cg],extra:[...sl,...cg],camera:sl.filter(e=>G.cust[e.dataset.v].scan).length?sl.filter(e=>G.cust[e.dataset.v].scan):sl,label:[...$('shk').children,...mac],piece:cg,ret2:[$('scale')],phone:[],pour4:[]}[D.t]}
+const MISS={camera:'Slide the camera onto their part.',label:'Slide the label onto a finished can.',piece:'',ret2:'Slide it onto the scale.',phone:'',pour4:'',ready:'Slide the can to the customer or the van.',extra:'Slide it to a customer or the van.',empty:'Slide the can onto the scale.'};
+function drop2(d,el){ // true: handled here
+ const vn=el.dataset.van!==undefined?G.vans[el.dataset.van]:null,c=vn?null:G.cust[el.dataset.v];
+ if(d.t=='empty'){if(el==$('mach')){toMachine(d.v);return 1}return 0}
+ if(d.t=='camera'){if(c)scan(c);return 1}
+ if(d.t=='label'){stick(d.s,kOf(el.dataset.v));return 1}
+ if(d.t=='piece'){const p=d.vn.in.find(p=>p.j==d.job);if(p&&vn==d.vn&&vn.st=='here'){const s=spotAt(vn,d.job,d.x,d.y);if(s)Object.assign(p,s)}return 1}
+ if(d.t=='ret2'){useReturn();return 1}
+ if(d.t=='extra'){if(vn){const j=pend(vn.i).find(j=>j.item==d.v);if(j)load(j,vn,d.x,d.y);else tell(`The van didn’t order ${d.v.toLowerCase()}.`)}else act('extra',d.v,c);return 1}
+ if(d.t=='ready'){const k=d.k,j=byId(k.c);if(!j)return 1;
+  if(!vn){if(k.c!=c.id){speak(c,'That’s not mine!');c.p-=3}else{clearK(k);const i=G.shk.push(k)-1;give(c,i);G.shk.length=i;after(c)}return 1}
+  if(!j.job){tell(`That one’s for ${j.w.n}, at the counter.`);return 1}
+  if(j.split&&!j.box){openSplit(k);return 1}
+  if(G.lv.label&&j.lbl===undefined){tell('Put the shop’s label on it first.');return 1}
+  if(load(j,vn,d.x,d.y)){clearK(k);k.can.st='has';payJob(j)}return 1}
+ return 0}
+function after(c){if(!c.can)return;good(c.q)}
+function useReturn(){if(!G.ret)return;if(G.scale)return tell('There’s already a can on the scale.');const k=G.ret.k,ok=c=>waiting(c)&&!c.scan&&c.size=='Quart'&&c.cans[0].rec.some(r=>r.k==k&&!r.hid&&r.t>G.ret.a+.02),a=byId(G.act),c=ok(a)?a:[...G.jobs,...G.cust].filter(ok)[0];
+ if(!c)return tell(`No quart on the list uses ${T[k][0].toLowerCase()} yet. Hang on to it.`,3);
+ G.act=c.id;act('size','Quart');if(G.scale&&G.scale.c==c.id){G.scale.a[k]=G.ret.a;G.scale.seq=[k];G.scale.last=k;G.ret=null;G.money+=15;tell('Saved it! +$15. Now add the rest.',3)}}
+// ---------- menu bits ----------
+const WHO2=[...WHO];
+const open2=()=>S2.in||!!S.stars[29];
+function store2Card(){$('over').innerHTML=`<div class="card"><h2>Body shop supply</h2><p>Phones ring, a delivery van leaves on time, and people still walk in. 30 new levels.</p><p><b>Opens when you beat level 30 of the first store.</b></p><div class="row"><button data-m="shutcard">Back</button><button data-m="in2">Open it now (test)</button></div></div>`;$('over').hidden=false}
+const POS2={shaker:[110,560,[118,132,138],2],scale:[290,565,[110,115,120],3],machine:[470,560,[150,155,160],2],camera:[650,330,[90,95,100],1],gen:[690,570,[130,130,130],3],phone:[905,330,[95,95,95],1],board:[1075,300,[190,200,210],1],table:[1020,572,[250,260,270],3],van:[1370,560,[320,320,320],2],sign:[1300,190,[190,190,190],1]};
+const DECO2=[];
+
+// ---------- closing time, results, menu ----------
+const HELP=lv=>lv.nw||lv.pow||lv.fleet||lv.smudge||lv.ret;
+// while something is in hand: true = handled
+function move2(){if(D.t=='phone'){if(D.y0-D.y>36){D=null;gh.hidden=true;answer()}return 1}
+ if(D.t=='pour4'){gh.hidden=true;if(!G.split){D=null;return 1}const q=box($('split').querySelector('svg')),i=Math.floor((D.x-q.left)/q.width*400/97-.07);G.split.on=i>=0&&i<4&&D.y>q.top-40&&D.y<q.bottom+70?i:-1;return 1}
+ return 0}
+// The truck picture is stretched so its open back fits the grid: where the opening is, as parts of the picture
+const VOP=[.13,.115,.87,.655];
+const vanBox=g=>{const w=g.cols*g.z+10,h=g.rows*g.z+8,W=w/(VOP[2]-VOP[0]),H=h/(VOP[3]-VOP[1]);return`width:${W}px;height:${H}px;left:${-5-VOP[0]*W}px;top:${-5-VOP[1]*H}px`};
+
+function closing2(){const g=G,un=g.lv.n-g.made;g.clk=0;g.max+=un*48*1.5+g.calls.concat(g.ring?[g.ring.call]:[]).reduce((a,c)=>a+c.js.reduce((x,q)=>x+estJob(q)*1.3,0),0);
+ g.late=total2(g)-count2(g);g.scale=null;g.split=null;hold=0;end()}
+const reached2=()=>{if(S2.open)return 30;let i=0;while(i<30&&S2.stars[i])i++;return Math.min(30,i+1)};
+const save2=()=>{try{localStorage.setItem('pc-store-2',JSON.stringify(S2))}catch(e){}save()};
+const cost2=id=>{const r=RB2[id],l=lvl2(id);return r.one?(l?undefined:r.c[0]):r.c[l-1]},open2r=id=>reached2()>=RB2[id].at,canBuy2=id=>open2r(id)&&cost2(id)<=S.bank;
+const TOPS2=[[.82,.6,.34],[.86,.62,.36],[.88,.64,.36]];
+function end2(){const g=G,l=g.lv,i=g.i;g.over=true;letGo(null,true);const earned=Math.max(0,g.money),gl=goal(g),f=g.money/Math.max(1,g.max),top=TOPS2[i/10|0];
+ let n=f>=top[0]?3:f>=top[1]?2:f>=top[2]?1:0;const cap=gl&&!gl.ok&&n==3;if(cap)n=2;const bonus=gl&&gl.ok&&n?60:0,early=n&&!g.late?Math.floor(g.clk/2):0,was=reached2();
+ S.bank+=earned+early+bonus;if(n>(S2.stars[i]||0))S2.stars[i]=n;save2();const now=reached2(),fresh=RI2.filter(r=>r.at>was&&r.at<=now);
+ $('over').innerHTML=`<div class="card"><h2>${g.late&&!n?'Out of time':n?(g.late?'Closing time':l.boss?'Boss beaten!':'Shift done'):'Rough shift'}</h2>${stars(n)}<div class="num">$${g.money}</div>
+ <p>${g.served} served${g.lost?`, ${g.lost} walked out`:''}${g.njobs?`, ${g.jobs.filter(j=>j.in).length} of ${g.njobs} on the van`:''}, ${g.perf} perfect${g.missed?`, ${g.missed} missed call${g.missed>1?'s':''}`:''}</p>
+ ${gl?`<p><span class="nw" style="${gl.ok?'background:#bdf0cf':''}">${gl.ok?'Goal met':'Goal missed'}: ${gl.t}${bonus?` +$${bonus}`:''}</span>${cap?'<br>Meet the goal for the third star.':''}</p>`:''}
+ ${g.late?`<p><b>Time ran out with ${g.late} order${g.late>1?'s':''} left.</b></p>`:early?`<p><span class="nw">Done with ${mmss(g.clk)} to spare: +$${early}</span></p>`:''}${n?'':'<p><b>You need one star to open the next level.</b></p>'}${fresh.length?`<p><span class="nw">New in your rooms: ${fresh.map(r=>r.n.toLowerCase()).join(' and ')}</span></p>`:''}
+ <div class="row"><button data-m="menu">Levels</button><button data-m="rooms">Rooms${RI2.some(r=>canBuy2(r.id))?' (you can upgrade)':''}</button><button data-m="${i}">Play again</button>${i<29&&now>i+1?`<button class="big" data-m="go${i+1}">Next level</button>`:''}</div></div>`;
+ $('over').hidden=false}
+function menu2(){letGo(null,true);G=null;$('game').hidden=true;$('over').hidden=true;$('rooms').hidden=true;$('menu').hidden=false;const r=reached2(),nx=L2.findIndex((_,i)=>!S2.stars[i]),t=S2.stars.reduce((a,b)=>a+(b||0),0);
+ $('menu').innerHTML=`<div class="top"><h1>Body shop supply</h1><span class="tot"><i>★</i> ${t} of 90</span><span class="num">$${S.bank}</span><button data-m="in1">First store</button><button class="big" data-m="rooms">Rooms</button></div>`+
+ CH2.map((c,j)=>`<div class="ch"><b>${c}</b><div class="row10">${L2.slice(j*10,j*10+10).map((l,k)=>{const i=j*10+k,o=i<r;return`<button class="lv${l.boss?' boss':''}${o?'':' shut'}${i==nx?' now':''}" data-m="go${i}" aria-label="Level ${i+1}, ${l.name}${o?'':', locked'}"><span class="num">${i+1}</span>${l.boss?'<em>BOSS</em>':''}${stars(S2.stars[i]||0)}</button>`}).join('')}</div></div>`).join('')}
+function levelCard2(i){const l=L2[i],o=i<reached2();
+ $('over').innerHTML=`<div class="card"><h2>${l.boss?'Boss: ':''}${l.name}</h2>${o?stars(S2.stars[i]||0):''}<p>${l.nw?`<span class="nw">New</span> ${l.nw}.`:l.about}</p>${l.goal?`<p><span class="nw" style="background:#bdf0cf">Goal for the third star</span> ${l.goal.t}</p>`:''}<p><b>${l.n} walk-in${l.n>1?'s':''}${l.calls?`, ${l.calls} phone order${l.calls>1?'s':''}`:''}, ${mmss(TIME2[i])} on the clock</b></p>${o?'':`<p><b>Win a star on level ${reached2()} to keep going.</b></p>`}<div class="row"><button data-m="shutcard">Back</button>${o?`<button data-m="rooms">Rooms</button><button class="big" data-m="${i}">Start level ${i+1}</button>`:S2.open?'':'<button data-m="openall2">Open every level (test)</button>'}</div></div>`;$('over').hidden=false}
+
+// ---------- store 2's rooms ----------
+// The shaker and the scale use the same pictures as in the first store
+const rpic2=(id,l)=>art(RB2[id].one?'r2-'+id:({shaker:'r-shaker',scale:'r-scale'}[id]||'r2-'+id)+'-'+Math.max(1,l));
+function rooms2(){letGo(null,true);if(G){G=null;$('game').hidden=true}$('over').hidden=true;$('menu').hidden=true;$('rooms').hidden=false;
+ $('pan').style.width=RW+'px';$('rbank').textContent='$'+S.bank;$('rtip').textContent='Slide to look around. Tap something to upgrade it.';
+ $('pan').innerHTML=`<img class="bg" src="${art('rooms2')}" alt="">`+DECO2.map(([n,x,y,w,z])=>`<img class="dc" src="${art('d-'+n)}" alt="" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}">`).join('')+RI2.map(r=>{const l=lvl2(r.id),c=cost2(r.id),u=open2r(r.id),[x,y,ws,z]=POS2[r.id],w=ws[Math.max(0,l-1)];
+ return`<button class="ri${r.one&&!l?' no':''}" data-r="${r.id}" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z||1}" aria-label="${r.n}"><img src="${rpic2(r.id,l)}" alt=""><span class="rt${canBuy2(r.id)?' can':''}">${!u?`Level ${r.at}`:c?'$'+c:r.one?'Owned':'<i>★</i> Best'}</span></button>`}).join('');slide(panX)}
+function thing2(id){const r=RB2[id],l=lvl2(id),c=cost2(id),u=open2r(id),no=c>S.bank,ch=r.p&&l>=2;
+ const two=ch&&u?`<div class="two">${['a','b'].map((k,n)=>`<button class="${l>2&&pk(id)==k?'on':''}" data-m="${l>2?'swap2':'buy2'}" data-k="${id}" data-p="${k}" ${l<3&&no?'aria-disabled="true" style="opacity:.55"':''}>${r.p[n]}${l>2?`<b>${pk(id)==k?'In use':'Switch to this, free'}</b>`:''}</button>`).join('')}</div>`:'';
+ const now=r.one?r.fx()+'.':l>2?'<b>The best there is.</b> Pick how it works:':`<b>Now:</b> ${r.fx(l)}.`+(ch?(u?`<br><b>Next, $${c}.</b> ${no?'You need more money for this one:':'Pick one, and switch any time:'}`:''):`<br><b>Next:</b> ${r.fx(l+1)}.`);
+ $('over').innerHTML=`<div class="card"><h2>${r.n}</h2><div class="rp${ch?' sm':''}"><img src="${rpic2(id,u&&c&&!r.one?l+1:l)}" alt=""></div>${r.one?'':`<div class="pips">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>`}<p>${now}</p>${two}${u?'':`<p><b>Opens when you reach level ${r.at}.</b></p>`}<div class="row"><button data-m="shutcard">Close</button>${u&&c&&!ch?`<button class="big" data-m="buy2" data-k="${id}" ${no?'aria-disabled="true" style="opacity:.5"':''}>${no?`You need $${c}`:`${r.one?'Buy':'Upgrade'} for $${c}`}</button>`:''}</div></div>`;$('over').hidden=false}
+function buy2(id,p){if(!canBuy2(id))return;S.bank-=cost2(id);S2.items[id]=lvl2(id)+1;if(p)S2.pick[id]=p;save2();thunk(2,true);rooms2();const e=$('pan').querySelector(`[data-r="${id}"]`);e.classList.add('pop');$('rtip').textContent=`${RB2[id].n}: ${RB2[id].fx(lvl2(id))}.`}
+function click2(v,m){
+ if(v=='store2'){if(open2()){S2.in=true;save2();menu2()}else store2Card();return 1}
+ if(v=='in2'){S2.in=true;save2();menu2();return 1}
+ if(v=='in1'){S2.in=false;save2();menu();return 1}
+ if(v=='openall2'){S2.open=true;save2();menu2();return 1}
+ if(v=='buy2'){buy2(m.dataset.k,m.dataset.p);return 1}
+ if(v=='swap2'){S2.pick[m.dataset.k]=m.dataset.p;save2();thing2(m.dataset.k);return 1}
+ return 0}
+[...['van','phone','machine','camera'].flatMap(n=>[1,2,3].map(l=>`r2-${n}-${l}`)),'clear'].forEach(n=>{const i=new Image();i.src=art(n);keep.push(i)});
+
+function loop(t){if(G&&!G.over){const dt=Math.min(.05,Math.max(0,(t-last)/1000));step(dt);if(G){draw();drawFx(dt)}}hums();last=t;requestAnimationFrame(loop)}
+menu();requestAnimationFrame(loop);
+window.counter={S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
+}
+</script><script>window.APP_VERSION={"version": "0.13.0", "build": 1, "date": "2026-12-30"}</script>
+<script src="app/app.js"></script>
+</body></html>

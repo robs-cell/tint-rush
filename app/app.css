@@ -1,0 +1,5 @@
+#appver{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:4px 16px;font-size:16px;line-height:1.15;background:#fffc;white-space:nowrap}
+#appver b{font:400 21px/1.1 "Lilita One",Nunito,sans-serif;color:var(--pop)}
+#appver.new{background:var(--teal);color:#fff;animation:appnew .8s ease-in-out infinite alternate}#appver.new b{color:#fff}
+@keyframes appnew{to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#appver.new{animation:none}}
