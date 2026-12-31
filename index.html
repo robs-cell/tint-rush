@@ -188,6 +188,63 @@ img{-webkit-user-drag:none}
 #hang img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 4px #1c0f2b88)}#hang.up span:nth-of-type(2){visibility:hidden}
 #hang b{position:absolute;right:-7px;bottom:0;background:var(--wall);border:2.5px solid var(--ink);border-radius:10px;padding:0 7px;font-size:19px;line-height:24px;pointer-events:none}
 .s2 .slot:nth-child(1) .bod{left:37%}.s2 .slot:nth-child(1) .t{left:54%}.s2 .slot:nth-child(1) .say{left:40%;top:138px;max-width:165px}.s2 .slot:nth-child(1) .say::before{display:none}
+/* ---------- store 2 from higher up: a deep counter with the tools on top and the goods on the shelf below ---------- */
+.tv #counter{height:385px;width:100%}
+.tv #line{height:190px}
+.tv .bod{height:262px;top:0}.tv .t{top:4px}
+.tv .tk{padding:5px 8px 24px}
+.tv .held{top:78px;width:96px;margin-left:-48px}.tv .held.back{top:96px}
+.tv .bay{top:22px}.tv .truck{top:74px}
+.tv #scale{top:166px;height:222px}
+.tv #mal{top:246px;width:58px;height:142px;margin-left:-26px}.tv #mal img{height:142px}
+.s2.tv #shk{top:auto;bottom:210px;height:160px;gap:8px}.s2.tv .spot{width:88px;height:160px}.s2.tv .spot .lb{bottom:36px}
+.s2.tv.solo #shk{height:192px}.s2.tv.solo .spot{width:106px;height:192px}
+.tv #phone{top:278px;left:2.4%;width:106px;height:110px}.tv #psay{top:226px}.tv .ps{font-size:16px;max-width:none;white-space:nowrap;padding:6px 11px}
+.tv #clip{bottom:216px;right:calc(2.5% + 196px)}
+.tv #mach{top:192px;height:197px;right:calc(2.5% + 366px)}
+.tv #broke{top:276px}.tv #brk{top:226px;left:24%}
+.tv #phone img,.tv #mach>img,.tv #mal img{filter:drop-shadow(0 7px 5px #0d071688)}
+.tv #hang{left:calc(2.4% + 118px);top:196px;width:82px;height:192px}
+.tv #hang .tree{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 4px #0d071688)}
+.tv #hang span,.tv #hang span:nth-of-type(2){left:0;width:34px;margin-left:-17px;transform-origin:50% 0}
+.tv #hang span:nth-of-type(2n){animation-delay:-.7s}.tv #hang span:nth-of-type(3n){animation-delay:-1.2s}
+.tv #hang.up span:nth-of-type(2){visibility:visible}.tv #hang.up span:nth-of-type(6){visibility:hidden}
+.tv #hang b{left:50%;right:auto;bottom:4px;transform:translateX(-50%)}
+#want{position:absolute;left:calc(37.5% - 164px);top:196px;width:92px;height:92px;pointer-events:none!important;filter:drop-shadow(0 5px 4px #0d071688)}
+#want:empty{display:none}
+
+.s2.tv .slot .say,.s2.tv .slot.out .say{top:auto;bottom:44px;font-size:18px;padding:5px 12px;max-width:260px}.s2.tv .slot:nth-child(1) .say{max-width:260px;left:42%}
+#want{top:214px}
+.tv .bod img[src*="ellie-"]{margin-top:-36px}
+/* solid, turned tools with shadows that fall to the right */
+.tv .sh,.tv #hang .sh{position:absolute;left:-25%;top:0;width:200%!important;height:125%!important;max-width:none;pointer-events:none;filter:none!important;animation:none!important;object-fit:fill!important}
+.tv #phone img,.tv #mach>img,.tv #mal img,.tv #hang .tree{filter:none}
+.tv #phone{width:122px;height:128px;top:258px;left:1.4%}.tv #phone img{object-fit:fill}
+.tv #hang{left:calc(1.4% + 132px);top:180px;width:90px;height:206px}
+.tv #hang span,.tv #hang span:nth-of-type(2){width:35px;margin-left:-17.5px}
+.tv #mal{top:238px;left:calc(37.5% + 94px);margin:0;width:76px;height:146px}.tv #mal img{position:relative;height:146px;width:76px}.tv #mal .sh{position:absolute;margin:0}
+.tv #mach{width:106px;height:190px;top:196px;right:calc(2% + 388px)}
+.s2.tv #shk{right:2%;gap:0;height:180px;bottom:211px}.s2.tv .spot{width:101px;height:180px}
+.s2.tv.solo #shk{height:194px;right:2.4%}.s2.tv.solo .spot{width:109px;height:194px}
+.s2.tv .spot .lb{left:64%;bottom:42px}
+.tv #clip{right:calc(2% + 206px);bottom:213px;width:176px;min-height:158px;background:none;border:0;border-radius:0;box-shadow:none;padding:33px 22px 20px 25px}
+.tv #clip::before{inset:0;left:0;top:0;width:auto;height:auto;margin:0;border:0;border-radius:0;background:url(art/tv2-clip.webp) 0 0/100% 100%;z-index:-1}
+.tv #clip .sh{z-index:-2}
+.tv #clip>b{font-size:14px}.tv #clip.many .jr{height:22px}
+.tv #broke{right:calc(2% + 104px)}
+#want{left:calc(37.5% - 178px)}
+.tv #phone img:not(.sh),.tv #hang .tree{position:relative}.tv #mach>img:not(.sh){z-index:0}
+.tv #clip{padding-top:40px}.tv .jr{height:27px}.tv #clip.many .jr{height:22px}
+.tv #scale{overflow:visible}.tv #scale image[href*="-sh"],.tv .spot image[href*="-sh"]{pointer-events:none}
+.tv #mach{width:100px;height:194px;top:192px;right:calc(2% + 390px)}
+.s2.tv #shk{height:194px}.s2.tv .spot{width:100px;height:194px}
+.s2.tv.solo #shk{height:204px}.s2.tv.solo .spot{width:105px;height:204px}
+.s2.tv .spot .lb{left:50%;bottom:50px}
+.tv #clip{padding-left:26px;padding-right:20px}
+.tv .jr{gap:3px}.tv .jr strong{font-size:14.5px;font-weight:900;color:#2c1a3d;width:45px;flex:none;letter-spacing:-.2px}.tv #clip.many .jr strong{font-size:14px}
+.tv .jr .chip{flex:none}
+.tv .jr:has([data-a=label]){gap:2px;padding:0 1px}.tv .jr:has([data-a=label]) strong{font-size:13px!important;width:40px}.tv .jr:has([data-a=label]) .chip{width:20px;height:20px;font-size:13px}.tv .jr:has([data-a=label]) em{width:16px;font-size:12px;height:18px;line-height:18px}.tv .jr [data-a=label]{display:block;width:20px;flex:none}.tv #clip .jr [data-a=label] svg{width:20px;height:20px}
+.tv .jr:has(>:nth-child(4)) .chip{width:21px;height:21px;font-size:14px}.tv .jr:has(>:nth-child(4)) .chip.pat{width:25px}.tv .jr:has(>:nth-child(4)) strong{font-size:13.5px;width:42px}.tv .jr:has(>:nth-child(4)){gap:2px}
 /* ---------- home, shop map, levels, customers: one look in Tint Rush purple ---------- */
 :root{--p1:#3a1466;--p2:#5b23a0;--p3:#8a45e0;--mag:#e5158f;--tealx:#12b39b}
 #menu{position:relative;padding:0;gap:0;background:#1c0f2b;color:#fff;overflow:hidden}
@@ -403,21 +460,33 @@ const EYE=[{ton:[1,4,5],goal:{1:1,4:1,5:3},what:'a fender'},{ton:[1,2,3,5],goal:
 const WHO=['Dale','Marge','Tony','Keisha','Walt','Jo','Hank','Andre','Rosa','Mei','Ellie'].map(n=>({n}));
 // mood: 0 thrilled, 1 happy, 2 waiting, 3 annoyed, 4 fed up
 const MOOD=['thrilled','happy','waiting','annoyed','fed up'];
-const art=n=>`art/${n}.webp`,person=(w,m)=>art(w.n.toLowerCase()+'-'+m);
+// Store 2 is seen from higher up (class tv): it has its own pictures of the same things
+const TVA=new Set('pint quart gallon lid scale mallet shaker tape cups hardener clear freshener b1 b2 b3 b4 b5 b6 machine-1 machine-2 machine-3 phone-1 phone-2 phone-3'.split(' '));
+const TV2=new Set('scale shaker machine-1 machine-2 machine-3 phone-1 phone-2 phone-3'.split(' ')),shOf=k=>`<img class="sh" src="art/${k=='clip'?'tv2':'tv3'}-${k}-sh.webp" alt="">`;
+const TV=()=>{const g=document.getElementById('game');return!!g&&!g.hidden&&g.classList.contains('tv')};
+const art=n=>{const k=n.replace('r2-','');return TVA.has(k)&&TV()?`art/${TV2.has(k)?k=='scale'?'tv2':'tv3':'tv'}-${k}.webp`:`art/${n}.webp`},person=(w,m)=>art(w.n.toLowerCase()+'-'+m);
 // Load every picture up front, so a face never blinks out when a mood changes.
 const ITEM={7:'flake',8:'pearl'},bottle=k=>art(ITEM[k]||'b'+k);
-const keep=[...WHO.flatMap(w=>MOOD.map((_,m)=>person(w,m))),...[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(bottle),...['pint','quart','gallon','scale','shaker','tape','cups','hardener','card','lid','mallet','mirror','fender','door'].map(art)].map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
+const keep=[...WHO.flatMap(w=>MOOD.map((_,m)=>person(w,m))),...[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(bottle),...['pint','quart','gallon','scale','shaker','tape','cups','hardener','card','lid','mallet','mirror','fender','door'].map(art),...[...TVA,'counter'].filter(n=>!TV2.has(n)).map(n=>`art/tv-${n}.webp`),...['scale','tree','mallet','clip'].flatMap(n=>[`art/tv2-${n}.webp`,`art/tv2-${n}-sh.webp`]),...[...TV2].filter(n=>n!='scale').flatMap(n=>[`art/tv3-${n}.webp`,`art/tv3-${n}-sh.webp`])].map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
 // A can: picture, then where its glass window is (parts of its width and height)
 // Sizes, smallest first. PAYS: what a can of plain paint is worth. hz: how tall to draw a can, given the quart's and the gallon's height
 const SIZES=['Pint','Quart','Gallon'],PAYS={Pint:18,Quart:30,Gallon:80},GRAMS={Pint:400,Quart:800,Gallon:3200},hz=(z,q,g)=>z=='Gallon'?g:z=='Pint'?Math.round(q*.78):q;
 const CAN={Pint:{im:'pint',ar:227/330,w:[.126,.877],h:[.212,.882]},Quart:{im:'quart',ar:281/360,w:[.137,.878],h:[.205,.884]},Gallon:{im:'gallon',ar:394/420,w:[.113,.894],h:[.178,.884]}};
-const win=(size,cx,by,h)=>{const c=CAN[size],w=h*c.ar,x=cx-w/2,y=by-h;return{x,y,w,h,wx:x+w*c.w[0],ww:w*(c.w[1]-c.w[0]),wt:y+h*c.h[0],wb:y+h*c.h[1]}};
+// From above: window, open mouth (cy, rx, ry), and how much a level surface curves down at the front
+const CANT={Pint:{im:'pint',ar:195/330,w:[.17,.848],h:[.405,.882],m:[.175,.385,.117]},Quart:{im:'quart',ar:275/420,w:[.166,.853],h:[.405,.89],m:[.18,.39,.117]},Gallon:{im:'gallon',ar:403/520,w:[.137,.872],h:[.405,.88],m:[.178,.417,.124]}};
+const sagP=(q,y0,y1)=>{const a=q.h*.045,m=q.wx+q.ww/2,e=q.wx+q.ww;return`M${q.wx} ${y0-a}Q${m} ${y0+a} ${e} ${y0-a}V${y1-a}Q${m} ${y1+a} ${q.wx} ${y1-a}z`}; // a layer of paint seen through the window
+const sagL=(q,y,x=0)=>{const a=q.h*.045,m=q.wx+q.ww/2;return`M${q.wx-x} ${y-a}Q${m} ${y+a} ${q.wx+q.ww+x} ${y-a}`};
+// Paint seen through the open top: it rises and gets a little wider as the can fills
+const mouthP=(q,f,in_,id)=>{const m=q.m,x=q.x+q.w/2,cy=q.y+q.h*m[0],rx=q.w*m[1],ry=q.h*m[2],d=ry*1.7*(1-Math.min(1,f)),k=.9+.1*Math.min(1,f);
+ return`<clipPath id="${id}"><ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${x} ${cy+d}) scale(${rx*k/50} ${ry*k/50})">${in_}</g><path d="M${x-rx} ${cy}a${rx} ${ry} 0 0 1 ${2*rx} 0" fill="none" stroke="#160a24" stroke-width="${ry*.5}" opacity=".28"/></g>`};
+let MID=0;
+const win=(size,cx,by,h)=>{const c=(TV()?CANT:CAN)[size],w=h*c.ar,x=cx-w/2,y=by-h;return{x,y,w,h,wx:x+w*c.w[0],ww:w*(c.w[1]-c.w[0]),wt:y+h*c.h[0],wb:y+h*c.h[1],m:c.m}};
 const canImg=(size,q)=>`<image href="${art(CAN[size].im)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`;
 // Light on the glass, drawn over the paint
-const glass=q=>`<rect x="${q.wx+q.ww*.09}" y="${q.wt+2}" width="${q.ww*.09}" height="${q.wb-q.wt-6}" rx="2" fill="#fff" opacity=".3"/><rect x="${q.wx+q.ww*.22}" y="${q.wt+2}" width="${q.ww*.035}" height="${q.wb-q.wt-6}" fill="#fff" opacity=".22"/><rect x="${q.wx+q.ww*.86}" y="${q.wt+2}" width="${q.ww*.14}" height="${q.wb-q.wt-5}" fill="#160a24" opacity=".16"/>`;
+const glass=q=>q.m?`<path d="${sagP({...q,wx:q.wx+q.ww*.1,ww:q.ww*.1},q.wt+2,q.wb-3)}" fill="#fff" opacity=".32"/><path d="${sagP({...q,wx:q.wx+q.ww*.74,ww:q.ww*.06},q.wt+3,q.wb-3)}" fill="#fff" opacity=".2"/><path d="${sagP({...q,wx:q.wx+q.ww*.88,ww:q.ww*.12},q.wt,q.wb-1)}" fill="#160a24" opacity=".18"/>`:`<rect x="${q.wx+q.ww*.09}" y="${q.wt+2}" width="${q.ww*.09}" height="${q.wb-q.wt-6}" rx="2" fill="#fff" opacity=".3"/><rect x="${q.wx+q.ww*.22}" y="${q.wt+2}" width="${q.ww*.035}" height="${q.wb-q.wt-6}" fill="#fff" opacity=".22"/><rect x="${q.wx+q.ww*.86}" y="${q.wt+2}" width="${q.ww*.14}" height="${q.wb-q.wt-5}" fill="#160a24" opacity=".16"/>`;
 // lid: how far up it sits and how much it leans; it settles as it gets hammered
-const lidOn=(q,up=0,lean=0)=>{const w=q.w*1.03,h=q.h*.17,x=q.x+q.w/2,y=q.y+q.h*.075-up;return`<image href="${art('lid')}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" transform="rotate(${lean} ${x} ${y})"/>`};
-const smallCan=(size,cx,by,h,col,extra='',lid=0)=>{const q=win(size,cx,by,h),t=q.wt+(q.wb-q.wt)*.14;return canImg(size,q)+(col?`<rect x="${q.wx}" y="${t}" width="${q.ww}" height="${q.wb-t}" rx="${h*.04}" fill="${col}"/>${extra}${glass(q)}`:'')+(lid?lidOn(q):'')};
+const lidOn=(q,up=0,lean=0)=>{if(q.m){const w=q.w*1.02,h=q.h*.345,x=q.x+q.w/2,y=q.y+q.h*.165-up;return`<image href="${art('lid')}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" transform="rotate(${lean} ${x} ${y})"/>`}const w=q.w*1.03,h=q.h*.17,x=q.x+q.w/2,y=q.y+q.h*.075-up;return`<image href="${art('lid')}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" transform="rotate(${lean} ${x} ${y})"/>`};
+const smallCan=(size,cx,by,h,col,extra='',lid=0)=>{const q=win(size,cx,by,h),t=q.wt+(q.wb-q.wt)*.14;if(q.m)return canImg(size,q)+(col?`<path d="${sagP(q,t,q.wb)}" fill="${col}"/>${extra}${glass(q)}${lid?'':mouthP(q,.85,`<circle r="50" fill="${col}"/>`,'sm'+(MID=(MID+1)%4096))}`:'')+(lid?lidOn(q):'');return canImg(size,q)+(col?`<rect x="${q.wx}" y="${t}" width="${q.ww}" height="${q.wb-t}" rx="${h*.04}" fill="${col}"/>${extra}${glass(q)}`:'')+(lid?lidOn(q):'')};
 
 // ---------- color by eye ----------
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
@@ -474,17 +543,17 @@ function start(i){if(ZS.at)return startZ(i);if(S2.in)return start2(i);$('game').
 const HITS=3; // how much hitting a lid needs: a tap is 1, a good hit 2, a full swing 3
 // Where the lid is on the stage right now, if there is one to hit
 function lidAt(){const s=G.scale,c=s&&byId(s.c);if(!c||!enough(s)||s.pour||s.fix>0||s.lid>=HITS)return null;const q=box($('scale')),u=q.width/200,b=canBox(c.size);
- return{x:q.left+q.width/2,y:q.top+(b.y+b.h*.05-LIFT[s.lid])*u,w:b.w*u/2}}
+ return{x:q.left+q.width/2,y:q.top+(b.y+b.h*(b.m?.1:.05)-LIFT[s.lid])*u,w:b.w*u/2}}
 const LIFT=[14,9,4,0],LEAN=[-6,7,-4,0];
 // Paint that jumps out from under the lid, sparks, and a ring where the mallet lands
 let FX=[];
-function splash(pw,c,s){const q=box($('scale')),u=q.width/200,b=canBox(c.size),x=q.left+q.width/2,y=q.top+(b.y+b.h*.09)*u,w=b.w*u/2,cs=s.can.rec.filter(r=>kind(r.k)!='scoop'&&kind(r.k)!='drip').map(r=>T[r.k][1]);if(!cs.length)cs.push('#e4eef5');
+function splash(pw,c,s){const q=box($('scale')),u=q.width/200,b=canBox(c.size),x=q.left+q.width/2,y=q.top+(b.y+b.h*(b.m?.165:.09))*u,w=b.w*u/2,cs=s.can.rec.filter(r=>kind(r.k)!='scoop'&&kind(r.k)!='drip').map(r=>T[r.k][1]);if(!cs.length)cs.push('#e4eef5');
  FX.push({ring:1,x,y,w,t:0,d:.32,pw});
- for(let i=0;i<[0,6,16,30][pw];i++){const sd=i%2?1:-1,sp=(120+Math.random()*190)*(.55+pw*.28);FX.push({x:x+sd*w*(.75+Math.random()*.3),y,vx:sd*sp*(.35+Math.random()*.8),vy:-sp*(.5+Math.random()*.9),r:2.5+Math.random()*(1.5+pw*1.6),c:pick(cs),t:0,d:2.2,fl:362+Math.random()*34})}
+ for(let i=0;i<[0,6,16,30][pw];i++){const sd=i%2?1:-1,sp=(120+Math.random()*190)*(.55+pw*.28);FX.push({x:x+sd*w*(.75+Math.random()*.3),y,vx:sd*sp*(.35+Math.random()*.8),vy:-sp*(.5+Math.random()*.9),r:2.5+Math.random()*(1.5+pw*1.6),c:pick(cs),t:0,d:2.2,fl:(TV()?300:362)+Math.random()*(TV()?80:34)})}
  for(let i=0;i<[0,4,8,14][pw];i++){const a=-Math.PI*(.08+.84*i/([0,4,8,14][pw]-1||1));FX.push({ray:1,x:x+Math.cos(a)*w*.7,y:y-6,a,l:16+pw*16+Math.random()*12,t:0,d:.2+.05*pw})}}
 function drawFx(dt){if(!FX.length)return put($('fx'),'');let o='';FX=FX.filter(p=>(p.t+=dt)<p.d);
  for(const p of FX){const k=p.t/p.d;
-  if(p.ring)o+=`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.w*(1+k*(.5+p.pw*.45))}" ry="${p.w*.2*(1+k*(.5+p.pw*.6))}" fill="none" stroke="#fff" stroke-width="${(1-k)*(4+p.pw*3)}" opacity="${1-k}"/>`;
+  if(p.ring)o+=`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.w*(1+k*(.5+p.pw*.45))}" ry="${p.w*(TV()?.48:.2)*(1+k*(.5+p.pw*.6))}" fill="none" stroke="#fff" stroke-width="${(1-k)*(4+p.pw*3)}" opacity="${1-k}"/>`;
   else if(p.ray)o+=`<path d="M${p.x+Math.cos(p.a)*p.l*k*2} ${p.y+Math.sin(p.a)*p.l*k*2}l${Math.cos(p.a)*p.l*(1-k)} ${Math.sin(p.a)*p.l*(1-k)}" stroke="#ffe27a" stroke-width="${7*(1-k)+1}" stroke-linecap="round"/>`;
   else{if(!p.down){p.vy+=1100*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>p.fl&&p.vy>0){p.y=p.fl;p.down=1}}
    o+=p.down?`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*2.1}" ry="${p.r*.8}" fill="${p.c}" opacity="${Math.min(1,3*(1-k))}"/>`:`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.c}"/>`}}
@@ -676,11 +745,12 @@ function ticket(c){if(G.s2)return ticket2(c);
 }
 function scaleBack(){ // the parts that hold still: scale and empty can
  const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c),q=c&&canBox(c.size);
+ if(TV())return `<image href="art/tv2-scale-sh.webp" x="-14" y="58" width="312" height="177.5" preserveAspectRatio="none"/><image href="${art('scale')}" x="25" y="58" width="156" height="142" preserveAspectRatio="none"/>`+(c?`<g fill="#0d0716"><ellipse cx="${103+q.w*.2}" cy="${133-q.w*.17}" rx="${q.w*.56}" ry="${q.w*.24}" opacity=".22"/><ellipse cx="${103+q.w*.09}" cy="${133-q.w*.2}" rx="${q.w*.54}" ry="${q.w*.25}" opacity=".3"/><ellipse cx="103" cy="${134-q.w*.23}" rx="${q.w*.53}" ry="${q.w*.26}" opacity=".45"/></g>`+canImg(c.size,q):'<ellipse cx="102" cy="100" rx="50" ry="27" fill="#1c0f2b" fill-opacity=".45" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><text x="102" y="97" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Can</text><text x="102" y="112" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">goes here</text>');
  return `<image href="${art('scale')}" x="15" y="122" width="170" height="78"/>`+(c?`<ellipse cx="100" cy="141" rx="${q.w/2+3}" ry="5" fill="#160a24" opacity=".35"/>`+canImg(c.size,q):'<path d="M56 140V46h88v94" fill="#1c0f2b" fill-opacity=".5" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><text x="100" y="90" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Can</text><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">goes here</text>')}
 function lidSvg(){const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c);if(!c||!s.lid&&!(D&&D.t=='mallet'&&D.near&&enough(s)&&!s.pour))return'';
  return lidOn(canBox(c.size),LIFT[s.lid],LEAN[s.lid]*(s.side<0?-1:1))}
 // Looking straight down into the can. Colors you added show as streaks that turn while you pour.
-function mirror(){
+function mirror(){if(TV()){const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c),w=$('want');if(w)put(w,c&&s.can.sw&&!s.can.rec.every(r=>r.hid)?swatch(s,60,60):'');return}
  const cx=80,cy=73,R=59,inn=50;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2a2433"/>`,f='',cols=[],s=null,spin=0;
  if(G.lv.mode=='eye'){const c=G.cust[1];if(c&&!c.out){cols=c.eye.ton.filter(k=>c.parts[k]).map(k=>[T[k][1],c.parts[k]]);s={eye:1}}}
  else{s=D&&D.t=='mix'&&D.moved?null:G.scale;const c=s&&byId(s.c);if(!c)s=null;else{const cd=s.can.rec.find(r=>kind(r.k)=='candy'),ca=cd?amt(s,cd.k):0;
@@ -699,55 +769,61 @@ function mirror(){
    f+=`<circle cx="${cx}" cy="${cy}" r="${z+22*w}" fill="none" stroke="#fff" stroke-width="2.5" opacity="${.8*(1-w)}"/><circle cx="${cx}" cy="${cy}" r="${z}" fill="${cl}" stroke="#fff" stroke-width="1.5"/>`}
   if(lid)f=`<circle cx="${cx}" cy="${cy}" r="${inn+5}" fill="#b9bdc7" stroke="#6d7280" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${inn-5}" fill="none" stroke="#7d8390" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${inn-10}" fill="#d3d6dd"/><path d="M${cx-28} ${cy-12}a30 30 0 0 1 20-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`+[[-46,-10],[42,-20],[8,46]].slice(0,s.lid).map(([x,y])=>`<circle cx="${cx+x}" cy="${cy+y}" r="6" fill="#6d7280"/>`).join('')}
  put($('mfx'),f)}
-const canBox=size=>win(size,100,144,size=='Pint'?98:size=='Gallon'?126:116);
+// Straight into the open can: the paint turns while you pour. It does the old bench mirror's job.
+function mouth(s,cd,ca){const cols=[];if(s.can.clear)cols.push(['#e4eef5',s.can.clear]);for(const k of s.seq)if(kind(k)=='pour'&&amt(s,k)>0)cols.push([ca?candyCol(k,cd,ca):T[k][1],amt(s,k)]);
+ if(!cols.length)return'';G.sp=(G.sp||0)+(s.pour?4+8*(s.tilt||0):.25);let sw=`<circle r="50" fill="${cols.at(-1)[0]}"/>`;
+ cols.slice(0,-1).forEach(([c],i)=>{for(let j=0;j<2;j++)sw+=`<path d="M0 0c5 -25 31 -31 40 -6c-6 -15 -25 -14 -40 6z" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round" transform="rotate(${j*180+i*62})"/>`});
+ return mouthP(canBox(byId(s.c).size),cols.reduce((n,c)=>n+c[1],0),`<g transform="rotate(${G.sp%360})">${sw}</g><path d="M-34 -22a40 40 0 0 1 24 -17" fill="none" stroke="#fff" stroke-width="6" opacity=".5" stroke-linecap="round"/>`,'mo')}
+const canBox=size=>TV()?win(size,102,135,size=='Pint'?98:size=='Gallon'?132:117):win(size,100,144,size=='Pint'?98:size=='Gallon'?126:116);
 function scalePour(){ // the bottle being tipped
  const s=G.scale,b=$('sbt');if(!s||!s.pour||!byId(s.c)){b.style.display='none';return}
- const u=bottle(s.pour),ti=G.lv.mode=='tap'?.6:s.tilt,W=ITEM[s.pour]?.545:.425;if(b._u!=u){b._u=u;b.setAttribute('href',u);b.setAttribute('width',86*W);b.setAttribute('height',86);b.setAttribute('x',-43*W);b.setAttribute('y',0)}
- b.setAttribute('transform',`translate(100 12) rotate(${(95+50*ti-180)*(kind(s.pour)=='candy'?-1:1)})`);b.style.display=''}
+ const u=bottle(s.pour),ti=G.lv.mode=='tap'?.6:s.tilt,W=TV()?.457:ITEM[s.pour]?.545:.425;if(b._u!=u){b._u=u;b.setAttribute('href',u);b.setAttribute('width',86*W);b.setAttribute('height',86);b.setAttribute('x',-43*W);b.setAttribute('y',0)}
+ b.setAttribute('transform',`translate(${TV()?102:100} ${TV()?canBox(byId(s.c).size).y-14:12}) rotate(${(95+50*ti-180)*(kind(s.pour)=='candy'?-1:1)})`);b.style.display=''}
 function scaleSvg(){
  const s=D&&D.t=='mix'&&D.moved?null:G.scale,c=s&&byId(s.c);if(!c)return led('');
  const q=canBox(c.size),x=q.wx,w=q.ww,H=q.wb-q.wt,lb=GRAMS[c.size];let b=q.wb,line='',o='';
  const rec=s.can.rec,cd=rec.find(r=>kind(r.k)=='candy'),ca=cd?amt(s,cd.k):0,nowK=s.pour||s.last;
- o+=`<clipPath id="cw"><rect x="${x}" y="${q.wt}" width="${w}" height="${H}" rx="5"/></clipPath><g clip-path="url(#cw)">`;let top=null;
- const fill=(hh,col)=>{if(hh<=0)return;o+=`<rect x="${x}" y="${b-hh}" width="${w}" height="${hh+.6}" fill="${col}"/>`;top=b-hh};
+ o+=`<clipPath id="cw">${q.m?`<path d="${sagP(q,q.wt,q.wb)}"/>`:`<rect x="${x}" y="${q.wt}" width="${w}" height="${H}" rx="5"/>`}</clipPath><g clip-path="url(#cw)">`;let top=null;
+ const fill=(hh,col)=>{if(hh<=0)return;o+=q.m?`<path d="${sagP(q,b-hh,b+.6)}" fill="${col}"/>`:`<rect x="${x}" y="${b-hh}" width="${w}" height="${hh+.6}" fill="${col}"/>`;top=b-hh};
  if(s.can.clear){const hh=s.can.clear*H;fill(hh,'#e4eef5');o+=`<path d="M${x} ${b-hh}h${w}" stroke="#8fa6b8" stroke-width="2"/><text x="${x+w/2}" y="${b-hh/2+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#2c1a3d">Clear</text>`;b-=hh}
  for(const k of s.seq){if(kind(k)!='pour')continue;const r=rec.find(r=>r.k==k),hh=amt(s,k)*H;
   fill(hh,ca?candyCol(k,cd,ca):T[k][1]);
-  if(k==1&&hh>1)o+=`<path d="M${x} ${b-hh}h${w}" stroke="#8d8799" stroke-width="1.5"/>`;
+  if(k==1&&hh>1)o+=`<path fill="none" d="${q.m?sagL(q,b-hh):`M${x} ${b-hh}h${w}`}" stroke="#8d8799" stroke-width="1.5"/>`;
   if(k==nowK)line=[b-r.t*H,r];b-=hh}
- if(top!=null)o+=`<rect x="${x}" y="${top}" width="${w}" height="2.4" fill="#fff" opacity=".45"/>`;
+ if(top!=null)o+=q.m?`<path d="${sagL(q,top+1)}" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<rect x="${x}" y="${top}" width="${w}" height="2.4" fill="#fff" opacity=".45"/>`;
  for(const r of rec)if(counted(r.k))o+=sparkle(amt(s,r.k),r.k,x+7,b+4,w-14,q.wb-6-b,1);
- o+=glass(q)+'</g>';
+ o+=glass(q)+'</g>';if(q.m)o+=mouth(s,cd,ca);
  const nx=rec.find(r=>short(s,r)),cr=rec.find(r=>counted(r.k));
  if(G.lv.mode=='hold'){
   if(!s.pour&&nx&&kind(nx.k)=='pour'&&!(line&&short(s,line[1])))line=[b-nx.t*H,nx];
   if(line&&!s.pour&&!short(s,line[1])&&!heavy(s,line[1]))line='';if(line&&s.pour&&kind(s.pour)!='pour')line='';if(line&&line[1].hid)line='';if(line&&line[1].fz&&!heavy(s,line[1])){o+=band(s,line,q,H);line=''}
-  if(line&&(s.pour||nx||heavy(s,line[1]))){const[ly,r]=line,l=q.x-4,e=q.x+q.w+4;o+=`<path d="M${l} ${ly}H${e}" stroke="#fff" stroke-width="7"/><path d="M${l} ${ly}H${e}" stroke="#e8364f" stroke-width="3.5"/><circle cx="${l-9}" cy="${ly}" r="11.5" fill="${T[r.k][1]}" stroke="#fff" stroke-width="2.5"/><text x="${l-9}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${T[r.k][2]}">${r.k}</text>`}
+  if(line&&(s.pour||nx||heavy(s,line[1]))){const[ly,r]=line,l=q.x-4,e=q.x+q.w+4,ld=q.m?sagL(q,ly,q.w*.1):`M${l} ${ly}H${e}`;o+=`<path d="${ld}" fill="none" stroke="#fff" stroke-width="7"/><path d="${ld}" fill="none" stroke="#e8364f" stroke-width="3.5"/><circle cx="${l-9}" cy="${ly}" r="11.5" fill="${T[r.k][1]}" stroke="#fff" stroke-width="2.5"/><text x="${l-9}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${T[r.k][2]}">${r.k}</text>`}
   // Candy gauge: runs light to dark, stop inside the white bracket
   if(cd&&!rec.some(r=>kind(r.k)=='pour'&&short(s,r))){const Y=138,g=116;
    for(let i=0;i<14;i++)o+=`<rect x="174" y="${Y-(i+1)*g/14}" width="16" height="${g/14+.5}" fill="${candyCol(rec[0].k,cd,(i+.5)/14)}"/>`;
    o+=`<rect x="174" y="${Y-g}" width="16" height="${g}" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="170" y="${Y-(cd.t+.05)*g}" width="24" height="${.1*g}" fill="none" stroke="#2c1a3d" stroke-width="6"/><rect x="170" y="${Y-(cd.t+.05)*g}" width="24" height="${.1*g}" fill="none" stroke="#fff" stroke-width="3"/><path d="M172 ${Y-ca*g}l-12 -7v14z" fill="#e8364f" stroke="#fff" stroke-width="1.5"/>`}
  }
- if(s.pour){const ti=G.lv.mode=='tap'?.6:s.tilt,sw=kind(s.pour)=='candy'?2+4*ti:3+11*ti,by=Math.min(b,q.wb-2);
+ if(s.pour){const ti=G.lv.mode=='tap'?.6:s.tilt,sw=kind(s.pour)=='candy'?2+4*ti:3+11*ti,by=q.m?q.y+q.h*(q.m[0]+q.m[2]*Math.min(.75,1.7*(1-Math.min(1,s.seq.reduce((n,k)=>n+(kind(k)=='pour'?amt(s,k):0),0))))):Math.min(b,q.wb-2),sy=q.m?q.y-14:12,cx0=q.m?102:100;
   if(kind(s.pour)=='drip')o+=`<circle cx="100" cy="${Math.max(16,by-4-(by-18)*Math.min(1,s.wait/.4))}" r="5" fill="${T[8][1]}" stroke="#a884a0" stroke-width="1.5"/>`;
-  else o+=`<rect x="${100-sw/2}" y="12" width="${sw}" height="${Math.max(0,by-12)}" rx="${sw/2}" fill="${T[s.pour][1]}"/><rect x="${100-sw*.3}" y="13" width="${sw*.22}" height="${Math.max(0,by-14)}" fill="#fff" opacity=".45"/><ellipse cx="100" cy="${by}" rx="${sw+7+3*Math.sin(s.held*14)}" ry="3.5" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>`}
+  else o+=`<rect x="${cx0-sw/2}" y="${sy}" width="${sw}" height="${Math.max(0,by-sy)}" rx="${sw/2}" fill="${T[s.pour][1]}"/><rect x="${cx0-sw*.3}" y="${sy+1}" width="${sw*.22}" height="${Math.max(0,by-sy-2)}" fill="#fff" opacity=".45"/><ellipse cx="${cx0}" cy="${by}" rx="${sw+7+3*Math.sin(s.held*14)}" ry="${q.m?(sw+7)*.4:3.5}" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>`}
  const now=s.pour?rec.find(r=>r.k==s.pour):nx||cr;
  const read=G.lv.mode!='hold'||!now?c.size:now.hid?'What color?':now.fz?`${Math.round(amt(s,now.k)*lb)} g`:kind(now.k)=='pour'?`${Math.round(amt(s,now.k)*lb)} / ${Math.round(now.t*lb)} g`:counted(now.k)?`${amt(s,now.k)} of ${now.t}`:'Candy';
  return o+led(s.fix>0?'Fixing…':s.lid>=HITS?'Sealed':enough(s)&&!s.pour&&!over(s)?'Lid next':read);
 }
-const led=t=>`<text x="100" y="181" text-anchor="middle" fill="#8dffa8" font-size="${t.length>11?11:13}" font-weight="800">${t}</text>`;
+const led=t=>`<text x="${TV()?102.5:100}" y="${TV()?177:181}" text-anchor="middle" fill="#8dffa8" font-size="${t.length>11?11:13}" font-weight="800">${t}</text>`;
 // Candy goes from the bare metallic, to the rich color at its target, to nearly black past it.
 function candyCol(b,cd,a){const m=(p,q,f)=>p.map((x,i)=>x+(q[i]-x)*f),B=rgb(T[b][1]),K=rgb(T[cd.k][1]),t=cd.t;
  const c=a<=t?m(B,K,(a/t)**.7):m(K,[.05,.02,.06],Math.min(1,(a-t)/.3));return'rgb('+c.map(v=>Math.round(v*255)).join()+')'}
 // Flecks of flake or pearl; sink 1 = floating evenly, 0 = all on the bottom
 function sparkle(n,k,x,y,w,h,up){let o='';for(let i=0;i<n*4;i++){const u=(i*.618)%1,v=(i*.755+.2)%1;const X=x+u*w,Y=y+h-(up*v*h);o+=k==7?`<path d="M${X} ${Y-3.5}l2.2 3.5l-2.2 3.5l-2.2-3.5z" fill="#fff" stroke="#6d7484" stroke-width=".8"/>`:`<circle cx="${X}" cy="${Y}" r="2.6" fill="${['#ffd9ef','#d9e8ff','#fff3c9'][i%3]}" stroke="#a884a0" stroke-width=".8"/>`}return o}
-const SHB=`<svg viewBox="0 0 100 152"><image href="${art('shaker')}" width="100" height="151.4"/><g></g></svg>`; // the machine itself holds still
-function shakerSvg(k){
+const SHB=()=>TV()?`<svg viewBox="0 0 100 194"><image href="art/tv3-shaker-sh.webp" x="-25" width="200" height="242.5" preserveAspectRatio="none"/><image href="${art('shaker')}" width="100" height="194" preserveAspectRatio="none"/><g></g></svg>`:`<svg viewBox="0 0 100 152"><image href="${art('shaker')}" width="100" height="151.4"/><g></g></svg>`; // the machine itself holds still
+function shakerSvg(k){const tv=TV(),by=tv?146.5:106,cx=tv?50.6:51.5;
  if(D&&D.t=='ready'&&D.moved&&D.k==k)k=null;
  const done=k&&k.t<=0,bad=sunk(k);let can='';
- if(k){const cd=k.can.rec.find(r=>kind(r.k)=='candy'),col=k.can.clear?'#e4eef5':cd?T[cd.k][1]:T[k.can.rec[0].k][1],cr=k.can.rec.find(r=>counted(r.k)),up=flaky(k)&&done?Math.max(0,1-Math.floor(k.sit/G.lv.settle*6)/6):1,h=hz(k.size,56,66),q=win(k.size,51.5,106,h);
-  can=`<g class="${done?'':'jig'}">${smallCan(k.size,51.5,106,h,col,cr?sparkle(Math.min(6,cr.t),cr.k,q.wx+5,q.wt+12,q.ww-10,q.wb-q.wt-16,up):'',1)}</g>`}
- return `${can}<rect class="bar" x="18.5" y="121.5" width="${done?64:0}" height="17" rx="3" fill="${bad?'#a85a00':done?'#157a4a':'#8a5cb0'}"/><text x="50.5" y="134.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!k?'Shaker':bad?'Stir again':done?'Ready':'Shaking'}</text>`;
+ if(k){const cd=k.can.rec.find(r=>kind(r.k)=='candy'),col=k.can.clear?'#e4eef5':cd?T[cd.k][1]:T[k.can.rec[0].k][1],cr=k.can.rec.find(r=>counted(r.k)),up=flaky(k)&&done?Math.max(0,1-Math.floor(k.sit/G.lv.settle*6)/6):1,h=tv?hz(k.size,58,68):hz(k.size,56,66),q=win(k.size,cx,by,h);
+  can=`<g class="${done?'':'jig'}">${smallCan(k.size,cx,by,h,col,cr?sparkle(Math.min(6,cr.t),cr.k,q.wx+5,q.wt+12,q.ww-10,q.wb-q.wt-16,up):'',1)}</g>`}
+ if(tv)return `${can}<g transform="translate(50.3 172.8)"><rect class="bar" x="-33" y="-8.3" width="${done?66:0}" height="16.6" rx="2.5" fill="${bad?'#a85a00':done?'#157a4a':'#8a5cb0'}"/><text y="4.8" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${!k?'Shaker':bad?'Stir':done?'Ready':'Shaking'}</text></g>`;
+ return `${can}<rect class="bar" x="18.5" y="${tv?146.5:121.5}" width="${done?64:0}" height="17" rx="3" fill="${bad?'#a85a00':done?'#157a4a':'#8a5cb0'}"/><text x="50.5" y="${tv?159.5:134.5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!k?'Shaker':bad?'Stir again':done?'Ready':'Shaking'}</text>`;
 }
 // The customer's part, tinted to the color they want. The picture is white, so the tint is the exact color.
 function carPart(c,id){const f=c.eye.what=='a fender';return`<filter id="${id}" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feFlood flood-color="${css(mixLin(c.eye.goal))}" result="f"/><feBlend in="SourceGraphic" in2="f" mode="multiply" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter><image href="${art(f?'fender':'door')}" x="${f?20:28}" y="0" width="${f?202:184}" height="170" filter="url(#${id})"/>`}
@@ -794,7 +870,7 @@ function draw(){mirror();
  }else{
   $('scale').classList.toggle('pulse',!!(show&&G.scale&&!G.scale.pour&&!over2()&&enough(G.scale)&&G.scale.lid>=HITS&&G.shk.includes(null)&&!D));
   put($('sbk'),scaleBack());put($('sfl'),scaleSvg());scalePour();put($('sfix'),over2()&&!(G.scale.fix>0)&&!G.scale.lid?'<button id="fix" data-a="fix">Pay to fix it</button>':'');
-  if($('shk').children.length!=G.shk.length)$('shk').innerHTML=G.shk.map((k,i)=>`<button class="spot" data-a="spot" data-v="${i}">${SHB}</button>`).join('');
+  if($('shk').children.length!=G.shk.length)$('shk').innerHTML=G.shk.map((k,i)=>`<button class="spot" data-a="spot" data-v="${i}">${SHB()}</button>`).join('');
   G.shk.forEach((k,i)=>{const b=$('shk').children[i];put(b.querySelector('g'),shakerSvg(k));b.classList.toggle('pulse',!!(k&&k.t<=0))});
   G.shk.forEach((k,i)=>{if(k&&k.t>0){$('shk').children[i].querySelector('.bar').setAttribute('width',64*(1-k.t/k.tot))}});
   put($('cans'),SIZES.filter(z=>z=='Pint'?lv.pint>0:z=='Gallon'?lv.big>0:lv.pint+lv.big<1).map(z=>`<button class="it${show&&key==z?' need':''}" data-a="size" data-v="${z}" style="width:${hz(z,92,116)}px"><img class="bk" src="${art(z.toLowerCase())}" alt="" style="height:${hz(z,92,116)}px;margin-left:-10px"><img src="${art(z.toLowerCase())}" alt="" style="height:${hz(z,96,120)}px"><i>${z}</i></button>`).join(''));
@@ -861,7 +937,7 @@ function grab(a,v,e){
  if(a=='size'){d={t:'empty'};pic=canPic(v)}
  if(a=='toner'){d={t:'bottle'};pic=bottlePic(v)}
  if(a=='shake'&&G.scale&&!G.scale.pour&&!(G.scale.fix>0)){d={t:'mix'};pic=canPic(byId(G.scale.c).size,Object.keys(G.scale.a).length?mainCol(G.scale.can):0,G.scale.lid)}
- if(a=='mallet'){auto=0;d={t:'mallet',arm:false};pic='<img src="art/mallet.webp" alt="">'}
+ if(a=='mallet'){auto=0;d={t:'mallet',arm:false};pic=`<img src="${art('mallet')}" alt="">`}
  if(a=='spot'&&k){if(k.t>0||sunk(k))return act('spot',v);d={t:'ready',k};pic=canPic(k.size,mainCol(k.can),1)}
  if(a=='extra'){d={t:'extra'};pic=`<img src="${art(v.toLowerCase())}" alt="">`}
  if(a=='cust'&&c&&!c.out){if(c.prob=='back'&&waiting(c)){d={t:'ret',c};pic=canPic(c.size,mainCol(c.cans[0]),1)}else return act('cust',v)}
@@ -897,7 +973,7 @@ function swing(){const l=lidAt(),q=$('scale')&&box($('scale'));D.near=!!q&&Math.
  pose(D.x,D.stuck?Math.min(D.y,l.y+4):D.y,D.stuck&&D.y>=l.y?0:l.y-D.y)}
 // A plain click swings it for you: a tap's worth each time
 let auto=0;
-function selfSwing(){if(auto||!lidAt()){return act('bang')}const l=lidAt(),t0=performance.now();auto=1;gh.className='mal';gh.innerHTML='<img src="art/mallet.webp" alt="">';gh.style.opacity=1;gh.hidden=false;
+function selfSwing(){if(auto||!lidAt()){return act('bang')}const l=lidAt(),t0=performance.now();auto=1;gh.className='mal';gh.innerHTML=`<img src="${art('mallet')}" alt="">`;gh.style.opacity=1;gh.hidden=false;
  const f=t=>{if(!G||D||!auto){auto=0;if(!D)gh.hidden=true;return}const k=(t-t0)/260;if(k<1){const h=k<.55?40+70*Math.sin(k/.55*1.57):110*(1-((k-.55)/.45)**2);pose(l.x,l.y-h,h);requestAnimationFrame(f)}else if(auto==1){auto=2;act('bang',1,1);pose(l.x,l.y,0);setTimeout(()=>{auto=0;if(!D)gh.hidden=true},150)}};requestAnimationFrame(f);return true}
 const mark=el=>{for(const o of document.querySelectorAll('.drop'))if(o!=el)o.classList.remove('drop');if(el)el.classList.add('drop')};
 function letGo(e,cancel){
@@ -1073,7 +1149,7 @@ function returned(){const j=[...G.jobs.filter(q=>!q.out&&waiting(q)),...G.cust.f
 
 // ---------- walk-ins ----------
 // Air fresheners hang at the counter in this store only. Whoever wants one shows it in their thoughts; it is handed over like tape.
-const FRESH=8,hang=()=>`<button id="hang" data-a="extra" data-v="Freshener" aria-label="Air fresheners, $${FRESH} each"><svg viewBox="0 0 74 14"><rect x="0" y="4" width="74" height="7" rx="3.5" fill="#c9cdd5" stroke="#2c1a3d" stroke-width="2"/></svg>${[6,92].map(y=>`<span style="top:${y}px"><img src="${art('freshener')}" alt=""></span>`).join('')}<b>$${FRESH}</b></button>`;
+const FRESH=8,hang=()=>`<button id="hang" data-a="extra" data-v="Freshener" aria-label="Air fresheners, $${FRESH} each"><img class="sh" src="art/tv2-tree-sh.webp" alt=""><img class="tree" src="art/tv2-tree.webp" alt="">${[[15,15],[85,20.5],[15,36.5],[85,42.5],[15,57.5],[85,63.5]].map(([x,y])=>`<span style="left:${x}%;top:${y}%"><img src="${art('freshener')}" alt=""></span>`).join('')}<b>$${FRESH}</b></button>`;
 const wantsFresh=(c,lv,i)=>!['owner','match'].includes(c.prob)&&!Object.keys(c.ex).length&&(i%3==(lv.i2?1:0)||Math.random()<.25);
 function order2(lv,i){let c=order({...lv,prob:null,paint:''},i),pr=lv.prob?lv.prob[i]:0;c.prob=pr;const can=c.cans[0];
  if(pr=='reg'){c.size='Quart';c.base=30;can.rec=recipe(lv,2);G.usual={w:c.w,rec:can.rec.map(r=>({...r}))};G.bag=G.bag.filter(w=>w!=c.w)}
@@ -1127,14 +1203,14 @@ function start2(i){start_();
   s2:1,jobs:[],calls:[],vans:[],ring:null,callT:1,missed:0,late2:0,waste:0,runs:0,gs:0,jdone:0,wrong:0,mac:null,dark:0,powT:22,rets:0};
  G.calls=makeCalls(lv);G.njobs=G.calls.reduce((a,c)=>a+c.js.length,0);
  if(lv.calls)for(let v=0;v<(lv.vans||1);v++){const m=(lv.van||1)*(1+(lvl2('van')>1?pk('van')=='a'?.35:.15:0));G.vans.push({i:v,st:'here',t:2,p:m,max:m,in:[]})}
- hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='s2'+(lv.calls?'':' solo');zfront(2);$('game').style.backgroundImage=`url(${art('back2')})`;
+ hold=0;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='s2 tv'+(lv.calls?'':' solo');zfront(2);$('game').style.backgroundImage=`url(${art('back2')})`;
  $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-a="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
  $('work')._h=null;buildRack();$('bd').innerHTML='';
  const g=grid(),nv=G.vans.length;
  $('dock').innerHTML=G.vans.map((v,n)=>`<div class="bay b${nv} n${n}" style="background-image:url(${art('r2-dock')})"></div>`).join('')+G.vans.map((v,n)=>`<div class="truck t${nv} n${n}" style="--ml:${-g.cols*g.z/2}px"><img style="${vanBox(g)}" src="${art('r2-van-'+lvl2('van'))}" alt=""><div class="cargo" data-van="${n}" data-a="cargo" style="width:${g.cols*g.z}px;height:${g.rows*g.z}px;--z:${g.z}px"></div><div class="vb"><b></b><div class="mt"><i></i></div></div><div class="roll"></div></div>`).join('');
- put($('work'),MIR+'<button id="mal" data-a="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="scale" data-a="shake"><svg viewBox="0 0 200 200"><g id="sbk"></g><g id="sfl"></g><g id="slid"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><div id="shk"></div>'
-  +(lv.calls?`<button id="phone" data-a="phone" aria-label="Phone"><img src="${art('r2-phone-'+lvl2('phone'))}" alt=""><span class="mt"><i></i></span></button><div id="clip"></div><div id="psay"></div>`:'')
-  +hang()+(lv.mach?`<button id="mach" data-a="spot" data-v="m" aria-label="Mixing machine"><img src="${art('r2-machine-'+lvl2('machine'))}" alt=""><svg viewBox="0 0 100 170"></svg></button>`:'')
+ put($('work'),'<svg id="want" viewBox="0 0 120 120"></svg><button id="mal" data-a="mallet" aria-label="Mallet"><img class="sh" src="art/tv2-mallet-sh.webp" alt=""><img src="art/tv2-mallet.webp" alt=""></button><div id="scale" data-a="shake"><svg viewBox="0 0 200 200"><g id="sbk"></g><g id="sfl"></g><g id="slid"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><div id="shk"></div>'
+  +(lv.calls?`<button id="phone" data-a="phone" aria-label="Phone">${TV()?shOf('phone-'+lvl2('phone')):''}<img src="${art('r2-phone-'+lvl2('phone'))}" alt=""><span class="mt"><i></i></span></button><div id="clip"></div><div id="psay"></div>`:'')
+  +hang()+(lv.mach?`<button id="mach" data-a="spot" data-v="m" aria-label="Mixing machine">${TV()?shOf('machine-'+lvl2('machine')):''}<img src="${art('r2-machine-'+lvl2('machine'))}" alt=""><svg viewBox="0 0 100 ${TV()?194:170}" preserveAspectRatio="none"></svg></button>`:'')
   +(lv.broke?'<div id="broke">Out of order</div>':'')+'<button id="brk" data-a="breaker" hidden>Flip the<br>breaker</button><div id="split" data-a="split" hidden></div><div id="dim"></div>');
  last=performance.now();draw()}
 
@@ -1148,7 +1224,7 @@ function ticket2(c){const n=c.cans[0],es=Object.keys(c.ex),ex=es.length?`<div cl
 const goalOf=n=>Object.fromEntries(n.rec.map(r=>[r.k,r.t]));
 const patch=n=>`<i class="chip pat" style="background:${css(mixLin(goalOf(n)))}"></i>`;
 // Two halves in the bench mirror: the color they want, and the color you have
-function swatch(s){const cx=80,cy=73,r=52,a={};for(const q of s.can.rec)if(amt(s,q.k)>.004)a[q.k]=amt(s,q.k);const b=mixLin(a);
+function swatch(s,cx=80,cy=73){const r=52,a={};for(const q of s.can.rec)if(amt(s,q.k)>.004)a[q.k]=amt(s,q.k);const b=mixLin(a);
  return`<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="#fff"/><path d="M${cx} ${cy-r}a${r} ${r} 0 0 0 0 ${2*r}z" fill="${css(mixLin(goalOf(s.can)))}"/><path d="M${cx} ${cy-r}a${r} ${r} 0 0 1 0 ${2*r}z" fill="${b?css(b):'#d9d3e0'}"/><g font-size="15" font-weight="800" text-anchor="middle" fill="#fff" stroke="#1c0f2b" stroke-width="4" paint-order="stroke"><text x="${cx-25}" y="${cy+6}">Want</text><text x="${cx+25}" y="${cy+6}">Yours</text></g>`}
 function band(s,line,q,H){const[ly,r]=line,b=lvl2('camera')?Math.max(.05,G.lv.fleet||G.lv.smudge?.07:BAND()):.07,o=((r.k*7+s.can.rec.length*3)%5-2)*.012;return`<rect x="${q.x-3}" y="${ly-(b-o)*H}" width="${q.w+6}" height="${2*b*H}" fill="#e8364f" opacity=".28"/><path d="M${q.x-3} ${ly-(b-o)*H}h${q.w+6}M${q.x-3} ${ly+(b+o)*H}h${q.w+6}" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>`}
 const itemPic=(j,h)=>j.item?`<img src="${art(j.item.toLowerCase())}" alt="${j.item}" style="height:${h}px">`:j.box?boxPic(j,h):`<svg viewBox="0 0 84 84" style="height:${h}px">${smallCan(j.size,42,83,j.size=='Pint'?64:82,mainCol(j.cans[0]),'',1)}</svg>`;
@@ -1164,9 +1240,9 @@ function draw2(){const g=G,lv=g.lv,k=grid();
  if($('phone')){const p=$('phone');p.className=(g.ring?'ringing':'')+(D&&D.t=='phone'?' up':'');p.lastChild.style.display=g.ring?'':'none';if(g.ring){const f=g.ring.p/g.ring.max,m=p.lastChild.firstChild;m.style.width=f*100+'%';m.style.backgroundColor=`hsl(${Math.round(135*f)} 78% 46%)`}
   const s=g.sayP;put($('psay'),s&&!g.ring?`<div class="ps">${SHOP[s.s].n}${s.b!=s.s?` and ${SHOP[s.b].n}`:''}: ${s.n} can${s.n>1?'s':''}, please!</div>`:'');
   const cur=G.scale?G.scale.c:(current()||{}).id,js=pend();
-  $('clip').className=js.filter(j=>!j.item).length>4?'many':'';put($('clip'),`<b>${js.length?'Van orders':'No orders'}</b>`+js.filter(j=>!j.item).slice(0,6).map(j=>`<div class="jr${j.id==cur?' on':''}${j.late?' lt':''}" data-a="job" data-v="${j.id}">${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}${lv.label?`<span data-a="label" data-v="${j.id}">${badge(j.shop,26)}</span>`:''}<img src="${art(j.size.toLowerCase())}" alt="${j.size}" style="height:${hz(j.size,20,27)}px">${chips2(j)}${j.cans[0].sw&&j.cans[0].rec.some(r=>r.hid)?patch(j.cans[0]):''}${j.split?'<u>÷4</u>':''}</div>`).join('')
+  $('clip').className=js.filter(j=>!j.item).length>4?'many':'';put($('clip'),(TV()?shOf('clip'):'')+`<b>${js.length?'Van orders':'No orders'}</b>`+js.filter(j=>!j.item).slice(0,6).map(j=>`<div class="jr${j.id==cur?' on':''}${j.late?' lt':''}" data-a="job" data-v="${j.id}">${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}${lv.label?`<span data-a="label" data-v="${j.id}">${badge(j.shop,26)}</span>`:''}${TV()?`<strong>${j.size}</strong>`:`<img src="${art(j.size.toLowerCase())}" alt="${j.size}" style="height:${hz(j.size,20,27)}px">`}${chips2(j)}${j.cans[0].sw&&j.cans[0].rec.some(r=>r.hid)?patch(j.cans[0]):''}${j.split?'<u>÷4</u>':''}</div>`).join('')
    +(js.some(j=>j.item)?`<div class="jr it2">${js.filter(j=>j.item).map(j=>`<span>${g.vans.length>1?`<em>${j.van+1}</em>`:j.stop?`<em>${j.stop}</em>`:''}<img src="${art(j.item.toLowerCase())}" alt="${j.item}"></span>`).join('')}</div>`:''))}
- if($('mach')){const m=g.mac,dn=m&&m.t<=0,hid=D&&D.t=='ready'&&D.moved&&D.k==m;put($('mach').lastChild,(m&&!hid?`<g class="${dn?'':'jig'}">${smallCan(m.size,50,112,hz(m.size,44,52),mainCol(m.can),'',dn)}</g>`:'')+`${m&&!dn?`<rect class="bar" x="12" y="129.5" width="76" height="18" rx="2" fill="#8a5cb0"/>`:''}<text x="50" y="143.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!m?'1 color':dn?'Ready':g.dark?'No power':'Mixing'}</text>`);const b=$('mach').querySelector('.bar');if(b)b.setAttribute('width',76*(1-m.t/m.tot));$('mach').classList.toggle('pulse',!!dn)}
+ if($('mach')){const m=g.mac,dn=m&&m.t<=0,hid=D&&D.t=='ready'&&D.moved&&D.k==m;put($('mach').lastChild,(m&&!hid?`<g class="${dn?'':'jig'}">${smallCan(m.size,50,TV()?145:112,TV()?hz(m.size,48,56):hz(m.size,44,52),mainCol(m.can),'',dn)}</g>`:'')+(TV()?`<g transform="translate(50.4 170.3)">${m&&!dn?`<rect class="bar" x="-37" y="-8.5" width="74" height="17" rx="2" fill="#8a5cb0"/>`:''}<text y="4.8" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${!m?'1 color':dn?'Ready':g.dark?'No power':'Mixing'}</text></g>`:`${m&&!dn?`<rect class="bar" x="12" y="${TV()?154:129.5}" width="76" height="${TV()?20:18}" rx="2" fill="#8a5cb0"/>`:''}<text x="50" y="${TV()?169:143.5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${!m?'1 color':dn?'Ready':g.dark?'No power':'Mixing'}</text>`));const b=$('mach').querySelector('.bar');if(b)b.setAttribute('width',(TV()?74:76)*(1-m.t/m.tot));$('mach').classList.toggle('pulse',!!dn)}
  G.shk.forEach((s,i)=>{const b=$('shk').children[i];if(!b)return;let q=b.querySelector('.lb');const j=s&&byId(s.c),h=j&&j.lbl!==undefined?badge(j.lbl,30):j&&j.box?'<b>4 quarts</b>':j&&j.split&&s.t<=0?'<b>Split it</b>':'';if(!q){q=document.createElement('span');q.className='lb';b.append(q)}put(q,h)});
  $('hang').className=(D&&D.v=='Freshener'&&D.moved?'up':'')+(g.cust.some(c=>c&&!c.out&&c.ex.Freshener===0&&(c.can||!lv.i2))?' need':'');
  $('dim').className=g.dark?'on':'';$('brk').hidden=!g.dark;
@@ -1624,12 +1700,12 @@ function startZ(i,ready){const n=ZS.at,lv={...LZ[n][i],...(i==24&&n==6?{}:{})};s
  if(ready&&ready.stock){Z.stock=ready.stock;Z.packed=Object.values(ready.stock).reduce((x,y)=>x+y,0);Z.deals=ready.deals||[];Z.orders=ready.orders;Z.queue=ready.orders.slice();Z.max=ready.max;Z.hot=ready.hot;Z.bag=ready.bag}
  if(!lv.dark&&lv.night)lv.dark=1;
  goZ()}
-const zfront=n=>{const u=art(n>1?'counter'+n:'counter'),c=$('counter');if(c.getAttribute('src')!=u)c.setAttribute('src',u)};
+const zfront=n=>{const u=n==2&&TV()?'art/tv-counter.webp':art(n>1?'counter'+n:'counter'),c=$('counter');if(c.getAttribute('src')!=u)c.setAttribute('src',u)};
 function goZ(){const lv=Z.lv;Z.live=true;$('menu').hidden=true;$('rooms').hidden=true;$('over').hidden=true;$('game').hidden=false;$('game').className='zz z'+Z.n;zfront(Z.n);$('dock').innerHTML='';$('game').style.backgroundImage=`url(${art('back'+Z.n)})`;
  $('line').innerHTML=[0,1,2].map(n=>`<div class="slot" data-z="cust" data-v="${n}"><div class="f"><div class="bod"><img alt="" draggable="false"></div><div></div></div><div class="t"><div></div><div class="mt" role="img" aria-label="Patience"><i></i></div></div><div></div></div>`).join('');
  $('bd').innerHTML='';for(const k of['work','cans','toners','exts'])$(k)._h=null;
  put($('work'),`${lv.k.some(k=>MIXK.has(k))||Z.rules?MIR:''}<div id="scale" data-z="can"><svg viewBox="0 0 200 200"><g id="zbk"></g><image id="sbt" style="display:none"/></svg><div id="sfix"></div></div><button id="mal" data-z="mallet" aria-label="Mallet"><img src="art/mallet.webp" alt=""></button><div id="shk"></div><div id="zl"></div><div id="zr"></div><div id="zlane"></div><div id="zinfo"></div><div id="zdark"></div><div id="zgull" data-z="gull" hidden><img src="${art('p5-gull')}" alt="Seagull"></div><div id="zpan" hidden><b></b><div class="zrow"><div class="zwh"><img alt=""><div></div></div><svg viewBox="0 0 440 240" id="zpsv"></svg></div></div>`);
- $('shk').innerHTML=Z.shk.length&&zuses('shake')?Z.shk.map((k,i)=>`<button class="spot" data-z="spot" data-v="${i}">${SHB}</button>`).join(''):'';
+ $('shk').innerHTML=Z.shk.length&&zuses('shake')?Z.shk.map((k,i)=>`<button class="spot" data-z="spot" data-v="${i}">${SHB()}</button>`).join(''):'';
  last=zlast=performance.now();sndText();drawZ()}
 const MIXK=new Set(['mood','mlight','nudge','couple','collector','flake','club','photo','create','batch','named','builder','cover','faded','restored']);
 const zuses=s=>Z.orders.some(o=>o.jobs.some(j=>j.steps.includes(s)));
@@ -1719,7 +1795,7 @@ function zgrab(a,v,e){if(Z.away>0&&a!='cust')return ztell('You’re out on the r
  if(a=='size'){d={};pic=v=='Spray'?`<img src="${art('p4-spray')}" alt="">`:v=='Pail'?`<img src="${art('p5-pail')}" alt="">`:canPic(v)}
  if(a=='toner'){d={};pic=bottlePic(v)}
  if(a=='jar'){d={last:0,dir:0};pic=`<img src="${art('p3-silver')}" alt="">`}
- if(a=='mallet'){d={arm:false};pic='<img src="art/mallet.webp" alt="">'}
+ if(a=='mallet'){d={arm:false};pic=`<img src="${art('mallet')}" alt="">`}
  if(a=='can'){if(!j)return ztell('Slide a can onto the scale to start.');if(Z.pour)return;const s=zstep(j);if(j.sinks&&j.st=='ready'&&j.sink<=0){zopen('stir',j);Z.p.again=1;PAN.stir.init(Z.p,j);return}if(j.st!='ready'&&s!='shake')return ztell(s=='mix'?(j.steps[j.i+1]=='lid'?'Happy with the color? Hammer the lid on.':'Tap Done when the color is right.'):s=='line'?'Finish pouring first.':s=='lid'?'Hammer the lid on first.':'Not finished yet.');d={j};pic=zpic(j)}
  if(a=='spot'||a=='chest'||a=='keep'||a=='mate'){const o=a=='spot'?(Z.shk[v]&&Z.shk[v].t<=0?Z.shk[v].j:null):a=='chest'?Z.chest[v]:a=='keep'?Z.keep[v]:Z.mates[v]&&Z.mates[v].out;if(!o)return a=='mate'&&Z.mates[v]&&Z.mates[v].k=='robot'?ztell('Slide a customer here and the robot makes a plain color for them.'):0;if(o.sinks&&o.sink<=0){zopen('stir',o);Z.p.again=1;PAN.stir.init(Z.p,o);return}d={a:'held',j:o};pic=zpic(o)}
  if(a=='good'){if(!(Z.stock?Z.stock[v]>0:1))return ztell(`You’re out of ${GD[v][0].toLowerCase()}.`);d={};pic=goodPic(v,110)}
@@ -2076,6 +2152,6 @@ function packGo(){const st={};for(const k of PK.pool)st[k]=0;for(const k of PK.o
 home();requestAnimationFrame(loop);
 window.counter={get Z(){return Z},ZS,LZ,TZ,PAR,stepZ,drawZ,home,shopMap,crew,look,lookRooms,line,SAID,S2,L2,TIME2,RI2,pend,box,spotAt,estJob,goal:()=>goal(G),grid,lidAt,PLAYED,BUF,LOOP,ST,get hand(){return D},S,L,has,start,rooms,menu,save,RI,cost,get state(){return G},kind,short,over,sunk,gap,EYE,mix:p=>css(mixLin(p))}; // for testing
 }
-</script><script>window.APP_VERSION={"version": "0.23.0", "build": 11, "date": "2026-12-30"}</script>
+</script><script>window.APP_VERSION={"version": "0.24.0", "build": 12, "date": "2026-12-31"}</script>
 <script src="app/app.js"></script>
 </body></html>
