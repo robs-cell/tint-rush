@@ -16,7 +16,7 @@
   };
   const say = (t, ms) => { note = t; paint(); clearTimeout(noteT); if (ms) noteT = setTimeout(() => { note = ''; paint(); }, ms); };
   // The game redraws its menu from scratch, so put the badge back each time.
-  const place = () => { const h = document.querySelector('#menu .top h1'); if (h && h.nextSibling != pill) h.after(pill); };
+  const place = () => { const m = document.getElementById('menu'); if (m.firstElementChild && m.lastElementChild != pill) m.append(pill); };
   new MutationObserver(place).observe(document.getElementById('menu'), { childList: true });
   paint(); place();
 
